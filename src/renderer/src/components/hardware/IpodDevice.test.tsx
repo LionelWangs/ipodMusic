@@ -21,15 +21,13 @@ beforeEach(() => {
 });
 
 describe("IpodDevice composition", () => {
-  it("renders the same current track in every skin", () => {
-    const currentTitle = usePlayerStore.getState().queue[0].title;
-
+  it("renders the same empty root state in every skin", () => {
     for (const skin of SKINS) {
       useSkinStore.setState({ activeSkin: skin.id });
       const { unmount } = render(<App />);
 
       expect(
-        within(screen.getByTestId("ipod-device")).getByText(currentTitle),
+        within(screen.getByTestId("ipod-screen")).getByText("暂无播放曲目"),
       ).toBeInTheDocument();
       expect(document.querySelector("[role='application']")).toHaveAttribute(
         "data-skin",
@@ -41,16 +39,23 @@ describe("IpodDevice composition", () => {
     }
   });
 
-  it("does not reset the selected track when the skin changes", () => {
+  it("does not reset the selected route when the skin changes", async () => {
     render(<App />);
-    const title = usePlayerStore.getState().queue[0].title;
+    await userEvent.click(screen.getByRole("button", { name: "确认" }));
+    expect(screen.getByTestId("ipod-screen")).toHaveAttribute(
+      "data-route",
+      "now-playing",
+    );
 
     act(() => useSkinStore.getState().setSkin("midnight"));
 
+    expect(screen.getByTestId("ipod-screen")).toHaveAttribute(
+      "data-route",
+      "now-playing",
+    );
     expect(
-      within(screen.getByTestId("ipod-device")).getByText(title),
+      within(screen.getByTestId("ipod-screen")).getByText("暂无播放曲目"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "返回" })).toBeInTheDocument();
   });
 
   it("preserves the active route and selection during a skin transition", async () => {
@@ -92,6 +97,18 @@ describe("IpodDevice composition", () => {
       "data-route",
       "root",
     );
+  });
+
+  it("stays on the empty root screen when MENU is pressed by default", async () => {
+    render(<App />);
+
+    await userEvent.click(screen.getByRole("button", { name: "返回" }));
+
+    expect(screen.getByTestId("ipod-screen")).toHaveAttribute(
+      "data-route",
+      "root",
+    );
+    expect(screen.queryByText("Midnight City")).not.toBeInTheDocument();
   });
 
   it("renders only the player surface", () => {

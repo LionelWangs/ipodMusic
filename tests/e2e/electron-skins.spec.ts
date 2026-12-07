@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { test, expect } from "@playwright/test";
 import { _electron as electron } from "playwright";
 
-test("all skins stay playable from the transparent desktop-pet player", async () => {
+test("all skins show honest empty states in the transparent desktop-pet player", async () => {
   const screenshotDir = join(process.cwd(), "test-results", "skins");
   await mkdir(screenshotDir, { recursive: true });
   const userDataDir = await mkdtemp(join(tmpdir(), "lionel-music-e2e-"));
@@ -22,10 +22,9 @@ test("all skins stay playable from the transparent desktop-pet player", async ()
     await page.waitForLoadState("domcontentloaded");
 
     const application = page.locator("[role='application']");
-    const title = page.getByTestId("current-track-title");
-    const initialTitle = await title.textContent();
 
     expect(await application.getAttribute("data-skin")).toBe("classic");
+    await expect(page.getByText("暂无播放曲目")).toBeVisible();
     expect(
       await page.evaluate(
         () => getComputedStyle(document.body).backgroundColor,
@@ -53,7 +52,8 @@ test("all skins stay playable from the transparent desktop-pet player", async ()
     ] as const) {
       await page.keyboard.press(`ControlOrMeta+${shortcut}`);
       await expect(application).toHaveAttribute("data-skin", skin);
-      await expect(title).toHaveText(initialTitle ?? "");
+      await expect(page.getByText("暂无播放曲目")).toBeVisible();
+      expect(await page.getByTestId("current-track-title").count()).toBe(0);
       await page.screenshot({
         path: join(screenshotDir, `${skin}.png`),
         omitBackground: true,
@@ -94,7 +94,7 @@ test("all skins stay playable from the transparent desktop-pet player", async ()
 
     await menu.getByRole("button", { name: /午夜玻璃/ }).click();
     await expect(application).toHaveAttribute("data-skin", "midnight");
-    await expect(title).toHaveText(initialTitle ?? "");
+    await expect(page.getByText("暂无播放曲目")).toBeVisible();
     await page.screenshot({
       path: join(screenshotDir, "context-menu.png"),
       omitBackground: true,

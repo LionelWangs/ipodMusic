@@ -546,6 +546,17 @@ select {
   white-space: nowrap;
 }
 
+.screen-empty-mini {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 8px 2px;
+  border-bottom: 1px solid
+    color-mix(in srgb, currentColor 16%, transparent);
+  font-size: 6px;
+  opacity: 0.62;
+}
+
 .screen-menu-list {
   min-height: 0;
   flex: 1 1 auto;
@@ -2258,6 +2269,7 @@ select {
 
 .pet-menu__icon-button:focus-visible,
 .pet-menu__tabs button:focus-visible,
+.pet-menu__playback-button:focus-visible,
 .pet-menu__account:focus-visible,
 .pet-menu__skin:focus-visible,
 .pet-menu__system-row:focus-visible,
@@ -2300,6 +2312,34 @@ select {
   flex: 1 1 auto;
   overflow: auto;
   padding: 8px 12px 12px;
+}
+
+.pet-menu__playback {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.pet-menu__playback-button {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: var(--app-ink);
+  background: rgba(255, 255, 255, 0.035);
+  cursor: pointer;
+}
+
+.pet-menu__playback-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.pet-menu__playback-button--primary {
+  border-color: rgba(216, 255, 104, 0.24);
+  color: #d8ff68;
+  background: rgba(216, 255, 104, 0.1);
 }
 
 .pet-menu__account {

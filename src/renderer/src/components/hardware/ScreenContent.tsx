@@ -37,7 +37,7 @@ export function ScreenContent({
   const currentIndex = usePlayerStore((state) => state.currentIndex);
   const progressMs = usePlayerStore((state) => state.progressMs);
   const isPlaying = usePlayerStore((state) => state.isPlaying);
-  const track = queue[currentIndex] ?? queue[0];
+  const track = queue[currentIndex];
   const menuItems = getMenuItems(route);
   const routeTitle = getRouteTitle(route);
   const isMenuRoute = menuItems.length > 0;
@@ -94,24 +94,32 @@ export function ScreenContent({
             <span>
               {isMenuRoute
                 ? `${Math.min(selectedIndex + 1, menuItems.length)} / ${menuItems.length}`
-                : isPlaying
-                  ? "PLAYING"
-                  : "PAUSED"}
+                : !track
+                  ? "EMPTY"
+                  : isPlaying
+                    ? "PLAYING"
+                    : "PAUSED"}
             </span>
           </div>
 
           {isMenuRoute ? (
             <>
-              <div className="screen-now-mini">
-                <img src={track.album.artworkUrl} alt="" />
-                <div>
-                  <span>ON DECK</span>
-                  <strong data-testid="current-track-title">
-                    {track.title}
-                  </strong>
-                  <small>{track.artists.map((artist) => artist.name).join(", ")}</small>
+              {track ? (
+                <div className="screen-now-mini">
+                  <img src={track.album.artworkUrl} alt="" />
+                  <div>
+                    <span>ON DECK</span>
+                    <strong data-testid="current-track-title">
+                      {track.title}
+                    </strong>
+                    <small>{track.artists.map((artist) => artist.name).join(", ")}</small>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="screen-empty-mini">
+                  <span>暂无播放曲目</span>
+                </div>
+              )}
               <ul className="screen-menu-list" aria-label={`${routeTitle} 菜单`}>
                 {menuItems.map((item, index) => (
                   <li
@@ -129,28 +137,36 @@ export function ScreenContent({
               </ul>
             </>
           ) : route === "now-playing" ? (
-            <div className="screen-now-playing">
-              <img src={track.album.artworkUrl} alt={`${track.album.name} 封面`} />
-              <div className="screen-now-playing__copy">
+            track ? (
+              <div className="screen-now-playing">
+                <img src={track.album.artworkUrl} alt={`${track.album.name} 封面`} />
+                <div className="screen-now-playing__copy">
+                  <span>NOW PLAYING</span>
+                  <strong data-testid="current-track-title">{track.title}</strong>
+                  <small>
+                    {track.artists.map((artist) => artist.name).join(", ")} ·{" "}
+                    {track.album.name}
+                  </small>
+                </div>
+                <div className="screen-now-playing__progress">
+                  <span
+                    style={{
+                      width: `${Math.min((progressMs / track.durationMs) * 100, 100)}%`,
+                    }}
+                  />
+                </div>
+                <div className="screen-now-playing__time">
+                  <span>{formatDuration(progressMs)}</span>
+                  <span>{formatDuration(track.durationMs)}</span>
+                </div>
+              </div>
+            ) : (
+              <div className="screen-placeholder">
                 <span>NOW PLAYING</span>
-                <strong data-testid="current-track-title">{track.title}</strong>
-                <small>
-                  {track.artists.map((artist) => artist.name).join(", ")} ·{" "}
-                  {track.album.name}
-                </small>
+                <strong>暂无播放曲目</strong>
+                <small>登录后从歌单选择歌曲</small>
               </div>
-              <div className="screen-now-playing__progress">
-                <span
-                  style={{
-                    width: `${Math.min((progressMs / track.durationMs) * 100, 100)}%`,
-                  }}
-                />
-              </div>
-              <div className="screen-now-playing__time">
-                <span>{formatDuration(progressMs)}</span>
-                <span>{formatDuration(track.durationMs)}</span>
-              </div>
-            </div>
+            )
           ) : route === "account" ? (
             <NeteaseAccount />
           ) : route === "playlists" ? (
@@ -160,8 +176,8 @@ export function ScreenContent({
           ) : (
             <div className="screen-placeholder">
               <span>{routeTitle.toUpperCase()}</span>
-              <strong>{route === "search" ? "Search music" : routeTitle}</strong>
-              <small>Connected to your music library</small>
+              <strong>暂无内容</strong>
+              <small>此页面尚未接入真实数据</small>
             </div>
           )}
         </motion.div>

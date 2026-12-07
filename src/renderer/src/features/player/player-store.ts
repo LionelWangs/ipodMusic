@@ -18,55 +18,9 @@ export interface PlayerState extends PlayerSnapshot {
   seek(progressMs: number): void;
 }
 
-export const mockTracks: Track[] = [
-  {
-    id: "mock-midnight-city",
-    title: "Midnight City",
-    artists: [{ id: "m83", name: "M83" }],
-    album: {
-      id: "hurry-up-we-are-dreaming",
-      name: "Hurry Up, We're Dreaming",
-      artworkUrl:
-        "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/c6/ed/73c6edb3-924c-27f0-28f8-1470906d6780/cover.jpg/600x600bb.jpg",
-    },
-    durationMs: 243_000,
-    source: "mock",
-  },
-  {
-    id: "mock-blinding-lights",
-    title: "Blinding Lights",
-    artists: [{ id: "the-weeknd", name: "The Weeknd" }],
-    album: {
-      id: "after-hours",
-      name: "After Hours",
-      artworkUrl:
-        "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/61/e7/3f/61e73f94-018d-5f50-50ec-8521952bc72e/20UM1IM11629.rgb.jpg/600x600bb.jpg",
-    },
-    durationMs: 200_000,
-    source: "mock",
-  },
-  {
-    id: "mock-let-it-happen",
-    title: "Let It Happen",
-    artists: [{ id: "tame-impala", name: "Tame Impala" }],
-    album: {
-      id: "currents",
-      name: "Currents",
-      artworkUrl:
-        "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/64/48/5c/64485cc9-968c-68cc-764e-9a7c71733def/00602567155454.rgb.jpg/600x600bb.jpg",
-    },
-    durationMs: 467_000,
-    source: "mock",
-  },
-];
-
 export function createInitialPlayerState(): PlayerSnapshot {
   return {
-    queue: mockTracks.map((track) => ({
-      ...track,
-      artists: track.artists.map((artist) => ({ ...artist })),
-      album: { ...track.album },
-    })),
+    queue: [],
     currentIndex: 0,
     isPlaying: false,
     progressMs: 0,

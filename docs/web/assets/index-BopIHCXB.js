@@ -12087,6 +12087,67 @@ var init_esm = __esmMin((() => {
 	init_vanilla();
 	init_react$1();
 }));
+// src/renderer/src/features/player/player-store.ts
+function createInitialPlayerState() {
+	return {
+		queue: [],
+		currentIndex: 0,
+		isPlaying: false,
+		progressMs: 0,
+		volume: .72
+	};
+}
+function wrapIndex(index, length) {
+	return (index % length + length) % length;
+}
+var usePlayerStore;
+var init_player_store = __esmMin((() => {
+	init_esm();
+	usePlayerStore = create()((set, get) => ({
+		...createInitialPlayerState(),
+		togglePlaying: () => {
+			set((state) => ({ isPlaying: !state.isPlaying }));
+		},
+		next: () => {
+			const { queue, currentIndex } = get();
+			set({
+				currentIndex: wrapIndex(currentIndex + 1, queue.length),
+				progressMs: 0,
+				isPlaying: true
+			});
+		},
+		previous: () => {
+			const { queue, currentIndex } = get();
+			set({
+				currentIndex: wrapIndex(currentIndex - 1, queue.length),
+				progressMs: 0,
+				isPlaying: true
+			});
+		},
+		selectTrack: (index) => {
+			const { queue } = get();
+			if (!Number.isInteger(index) || index < 0 || index >= queue.length) return;
+			set({
+				currentIndex: index,
+				progressMs: 0
+			});
+		},
+		replaceQueue: (queue, index = 0) => {
+			if (queue.length === 0) return;
+			set({
+				queue,
+				currentIndex: Math.min(Math.max(index, 0), queue.length - 1),
+				progressMs: 0,
+				isPlaying: true
+			});
+		},
+		seek: (progressMs) => {
+			const { queue, currentIndex } = get();
+			const durationMs = queue[currentIndex]?.durationMs ?? 0;
+			set({ progressMs: Math.min(Math.max(progressMs, 0), durationMs) });
+		}
+	}));
+}));
 // node_modules/zustand/esm/middleware.mjs
 function createJSONStorage(getStorage, options) {
 	let storage;
@@ -12318,6 +12379,7 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 	const tabRefs = (0, import_react$35.useRef)([]);
 	const activeSkin = useSkinStore((state) => state.activeSkin);
 	const setSkin = useSkinStore((state) => state.setSkin);
+	const isPlaying = usePlayerStore((state) => state.isPlaying);
 	(0, import_react$35.useEffect)(() => {
 		closeButtonRef.current?.focus();
 	}, []);
@@ -12434,6 +12496,51 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 				/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("div", {
 					className: "pet-menu__body",
 					children: activeTab === "appearance" ? /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)(import_jsx_runtime$12.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+							className: "pet-menu__playback",
+							role: "group",
+							"aria-label": "播放控制",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("button", {
+									type: "button",
+									className: "pet-menu__playback-button",
+									"aria-label": "上一首",
+									title: "上一首",
+									onClick: () => usePlayerStore.getState().previous(),
+									children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(SkipBack, {
+										size: 16,
+										"aria-hidden": "true"
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("button", {
+									type: "button",
+									className: "pet-menu__playback-button pet-menu__playback-button--primary",
+									"aria-label": isPlaying ? "暂停" : "播放",
+									title: isPlaying ? "暂停" : "播放",
+									onClick: () => usePlayerStore.getState().togglePlaying(),
+									children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Pause, {
+										size: 17,
+										fill: "currentColor",
+										"aria-hidden": "true"
+									}) : /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Play, {
+										size: 17,
+										fill: "currentColor",
+										"aria-hidden": "true"
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("button", {
+									type: "button",
+									className: "pet-menu__playback-button",
+									"aria-label": "下一首",
+									title: "下一首",
+									onClick: () => usePlayerStore.getState().next(),
+									children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(SkipForward, {
+										size: 16,
+										"aria-hidden": "true"
+									})
+								})
+							]
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
 							type: "button",
 							className: "pet-menu__account",
@@ -12583,6 +12690,7 @@ var init_DesktopPetMenu = __esmMin((() => {
 	import_react$35 = /* @__PURE__ */ __toESM(require_react());
 	init_lucide_react();
 	init_registry();
+	init_player_store();
 	init_skin_store();
 	import_jsx_runtime$12 = require_jsx_runtime();
 }));
@@ -26293,10 +26401,7 @@ function goBack(state) {
 		...state,
 		stack: state.stack.slice(0, -1)
 	};
-	if (route === "root") return {
-		...state,
-		stack: ["now-playing"]
-	};
+	if (route === "root") return state;
 	return {
 		...state,
 		stack: ["root"]
@@ -26304,118 +26409,6 @@ function goBack(state) {
 }
 var init_navigation = __esmMin((() => {
 	init_menu_data();
-}));
-// src/renderer/src/features/player/player-store.ts
-function createInitialPlayerState() {
-	return {
-		queue: mockTracks.map((track) => ({
-			...track,
-			artists: track.artists.map((artist) => ({ ...artist })),
-			album: { ...track.album }
-		})),
-		currentIndex: 0,
-		isPlaying: false,
-		progressMs: 0,
-		volume: .72
-	};
-}
-function wrapIndex(index, length) {
-	return (index % length + length) % length;
-}
-var mockTracks, usePlayerStore;
-var init_player_store = __esmMin((() => {
-	init_esm();
-	mockTracks = [
-		{
-			id: "mock-midnight-city",
-			title: "Midnight City",
-			artists: [{
-				id: "m83",
-				name: "M83"
-			}],
-			album: {
-				id: "hurry-up-we-are-dreaming",
-				name: "Hurry Up, We're Dreaming",
-				artworkUrl: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/c6/ed/73c6edb3-924c-27f0-28f8-1470906d6780/cover.jpg/600x600bb.jpg"
-			},
-			durationMs: 243e3,
-			source: "mock"
-		},
-		{
-			id: "mock-blinding-lights",
-			title: "Blinding Lights",
-			artists: [{
-				id: "the-weeknd",
-				name: "The Weeknd"
-			}],
-			album: {
-				id: "after-hours",
-				name: "After Hours",
-				artworkUrl: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/61/e7/3f/61e73f94-018d-5f50-50ec-8521952bc72e/20UM1IM11629.rgb.jpg/600x600bb.jpg"
-			},
-			durationMs: 2e5,
-			source: "mock"
-		},
-		{
-			id: "mock-let-it-happen",
-			title: "Let It Happen",
-			artists: [{
-				id: "tame-impala",
-				name: "Tame Impala"
-			}],
-			album: {
-				id: "currents",
-				name: "Currents",
-				artworkUrl: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/64/48/5c/64485cc9-968c-68cc-764e-9a7c71733def/00602567155454.rgb.jpg/600x600bb.jpg"
-			},
-			durationMs: 467e3,
-			source: "mock"
-		}
-	];
-	usePlayerStore = create()((set, get) => ({
-		...createInitialPlayerState(),
-		togglePlaying: () => {
-			set((state) => ({ isPlaying: !state.isPlaying }));
-		},
-		next: () => {
-			const { queue, currentIndex } = get();
-			set({
-				currentIndex: wrapIndex(currentIndex + 1, queue.length),
-				progressMs: 0,
-				isPlaying: true
-			});
-		},
-		previous: () => {
-			const { queue, currentIndex } = get();
-			set({
-				currentIndex: wrapIndex(currentIndex - 1, queue.length),
-				progressMs: 0,
-				isPlaying: true
-			});
-		},
-		selectTrack: (index) => {
-			const { queue } = get();
-			if (!Number.isInteger(index) || index < 0 || index >= queue.length) return;
-			set({
-				currentIndex: index,
-				progressMs: 0
-			});
-		},
-		replaceQueue: (queue, index = 0) => {
-			if (queue.length === 0) return;
-			set({
-				queue,
-				currentIndex: Math.min(Math.max(index, 0), queue.length - 1),
-				progressMs: 0,
-				isPlaying: true
-			});
-		},
-		seek: (progressMs) => {
-			const { queue, currentIndex } = get();
-			const durationMs = queue[currentIndex]?.durationMs ?? 0;
-			set({ progressMs: Math.min(Math.max(progressMs, 0), durationMs) });
-		}
-	}));
 }));
 // src/renderer/src/components/click-wheel/geometry.ts
 function normalizeAngle(angle) {
@@ -26958,7 +26951,7 @@ function ScreenContent({ route, selectedIndex, skin }) {
 	const currentIndex = usePlayerStore((state) => state.currentIndex);
 	const progressMs = usePlayerStore((state) => state.progressMs);
 	const isPlaying = usePlayerStore((state) => state.isPlaying);
-	const track = queue[currentIndex] ?? queue[0];
+	const track = queue[currentIndex];
 	const menuItems = getMenuItems(route);
 	const routeTitle = getRouteTitle(route);
 	const isMenuRoute = menuItems.length > 0;
@@ -27010,8 +27003,8 @@ function ScreenContent({ route, selectedIndex, skin }) {
 				},
 				children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					className: "screen-content__topline",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: isMenuRoute || route === "account" || route === "playlists" || route === "playlist-tracks" ? routeTitle : "Now Playing" }), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: isMenuRoute ? `${Math.min(selectedIndex + 1, menuItems.length)} / ${menuItems.length}` : isPlaying ? "PLAYING" : "PAUSED" })]
-				}), isMenuRoute ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(import_jsx_runtime$4.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: isMenuRoute || route === "account" || route === "playlists" || route === "playlist-tracks" ? routeTitle : "Now Playing" }), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: isMenuRoute ? `${Math.min(selectedIndex + 1, menuItems.length)} / ${menuItems.length}` : !track ? "EMPTY" : isPlaying ? "PLAYING" : "PAUSED" })]
+				}), isMenuRoute ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(import_jsx_runtime$4.Fragment, { children: [track ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					className: "screen-now-mini",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("img", {
 						src: track.album.artworkUrl,
@@ -27024,6 +27017,9 @@ function ScreenContent({ route, selectedIndex, skin }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: track.artists.map((artist) => artist.name).join(", ") })
 					] })]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("div", {
+					className: "screen-empty-mini",
+					children: /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "暂无播放曲目" })
 				}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("ul", {
 					className: "screen-menu-list",
 					"aria-label": `${routeTitle} 菜单`,
@@ -27036,7 +27032,7 @@ function ScreenContent({ route, selectedIndex, skin }) {
 							children: "›"
 						})]
 					}, item.route))
-				})] }) : route === "now-playing" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+				})] }) : route === "now-playing" ? track ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					className: "screen-now-playing",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("img", {
@@ -27068,12 +27064,19 @@ function ScreenContent({ route, selectedIndex, skin }) {
 							children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: formatDuration(progressMs) }), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: formatDuration(track.durationMs) })]
 						})
 					]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+					className: "screen-placeholder",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "NOW PLAYING" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", { children: "暂无播放曲目" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: "登录后从歌单选择歌曲" })
+					]
 				}) : route === "account" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseAccount, {}) : route === "playlists" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteasePlaylists, {}) : route === "playlist-tracks" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseTracks, {}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					className: "screen-placeholder",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: routeTitle.toUpperCase() }),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", { children: route === "search" ? "Search music" : routeTitle }),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: "Connected to your music library" })
+						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", { children: "暂无内容" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: "此页面尚未接入真实数据" })
 					]
 				})]
 			}, route)

@@ -4,13 +4,18 @@ import {
   Check,
   Disc3,
   Palette,
+  Pause,
   Pin,
+  Play,
   Power,
+  SkipBack,
+  SkipForward,
   Settings2,
   UserRound,
   X,
 } from "lucide-react";
 import { SKINS } from "../../skins/registry";
+import { usePlayerStore } from "../../features/player/player-store";
 import { useSkinStore } from "../../state/skin-store";
 
 interface DesktopPetMenuProps {
@@ -42,6 +47,7 @@ export function DesktopPetMenu({
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeSkin = useSkinStore((state) => state.activeSkin);
   const setSkin = useSkinStore((state) => state.setSkin);
+  const isPlaying = usePlayerStore((state) => state.isPlaying);
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -200,6 +206,40 @@ export function DesktopPetMenu({
         <div className="pet-menu__body">
           {activeTab === "appearance" ? (
             <>
+              <div className="pet-menu__playback" role="group" aria-label="播放控制">
+                <button
+                  type="button"
+                  className="pet-menu__playback-button"
+                  aria-label="上一首"
+                  title="上一首"
+                  onClick={() => usePlayerStore.getState().previous()}
+                >
+                  <SkipBack size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="pet-menu__playback-button pet-menu__playback-button--primary"
+                  aria-label={isPlaying ? "暂停" : "播放"}
+                  title={isPlaying ? "暂停" : "播放"}
+                  onClick={() => usePlayerStore.getState().togglePlaying()}
+                >
+                  {isPlaying ? (
+                    <Pause size={17} fill="currentColor" aria-hidden="true" />
+                  ) : (
+                    <Play size={17} fill="currentColor" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  className="pet-menu__playback-button"
+                  aria-label="下一首"
+                  title="下一首"
+                  onClick={() => usePlayerStore.getState().next()}
+                >
+                  <SkipForward size={16} aria-hidden="true" />
+                </button>
+              </div>
+
               <button
                 type="button"
                 className="pet-menu__account"

@@ -7,6 +7,10 @@ import {
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../../App";
+import {
+  createInitialPlayerState,
+  usePlayerStore,
+} from "../../features/player/player-store";
 import { useSkinStore } from "../../state/skin-store";
 
 const setScale = vi.fn().mockResolvedValue(undefined);
@@ -30,6 +34,7 @@ function openMenu() {
 }
 
 beforeEach(() => {
+  usePlayerStore.setState(createInitialPlayerState());
   useSkinStore.setState({ activeSkin: "classic" });
   setScale.mockClear();
   setAlwaysOnTop.mockClear();
@@ -140,5 +145,20 @@ describe("DesktopPetMenu", () => {
     expect(
       screen.queryByRole("dialog", { name: "播放器菜单" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("controls playback from the direct menu buttons", async () => {
+    render(<App />);
+    const menu = openMenu();
+    const initialIndex = usePlayerStore.getState().currentIndex;
+
+    await userEvent.click(within(menu).getByRole("button", { name: "播放" }));
+    expect(usePlayerStore.getState().isPlaying).toBe(true);
+
+    await userEvent.click(within(menu).getByRole("button", { name: "下一首" }));
+    expect(usePlayerStore.getState().currentIndex).not.toBe(initialIndex);
+
+    await userEvent.click(within(menu).getByRole("button", { name: "暂停" }));
+    expect(usePlayerStore.getState().isPlaying).toBe(false);
   });
 });

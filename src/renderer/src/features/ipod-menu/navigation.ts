@@ -79,10 +79,7 @@ export function goBack(
   }
 
   if (route === "root") {
-    return {
-      ...state,
-      stack: ["now-playing"],
-    };
+    return state;
   }
 
   return {

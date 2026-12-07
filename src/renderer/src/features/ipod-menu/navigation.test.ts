@@ -44,10 +44,12 @@ describe("iPod navigation", () => {
     expect(currentSelection(state)).toBe(0);
   });
 
-  it("routes root back to Now Playing and Now Playing back to root", () => {
+  it("keeps the default root screen when MENU is pressed", () => {
     let state = goBack(createNavigationState());
-    expect(currentRoute(state)).toBe("now-playing");
+    expect(currentRoute(state)).toBe("root");
 
+    state = selectCurrentItem(state);
+    expect(currentRoute(state)).toBe("now-playing");
     state = goBack(state);
     expect(currentRoute(state)).toBe("root");
   });
