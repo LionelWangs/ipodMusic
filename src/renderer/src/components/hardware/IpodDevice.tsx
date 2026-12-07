@@ -56,6 +56,8 @@ interface IpodDeviceProps {
   onStep(delta: number): void;
   onMenu(): void;
   onSelect(): void;
+  onOpenPlaylist(playlistId: string): void;
+  onPlayTrack(index: number): void;
 }
 
 export function IpodDevice({
@@ -64,6 +66,8 @@ export function IpodDevice({
   onStep,
   onMenu,
   onSelect,
+  onOpenPlaylist,
+  onPlayTrack,
 }: IpodDeviceProps) {
   const [tilt, setTilt] = useState({
     tiltX: "0deg",
@@ -283,6 +287,8 @@ export function IpodDevice({
                 route={currentRoute(navigation)}
                 selectedIndex={currentSelection(navigation)}
                 skin={skin}
+                onOpenPlaylist={onOpenPlaylist}
+                onPlayTrack={onPlayTrack}
               />
             </div>
           </div>

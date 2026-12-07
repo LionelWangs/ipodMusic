@@ -5,7 +5,11 @@ function hasDesktopNetease(): boolean {
   return Boolean(window.lionel?.netease);
 }
 
-export function NeteaseAccount() {
+interface NeteaseAccountProps {
+  onOpenPlaylist(playlistId: string): void;
+}
+
+export function NeteaseAccount({ onOpenPlaylist }: NeteaseAccountProps) {
   const phase = useNeteaseStore((state) => state.phase);
   const qrimg = useNeteaseStore((state) => state.qrimg);
   const nickname = useNeteaseStore((state) => state.nickname);
@@ -49,8 +53,14 @@ export function NeteaseAccount() {
           <ul className="screen-netease-account-list" aria-label="最近同步歌单">
             {playlists.slice(0, 3).map((playlist) => (
               <li key={playlist.id}>
-                <span>{playlist.name}</span>
-                <span>{playlist.trackCount} 首</span>
+                <button
+                  type="button"
+                  className="screen-netease-account-row"
+                  onClick={() => onOpenPlaylist(playlist.id)}
+                >
+                  <span>{playlist.name}</span>
+                  <span>{playlist.trackCount} 首</span>
+                </button>
               </li>
             ))}
           </ul>
@@ -86,7 +96,11 @@ export function NeteaseAccount() {
   );
 }
 
-export function NeteasePlaylists() {
+interface NeteasePlaylistsProps {
+  onOpenPlaylist(playlistId: string): void;
+}
+
+export function NeteasePlaylists({ onOpenPlaylist }: NeteasePlaylistsProps) {
   const playlists = useNeteaseStore((state) => state.playlists);
   const selectedIndex = useNeteaseStore((state) => state.selectedPlaylistIndex);
   const refresh = useNeteaseStore((state) => state.refresh);
@@ -126,15 +140,21 @@ export function NeteasePlaylists() {
           }}
           className={index === selectedIndex ? "is-selected" : ""}
         >
-          {playlist.coverUrl ? (
-            <img src={playlist.coverUrl} alt="" />
-          ) : (
-            <span className="screen-netease-list__cover" aria-hidden="true" />
-          )}
-          <span className="screen-netease-list__name">{playlist.name}</span>
-          <span className="screen-netease-list__count">
-            {playlist.trackCount}
-          </span>
+          <button
+            type="button"
+            className="screen-netease-row-button"
+            onClick={() => onOpenPlaylist(playlist.id)}
+          >
+            {playlist.coverUrl ? (
+              <img src={playlist.coverUrl} alt="" />
+            ) : (
+              <span className="screen-netease-list__cover" aria-hidden="true" />
+            )}
+            <span className="screen-netease-list__name">{playlist.name}</span>
+            <span className="screen-netease-list__count">
+              {playlist.trackCount}
+            </span>
+          </button>
         </li>
       ))}
     </ul>
@@ -146,7 +166,11 @@ function formatDuration(durationMs: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-export function NeteaseTracks() {
+interface NeteaseTracksProps {
+  onPlayTrack(index: number): void;
+}
+
+export function NeteaseTracks({ onPlayTrack }: NeteaseTracksProps) {
   const tracks = useNeteaseStore((state) => state.tracks);
   const selectedIndex = useNeteaseStore((state) => state.selectedTrackIndex);
   const error = useNeteaseStore((state) => state.error);
@@ -175,11 +199,17 @@ export function NeteaseTracks() {
           }}
           className={index === selectedIndex ? "is-selected" : ""}
         >
-          <span className="screen-netease-list__index">{index + 1}</span>
-          <span className="screen-netease-list__name">{track.title}</span>
-          <span className="screen-netease-list__count">
-            {formatDuration(track.durationMs)}
-          </span>
+          <button
+            type="button"
+            className="screen-netease-row-button"
+            onClick={() => onPlayTrack(index)}
+          >
+            <span className="screen-netease-list__index">{index + 1}</span>
+            <span className="screen-netease-list__name">{track.title}</span>
+            <span className="screen-netease-list__count">
+              {formatDuration(track.durationMs)}
+            </span>
+          </button>
         </li>
       ))}
     </ul>

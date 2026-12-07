@@ -11641,10 +11641,10 @@ var init_createLucideIcon = __esmMin((() => {
 	init_Icon();
 }));
 // node_modules/lucide-react/dist/esm/icons/battery-medium.mjs
-var __iconData$12, BatteryMedium;
+var __iconData$13, BatteryMedium;
 var init_battery_medium = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$12 = {
+	__iconData$13 = {
 		name: "battery-medium",
 		size: 24,
 		node: [
@@ -11670,14 +11670,14 @@ var init_battery_medium = __esmMin((() => {
 			}]
 		]
 	};
-	__iconData$12.node;
-	BatteryMedium = createLucideIcon(__iconData$12);
+	__iconData$13.node;
+	BatteryMedium = createLucideIcon(__iconData$13);
 }));
 // node_modules/lucide-react/dist/esm/icons/check.mjs
-var __iconData$11, Check;
+var __iconData$12, Check;
 var init_check = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$11 = {
+	__iconData$12 = {
 		name: "check",
 		size: 24,
 		node: [["path", {
@@ -11685,14 +11685,14 @@ var init_check = __esmMin((() => {
 			key: "1gmf2c"
 		}]]
 	};
-	__iconData$11.node;
-	Check = createLucideIcon(__iconData$11);
+	__iconData$12.node;
+	Check = createLucideIcon(__iconData$12);
 }));
 // node_modules/lucide-react/dist/esm/icons/disc-3.mjs
-var __iconData$10, Disc3;
+var __iconData$11, Disc3;
 var init_disc_3 = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$10 = {
+	__iconData$11 = {
 		name: "disc-3",
 		size: 24,
 		node: [
@@ -11718,8 +11718,43 @@ var init_disc_3 = __esmMin((() => {
 			}]
 		]
 	};
+	__iconData$11.node;
+	Disc3 = createLucideIcon(__iconData$11);
+}));
+// node_modules/lucide-react/dist/esm/icons/list-music.mjs
+var __iconData$10, ListMusic;
+var init_list_music = __esmMin((() => {
+	init_createLucideIcon();
+	__iconData$10 = {
+		name: "list-music",
+		size: 24,
+		node: [
+			["path", {
+				d: "M16 5H3",
+				key: "m91uny"
+			}],
+			["path", {
+				d: "M11 12H3",
+				key: "51ecnj"
+			}],
+			["path", {
+				d: "M11 19H3",
+				key: "zflm78"
+			}],
+			["path", {
+				d: "M21 16V5",
+				key: "yxg4q8"
+			}],
+			["circle", {
+				cx: "18",
+				cy: "16",
+				r: "3",
+				key: "1hluhg"
+			}]
+		]
+	};
 	__iconData$10.node;
-	Disc3 = createLucideIcon(__iconData$10);
+	ListMusic = createLucideIcon(__iconData$10);
 }));
 // node_modules/lucide-react/dist/esm/icons/palette.mjs
 var __iconData$9, Palette;
@@ -11957,6 +11992,7 @@ var init_lucide_react = __esmMin((() => {
 	init_battery_medium();
 	init_check();
 	init_disc_3();
+	init_list_music();
 	init_palette();
 	init_pause();
 	init_pin();
@@ -12372,7 +12408,7 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
 // src/renderer/src/components/desktop-pet/DesktopPetMenu.tsx
-function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, onOpacityChange, onScaleChange, onAlwaysOnTopChange }) {
+function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, onOpenPlaylists, onOpacityChange, onScaleChange, onAlwaysOnTopChange }) {
 	const [activeTab, setActiveTab] = (0, import_react$35.useState)("appearance");
 	const dialogRef = (0, import_react$35.useRef)(null);
 	const closeButtonRef = (0, import_react$35.useRef)(null);
@@ -12554,6 +12590,21 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 							}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("span", {
 								className: "pet-menu__account-copy",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("strong", { children: "账号登录" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("small", { children: "扫码登录网易云音乐" })]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+							type: "button",
+							className: "pet-menu__account",
+							onClick: onOpenPlaylists,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
+								className: "pet-menu__account-icon",
+								children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(ListMusic, {
+									size: 16,
+									"aria-hidden": "true"
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("span", {
+								className: "pet-menu__account-copy",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("strong", { children: "我的歌单" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("small", { children: "查看已同步的网易云歌单" })]
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
@@ -26759,7 +26810,7 @@ var init_netease_store = __esmMin((() => {
 function hasDesktopNetease() {
 	return Boolean(window.lionel?.netease);
 }
-function NeteaseAccount() {
+function NeteaseAccount({ onOpenPlaylist }) {
 	const phase = useNeteaseStore((state) => state.phase);
 	const qrimg = useNeteaseStore((state) => state.qrimg);
 	const nickname = useNeteaseStore((state) => state.nickname);
@@ -26796,7 +26847,12 @@ function NeteaseAccount() {
 			playlists.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
 				className: "screen-netease-account-list",
 				"aria-label": "最近同步歌单",
-				children: playlists.slice(0, 3).map((playlist) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("li", { children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: playlist.name }), /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("span", { children: [playlist.trackCount, " 首"] })] }, playlist.id))
+				children: playlists.slice(0, 3).map((playlist) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("button", {
+					type: "button",
+					className: "screen-netease-account-row",
+					onClick: () => onOpenPlaylist(playlist.id),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: playlist.name }), /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("span", { children: [playlist.trackCount, " 首"] })]
+				}) }, playlist.id))
 			}) : null
 		]
 	});
@@ -26836,7 +26892,7 @@ function NeteaseAccount() {
 		]
 	});
 }
-function NeteasePlaylists() {
+function NeteasePlaylists({ onOpenPlaylist }) {
 	const playlists = useNeteaseStore((state) => state.playlists);
 	const selectedIndex = useNeteaseStore((state) => state.selectedPlaylistIndex);
 	const refresh = useNeteaseStore((state) => state.refresh);
@@ -26861,28 +26917,33 @@ function NeteasePlaylists() {
 	return /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
 		className: "screen-netease-list",
 		"aria-label": "网易云歌单",
-		children: playlists.map((playlist, index) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("li", {
+		children: playlists.map((playlist, index) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("li", {
 			ref: (element) => {
 				itemRefs.current[index] = element;
 			},
 			className: index === selectedIndex ? "is-selected" : "",
-			children: [
-				playlist.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("img", {
-					src: playlist.coverUrl,
-					alt: ""
-				}) : /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
-					className: "screen-netease-list__cover",
-					"aria-hidden": "true"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
-					className: "screen-netease-list__name",
-					children: playlist.name
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
-					className: "screen-netease-list__count",
-					children: playlist.trackCount
-				})
-			]
+			children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("button", {
+				type: "button",
+				className: "screen-netease-row-button",
+				onClick: () => onOpenPlaylist(playlist.id),
+				children: [
+					playlist.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("img", {
+						src: playlist.coverUrl,
+						alt: ""
+					}) : /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+						className: "screen-netease-list__cover",
+						"aria-hidden": "true"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+						className: "screen-netease-list__name",
+						children: playlist.name
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+						className: "screen-netease-list__count",
+						children: playlist.trackCount
+					})
+				]
+			})
 		}, playlist.id))
 	});
 }
@@ -26890,7 +26951,7 @@ function formatDuration$1(durationMs) {
 	const seconds = Math.max(0, Math.floor(durationMs / 1e3));
 	return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
-function NeteaseTracks() {
+function NeteaseTracks({ onPlayTrack }) {
 	const tracks = useNeteaseStore((state) => state.tracks);
 	const selectedIndex = useNeteaseStore((state) => state.selectedTrackIndex);
 	const error = useNeteaseStore((state) => state.error);
@@ -26911,25 +26972,30 @@ function NeteaseTracks() {
 	return /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
 		className: "screen-netease-list",
 		"aria-label": "网易云曲目",
-		children: tracks.map((track, index) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("li", {
+		children: tracks.map((track, index) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("li", {
 			ref: (element) => {
 				itemRefs.current[index] = element;
 			},
 			className: index === selectedIndex ? "is-selected" : "",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
-					className: "screen-netease-list__index",
-					children: index + 1
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
-					className: "screen-netease-list__name",
-					children: track.title
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
-					className: "screen-netease-list__count",
-					children: formatDuration$1(track.durationMs)
-				})
-			]
+			children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("button", {
+				type: "button",
+				className: "screen-netease-row-button",
+				onClick: () => onPlayTrack(index),
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+						className: "screen-netease-list__index",
+						children: index + 1
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+						className: "screen-netease-list__name",
+						children: track.title
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+						className: "screen-netease-list__count",
+						children: formatDuration$1(track.durationMs)
+					})
+				]
+			})
 		}, track.id))
 	});
 }
@@ -26944,7 +27010,7 @@ function formatDuration(milliseconds) {
 	const totalSeconds = Math.floor(milliseconds / 1e3);
 	return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, "0")}`;
 }
-function ScreenContent({ route, selectedIndex, skin }) {
+function ScreenContent({ route, selectedIndex, skin, onOpenPlaylist, onPlayTrack }) {
 	const reduceMotion = useReducedMotion();
 	const selectedMenuItemRef = (0, import_react$5.useRef)(null);
 	const queue = usePlayerStore((state) => state.queue);
@@ -27071,7 +27137,7 @@ function ScreenContent({ route, selectedIndex, skin }) {
 						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", { children: "暂无播放曲目" }),
 						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: "登录后从歌单选择歌曲" })
 					]
-				}) : route === "account" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseAccount, {}) : route === "playlists" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteasePlaylists, {}) : route === "playlist-tracks" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseTracks, {}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+				}) : route === "account" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseAccount, { onOpenPlaylist }) : route === "playlists" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteasePlaylists, { onOpenPlaylist }) : route === "playlist-tracks" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseTracks, { onPlayTrack }) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					className: "screen-placeholder",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: routeTitle.toUpperCase() }),
@@ -27132,7 +27198,7 @@ function getHardwareView(skin, yaw) {
 	const key = `../../assets/hardware/views/${skin}-a${String(index).padStart(3, "0")}.webp`;
 	return HARDWARE_VIEWS[key] ?? HARDWARE_IMAGES[skin];
 }
-function IpodDevice({ skin, navigation, onStep, onMenu, onSelect }) {
+function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist, onPlayTrack }) {
 	const [tilt, setTilt] = (0, import_react$4.useState)({
 		tiltX: "0deg",
 		tiltY: "0deg",
@@ -27302,7 +27368,9 @@ function IpodDevice({ skin, navigation, onStep, onMenu, onSelect }) {
 						children: /* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(ScreenContent, {
 							route: currentRoute(navigation),
 							selectedIndex: currentSelection(navigation),
-							skin
+							skin,
+							onOpenPlaylist,
+							onPlayTrack
 						})
 					})
 				}),
@@ -27861,6 +27929,21 @@ function App() {
 		}
 		setNavigation((state) => selectCurrentItem(state));
 	};
+	const pushRoute = (route) => {
+		setNavigation((state) => ({
+			...state,
+			stack: [...state.stack.filter((item) => item !== route), route]
+		}));
+	};
+	const openPlaylist = (playlistId) => {
+		useNeteaseStore.getState().loadTracks(playlistId).then(() => pushRoute("playlist-tracks"));
+	};
+	const playTrack = (index) => {
+		const netease = useNeteaseStore.getState();
+		if (!netease.tracks[index]) return;
+		useNeteaseStore.setState({ selectedTrackIndex: index });
+		usePlayerStore.getState().replaceQueue(netease.tracks, index);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("main", {
 		role: "application",
 		"aria-label": "Lionel Music",
@@ -27876,7 +27959,9 @@ function App() {
 				navigation,
 				onStep: handleStep,
 				onMenu: () => setNavigation((state) => goBack(state)),
-				onSelect: handleSelect
+				onSelect: handleSelect,
+				onOpenPlaylist: openPlaylist,
+				onPlayTrack: playTrack
 			})
 		}), menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(DesktopPetMenu, {
 			opacity,
@@ -27884,10 +27969,11 @@ function App() {
 			alwaysOnTop,
 			onClose: closeMenu,
 			onOpenAccount: () => {
-				setNavigation((state) => ({
-					...state,
-					stack: ["account"]
-				}));
+				pushRoute("account");
+				setMenuOpen(false);
+			},
+			onOpenPlaylists: () => {
+				pushRoute("playlists");
 				setMenuOpen(false);
 			},
 			onOpacityChange: setOpacity,

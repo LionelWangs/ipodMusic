@@ -161,4 +161,19 @@ describe("DesktopPetMenu", () => {
     await userEvent.click(within(menu).getByRole("button", { name: "暂停" }));
     expect(usePlayerStore.getState().isPlaying).toBe(false);
   });
+
+  it("opens the synced playlist list from the menu", async () => {
+    render(<App />);
+    const menu = openMenu();
+
+    await userEvent.click(within(menu).getByRole("button", { name: /我的歌单/ }));
+
+    expect(screen.getByTestId("ipod-screen")).toHaveAttribute(
+      "data-route",
+      "playlists",
+    );
+    expect(
+      screen.queryByRole("dialog", { name: "播放器菜单" }),
+    ).not.toBeInTheDocument();
+  });
 });

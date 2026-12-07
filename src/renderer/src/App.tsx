@@ -8,6 +8,7 @@ import {
   goBack,
   moveSelection,
   selectCurrentItem,
+  type IpodRoute,
 } from "./features/ipod-menu/navigation";
 import { usePlayerStore } from "./features/player/player-store";
 import { useAudioPlayer } from "./hooks/use-audio-player";
@@ -84,6 +85,30 @@ export default function App() {
     setNavigation((state) => selectCurrentItem(state));
   };
 
+  const pushRoute = (route: IpodRoute) => {
+    setNavigation((state) => ({
+      ...state,
+      stack: [...state.stack.filter((item) => item !== route), route],
+    }));
+  };
+
+  const openPlaylist = (playlistId: string) => {
+    void useNeteaseStore
+      .getState()
+      .loadTracks(playlistId)
+      .then(() => pushRoute("playlist-tracks"));
+  };
+
+  const playTrack = (index: number) => {
+    const netease = useNeteaseStore.getState();
+    if (!netease.tracks[index]) {
+      return;
+    }
+
+    useNeteaseStore.setState({ selectedTrackIndex: index });
+    usePlayerStore.getState().replaceQueue(netease.tracks, index);
+  };
+
   return (
     <main
       role="application"
@@ -103,6 +128,8 @@ export default function App() {
           onStep={handleStep}
           onMenu={() => setNavigation((state) => goBack(state))}
           onSelect={handleSelect}
+          onOpenPlaylist={openPlaylist}
+          onPlayTrack={playTrack}
         />
       </div>
 
@@ -113,7 +140,11 @@ export default function App() {
           alwaysOnTop={alwaysOnTop}
           onClose={closeMenu}
           onOpenAccount={() => {
-            setNavigation((state) => ({ ...state, stack: ["account"] }));
+            pushRoute("account");
+            setMenuOpen(false);
+          }}
+          onOpenPlaylists={() => {
+            pushRoute("playlists");
             setMenuOpen(false);
           }}
           onOpacityChange={setOpacity}

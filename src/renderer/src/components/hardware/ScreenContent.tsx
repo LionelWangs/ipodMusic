@@ -17,6 +17,8 @@ interface ScreenContentProps {
   route: IpodRoute;
   selectedIndex: number;
   skin: SkinDefinition;
+  onOpenPlaylist(playlistId: string): void;
+  onPlayTrack(index: number): void;
 }
 
 function formatDuration(milliseconds: number): string {
@@ -30,6 +32,8 @@ export function ScreenContent({
   route,
   selectedIndex,
   skin,
+  onOpenPlaylist,
+  onPlayTrack,
 }: ScreenContentProps) {
   const reduceMotion = useReducedMotion();
   const selectedMenuItemRef = useRef<HTMLLIElement>(null);
@@ -168,11 +172,11 @@ export function ScreenContent({
               </div>
             )
           ) : route === "account" ? (
-            <NeteaseAccount />
+            <NeteaseAccount onOpenPlaylist={onOpenPlaylist} />
           ) : route === "playlists" ? (
-            <NeteasePlaylists />
+            <NeteasePlaylists onOpenPlaylist={onOpenPlaylist} />
           ) : route === "playlist-tracks" ? (
-            <NeteaseTracks />
+            <NeteaseTracks onPlayTrack={onPlayTrack} />
           ) : (
             <div className="screen-placeholder">
               <span>{routeTitle.toUpperCase()}</span>

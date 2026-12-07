@@ -3,6 +3,7 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   Check,
   Disc3,
+  ListMusic,
   Palette,
   Pause,
   Pin,
@@ -24,6 +25,7 @@ interface DesktopPetMenuProps {
   alwaysOnTop: boolean;
   onClose(): void;
   onOpenAccount(): void;
+  onOpenPlaylists(): void;
   onOpacityChange(value: number): void;
   onScaleChange(value: number): void;
   onAlwaysOnTopChange(value: boolean): void;
@@ -37,6 +39,7 @@ export function DesktopPetMenu({
   alwaysOnTop,
   onClose,
   onOpenAccount,
+  onOpenPlaylists,
   onOpacityChange,
   onScaleChange,
   onAlwaysOnTopChange,
@@ -251,6 +254,20 @@ export function DesktopPetMenu({
                 <span className="pet-menu__account-copy">
                   <strong>账号登录</strong>
                   <small>扫码登录网易云音乐</small>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="pet-menu__account"
+                onClick={onOpenPlaylists}
+              >
+                <span className="pet-menu__account-icon">
+                  <ListMusic size={16} aria-hidden="true" />
+                </span>
+                <span className="pet-menu__account-copy">
+                  <strong>我的歌单</strong>
+                  <small>查看已同步的网易云歌单</small>
                 </span>
               </button>
 

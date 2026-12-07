@@ -737,21 +737,41 @@ select {
 }
 
 .screen-netease-account-list li {
+  padding: 0;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.screen-netease-account-row {
   display: flex;
+  width: 100%;
   justify-content: space-between;
   gap: 8px;
   padding: 4px 6px;
-  background: rgba(255, 255, 255, 0.07);
+  border: 0;
+  color: inherit;
+  background: transparent;
   font-size: 6px;
+  text-align: left;
+  cursor: pointer;
 }
 
-.screen-netease-account-list li span:first-child {
+.screen-netease-account-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.screen-netease-account-row:focus-visible,
+.screen-netease-row-button:focus-visible {
+  outline: 1px solid #d8ff68;
+  outline-offset: -1px;
+}
+
+.screen-netease-account-row span:first-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.screen-netease-account-list li span:last-child {
+.screen-netease-account-row span:last-child {
   flex: 0 0 auto;
   opacity: 0.62;
 }
@@ -779,14 +799,28 @@ select {
 }
 
 .screen-netease-list li {
+  min-height: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.screen-netease-row-button {
   display: grid;
+  width: 100%;
   grid-template-columns: 26px minmax(0, 1fr) auto;
+  min-height: 28px;
   align-items: center;
   gap: 5px;
-  min-height: 28px;
   padding: 2px 3px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border: 0;
+  color: inherit;
+  background: transparent;
   font-size: 6.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.screen-netease-row-button:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .screen-netease-list img,
@@ -2362,6 +2396,10 @@ select {
 }
 
 .pet-menu__account + .pet-menu__section {
+  margin-top: 9px;
+}
+
+.pet-menu__account + .pet-menu__account {
   margin-top: 9px;
 }
 
