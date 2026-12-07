@@ -74,7 +74,7 @@ export function useAudioPlayer(): void {
     return () => {
       cancelled = true;
     };
-  }, [track?.id, track?.source]);
+  }, [track]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -103,5 +103,5 @@ export function useAudioPlayer(): void {
     }, 250);
 
     return () => window.clearInterval(timer);
-  }, [isPlaying, track?.source, track?.durationMs]);
+  }, [isPlaying, track]);
 }

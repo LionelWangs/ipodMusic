@@ -31,6 +31,16 @@ test("all skins stay playable from the transparent desktop-pet player", async ()
         () => getComputedStyle(document.body).backgroundColor,
       ),
     ).toBe("rgba(0, 0, 0, 0)");
+    expect(
+      await page.locator(".ipod-hardware-image").evaluate(
+        (element) => getComputedStyle(element).filter,
+      ),
+    ).toBe("none");
+    expect(
+      await page.locator(".desktop-pet-stage").evaluate(
+        (element) => getComputedStyle(element, "::after").content,
+      ),
+    ).toBe("none");
 
     await page.screenshot({
       path: join(screenshotDir, "classic.png"),
@@ -72,9 +82,9 @@ test("all skins stay playable from the transparent desktop-pet player", async ()
       menu.getByRole("button", { name: "关闭菜单" }),
       menu.getByRole("tab", { name: "外观" }),
       menu.getByRole("tab", { name: "系统" }),
-      page.getByRole("button", { name: "上一首" }),
-      page.getByRole("button", { name: "下一首" }),
-      page.getByRole("button", { name: "确认" }),
+      page.locator(".click-wheel__control--previous"),
+      page.locator(".click-wheel__control--next"),
+      page.locator(".click-wheel__center"),
       menu.getByRole("slider", { name: "尺寸缩放" }),
     ]) {
       const targetBox = await locator.boundingBox();

@@ -124,9 +124,11 @@ describe("IpodDevice composition", () => {
     });
 
     fireEvent.pointerMove(device, { clientX: 500, clientY: 100 });
-    expect(device.style.getPropertyValue("--tilt-y")).not.toBe("0deg");
+    expect(device.style.getPropertyValue("--tilt-x")).toBe("2.75deg");
+    expect(device.style.getPropertyValue("--tilt-y")).toBe("3.50deg");
 
     fireEvent.pointerLeave(device);
+    expect(device.style.getPropertyValue("--tilt-x")).toBe("0deg");
     expect(device.style.getPropertyValue("--tilt-y")).toBe("0deg");
   });
 

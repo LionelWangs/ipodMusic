@@ -1,6 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useNeteaseStore } from "../../state/netease-store";
 
+function hasDesktopNetease(): boolean {
+  return Boolean(window.lionel?.netease);
+}
+
 export function NeteaseAccount() {
   const phase = useNeteaseStore((state) => state.phase);
   const qrimg = useNeteaseStore((state) => state.qrimg);
@@ -36,6 +40,16 @@ export function NeteaseAccount() {
           {nickname ?? profile?.nickname ?? "网易云用户"}
         </strong>
         <span className="screen-netease__hint">已登录 · 歌单已同步</span>
+      </div>
+    );
+  }
+
+  if (!hasDesktopNetease()) {
+    return (
+      <div className="screen-netease">
+        <span className="screen-netease__label">NETEASE CLOUD</span>
+        <span className="screen-netease__hint">网页预览不支持扫码登录</span>
+        <span className="screen-netease__hint">请在桌面版 Account 中扫码</span>
       </div>
     );
   }
@@ -77,7 +91,11 @@ export function NeteasePlaylists() {
       <div className="screen-netease">
         <span className="screen-netease__label">PLAYLISTS</span>
         <span className="screen-netease__hint">
-          {phase === "logged-in" ? "暂无歌单" : "先在 Account 扫码登录"}
+          {phase === "logged-in"
+            ? "暂无歌单"
+            : hasDesktopNetease()
+              ? "先在 Account 扫码登录"
+              : "请在桌面版扫码后查看歌单"}
         </span>
       </div>
     );

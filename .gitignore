@@ -9,5 +9,7 @@ playwright-report/
 .workbuddy/
 .idea/
 assets/
+!docs/web/assets/
+!docs/web/assets/**
 __pycache__/
 

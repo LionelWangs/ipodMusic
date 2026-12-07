@@ -241,7 +241,9 @@ export function IpodDevice({
       onDoubleClick={resetView}
       style={
         {
-          "--tilt-y": frontFacing ? `${signedYaw}deg` : "0deg",
+          "--tilt-x": tilt.tiltX,
+          "--tilt-y": tilt.tiltY,
+          "--yaw-tilt": frontFacing ? `${signedYaw}deg` : "0deg",
           "--light-x": tilt.lightX,
           "--light-y": tilt.lightY,
         } as CSSProperties

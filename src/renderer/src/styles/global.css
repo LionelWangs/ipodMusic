@@ -1626,6 +1626,7 @@ select {
 .ipod-device {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
+  --yaw-tilt: 0deg;
   --light-x: 50%;
   --light-y: 24%;
   position: relative;
@@ -1645,7 +1646,7 @@ select {
   background: transparent;
   box-shadow: none;
   transform: perspective(1500px) rotateX(var(--tilt-x))
-    rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+    rotateY(calc(var(--tilt-y) + var(--yaw-tilt))) translate3d(0, 0, 0);
   transform-style: preserve-3d;
   transition:
     transform 110ms linear,
@@ -2072,7 +2073,7 @@ select {
     width: min(390px, 52vh, calc(100vw - 48px));
     height: auto;
     transform: perspective(1500px) rotateX(var(--tilt-x))
-      rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+      rotateY(calc(var(--tilt-y) + var(--yaw-tilt))) translate3d(0, 0, 0);
   }
 
   .ipod-device .click-wheel {
@@ -2105,25 +2106,6 @@ select {
   perspective-origin: 50% 38%;
   background: transparent;
   transition: opacity 160ms ease;
-}
-
-.desktop-pet-stage::after {
-  content: "";
-  position: absolute;
-  right: 50%;
-  bottom: 1.8%;
-  width: min(75%, 390px);
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    rgba(0, 0, 0, 0.46),
-    rgba(0, 0, 0, 0.12) 54%,
-    transparent 75%
-  );
-  filter: blur(10px);
-  transform: translateX(50%);
-  pointer-events: none;
 }
 
 .ipod-window-grip {
@@ -2956,9 +2938,6 @@ select {
   user-select: none;
   pointer-events: none;
   will-change: transform;
-  filter:
-    drop-shadow(0 34px 30px rgba(0, 0, 0, 0.5))
-    drop-shadow(0 9px 7px rgba(0, 0, 0, 0.3));
   transform: translateZ(0);
 }
 
