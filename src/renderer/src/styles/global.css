@@ -710,6 +710,41 @@ select {
   opacity: 0.72;
 }
 
+.screen-netease--account {
+  justify-content: flex-start;
+  gap: 5px;
+  padding-top: 9px;
+}
+
+.screen-netease-account-list {
+  display: grid;
+  width: 100%;
+  gap: 3px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screen-netease-account-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 6px;
+}
+
+.screen-netease-account-list li span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen-netease-account-list li span:last-child {
+  flex: 0 0 auto;
+  opacity: 0.62;
+}
+
 .screen-netease__qr {
   width: 92px;
   height: 92px;
@@ -2223,6 +2258,7 @@ select {
 
 .pet-menu__icon-button:focus-visible,
 .pet-menu__tabs button:focus-visible,
+.pet-menu__account:focus-visible,
 .pet-menu__skin:focus-visible,
 .pet-menu__system-row:focus-visible,
 .pet-menu__quit:focus-visible {
@@ -2264,6 +2300,55 @@ select {
   flex: 1 1 auto;
   overflow: auto;
   padding: 8px 12px 12px;
+}
+
+.pet-menu__account {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(216, 255, 104, 0.24);
+  border-radius: 12px;
+  color: var(--app-ink);
+  background: rgba(216, 255, 104, 0.08);
+  cursor: pointer;
+  text-align: left;
+}
+
+.pet-menu__account:hover {
+  background: rgba(216, 255, 104, 0.14);
+}
+
+.pet-menu__account + .pet-menu__section {
+  margin-top: 9px;
+}
+
+.pet-menu__account-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 9px;
+  color: #d8ff68;
+  background: rgba(216, 255, 104, 0.12);
+}
+
+.pet-menu__account-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.pet-menu__account-copy strong {
+  font-size: 12px;
+}
+
+.pet-menu__account-copy small {
+  color: rgba(245, 243, 238, 0.48);
+  font-size: 9px;
 }
 
 .pet-menu__section {

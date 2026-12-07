@@ -11641,10 +11641,10 @@ var init_createLucideIcon = __esmMin((() => {
 	init_Icon();
 }));
 // node_modules/lucide-react/dist/esm/icons/battery-medium.mjs
-var __iconData$11, BatteryMedium;
+var __iconData$12, BatteryMedium;
 var init_battery_medium = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$11 = {
+	__iconData$12 = {
 		name: "battery-medium",
 		size: 24,
 		node: [
@@ -11670,14 +11670,14 @@ var init_battery_medium = __esmMin((() => {
 			}]
 		]
 	};
-	__iconData$11.node;
-	BatteryMedium = createLucideIcon(__iconData$11);
+	__iconData$12.node;
+	BatteryMedium = createLucideIcon(__iconData$12);
 }));
 // node_modules/lucide-react/dist/esm/icons/check.mjs
-var __iconData$10, Check;
+var __iconData$11, Check;
 var init_check = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$10 = {
+	__iconData$11 = {
 		name: "check",
 		size: 24,
 		node: [["path", {
@@ -11685,14 +11685,14 @@ var init_check = __esmMin((() => {
 			key: "1gmf2c"
 		}]]
 	};
-	__iconData$10.node;
-	Check = createLucideIcon(__iconData$10);
+	__iconData$11.node;
+	Check = createLucideIcon(__iconData$11);
 }));
 // node_modules/lucide-react/dist/esm/icons/disc-3.mjs
-var __iconData$9, Disc3;
+var __iconData$10, Disc3;
 var init_disc_3 = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$9 = {
+	__iconData$10 = {
 		name: "disc-3",
 		size: 24,
 		node: [
@@ -11718,14 +11718,14 @@ var init_disc_3 = __esmMin((() => {
 			}]
 		]
 	};
-	__iconData$9.node;
-	Disc3 = createLucideIcon(__iconData$9);
+	__iconData$10.node;
+	Disc3 = createLucideIcon(__iconData$10);
 }));
 // node_modules/lucide-react/dist/esm/icons/palette.mjs
-var __iconData$8, Palette;
+var __iconData$9, Palette;
 var init_palette = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$8 = {
+	__iconData$9 = {
 		name: "palette",
 		size: 24,
 		node: [
@@ -11763,14 +11763,14 @@ var init_palette = __esmMin((() => {
 			}]
 		]
 	};
-	__iconData$8.node;
-	Palette = createLucideIcon(__iconData$8);
+	__iconData$9.node;
+	Palette = createLucideIcon(__iconData$9);
 }));
 // node_modules/lucide-react/dist/esm/icons/pause.mjs
-var __iconData$7, Pause;
+var __iconData$8, Pause;
 var init_pause = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$7 = {
+	__iconData$8 = {
 		name: "pause",
 		size: 24,
 		node: [["rect", {
@@ -11789,14 +11789,14 @@ var init_pause = __esmMin((() => {
 			key: "1wsw3u"
 		}]]
 	};
-	__iconData$7.node;
-	Pause = createLucideIcon(__iconData$7);
+	__iconData$8.node;
+	Pause = createLucideIcon(__iconData$8);
 }));
 // node_modules/lucide-react/dist/esm/icons/pin.mjs
-var __iconData$6, Pin;
+var __iconData$7, Pin;
 var init_pin = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$6 = {
+	__iconData$7 = {
 		name: "pin",
 		size: 24,
 		node: [["path", {
@@ -11807,14 +11807,14 @@ var init_pin = __esmMin((() => {
 			key: "1nkz8b"
 		}]]
 	};
-	__iconData$6.node;
-	Pin = createLucideIcon(__iconData$6);
+	__iconData$7.node;
+	Pin = createLucideIcon(__iconData$7);
 }));
 // node_modules/lucide-react/dist/esm/icons/play.mjs
-var __iconData$5, Play;
+var __iconData$6, Play;
 var init_play = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$5 = {
+	__iconData$6 = {
 		name: "play",
 		size: 24,
 		node: [["path", {
@@ -11822,14 +11822,14 @@ var init_play = __esmMin((() => {
 			key: "10ikf1"
 		}]]
 	};
-	__iconData$5.node;
-	Play = createLucideIcon(__iconData$5);
+	__iconData$6.node;
+	Play = createLucideIcon(__iconData$6);
 }));
 // node_modules/lucide-react/dist/esm/icons/power.mjs
-var __iconData$4, Power;
+var __iconData$5, Power;
 var init_power = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$4 = {
+	__iconData$5 = {
 		name: "power",
 		size: 24,
 		node: [["path", {
@@ -11840,14 +11840,14 @@ var init_power = __esmMin((() => {
 			key: "obofu9"
 		}]]
 	};
-	__iconData$4.node;
-	Power = createLucideIcon(__iconData$4);
+	__iconData$5.node;
+	Power = createLucideIcon(__iconData$5);
 }));
 // node_modules/lucide-react/dist/esm/icons/settings-2.mjs
-var __iconData$3, Settings2;
+var __iconData$4, Settings2;
 var init_settings_2 = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$3 = {
+	__iconData$4 = {
 		name: "settings-2",
 		size: 24,
 		node: [
@@ -11873,14 +11873,14 @@ var init_settings_2 = __esmMin((() => {
 			}]
 		]
 	};
-	__iconData$3.node;
-	Settings2 = createLucideIcon(__iconData$3);
+	__iconData$4.node;
+	Settings2 = createLucideIcon(__iconData$4);
 }));
 // node_modules/lucide-react/dist/esm/icons/skip-back.mjs
-var __iconData$2, SkipBack;
+var __iconData$3, SkipBack;
 var init_skip_back = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$2 = {
+	__iconData$3 = {
 		name: "skip-back",
 		size: 24,
 		node: [["path", {
@@ -11891,14 +11891,14 @@ var init_skip_back = __esmMin((() => {
 			key: "1ptbpl"
 		}]]
 	};
-	__iconData$2.node;
-	SkipBack = createLucideIcon(__iconData$2);
+	__iconData$3.node;
+	SkipBack = createLucideIcon(__iconData$3);
 }));
 // node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
-var __iconData$1, SkipForward;
+var __iconData$2, SkipForward;
 var init_skip_forward = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$1 = {
+	__iconData$2 = {
 		name: "skip-forward",
 		size: 24,
 		node: [["path", {
@@ -11909,8 +11909,29 @@ var init_skip_forward = __esmMin((() => {
 			key: "zs4d6"
 		}]]
 	};
+	__iconData$2.node;
+	SkipForward = createLucideIcon(__iconData$2);
+}));
+// node_modules/lucide-react/dist/esm/icons/user-round.mjs
+var __iconData$1, UserRound;
+var init_user_round = __esmMin((() => {
+	init_createLucideIcon();
+	__iconData$1 = {
+		name: "user-round",
+		size: 24,
+		node: [["circle", {
+			cx: "12",
+			cy: "8",
+			r: "5",
+			key: "1hypcn"
+		}], ["path", {
+			d: "M20 21a8 8 0 0 0-16 0",
+			key: "rfgkzh"
+		}]],
+		aliases: ["user-2"]
+	};
 	__iconData$1.node;
-	SkipForward = createLucideIcon(__iconData$1);
+	UserRound = createLucideIcon(__iconData$1);
 }));
 // node_modules/lucide-react/dist/esm/icons/x.mjs
 var __iconData, X;
@@ -11944,6 +11965,7 @@ var init_lucide_react = __esmMin((() => {
 	init_settings_2();
 	init_skip_back();
 	init_skip_forward();
+	init_user_round();
 	init_x();
 	init_context();
 	init_Icon();
@@ -12289,7 +12311,7 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
 // src/renderer/src/components/desktop-pet/DesktopPetMenu.tsx
-function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpacityChange, onScaleChange, onAlwaysOnTopChange }) {
+function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, onOpacityChange, onScaleChange, onAlwaysOnTopChange }) {
 	const [activeTab, setActiveTab] = (0, import_react$35.useState)("appearance");
 	const dialogRef = (0, import_react$35.useRef)(null);
 	const closeButtonRef = (0, import_react$35.useRef)(null);
@@ -12412,6 +12434,21 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpacityChange,
 				/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("div", {
 					className: "pet-menu__body",
 					children: activeTab === "appearance" ? /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)(import_jsx_runtime$12.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+							type: "button",
+							className: "pet-menu__account",
+							onClick: onOpenAccount,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
+								className: "pet-menu__account-icon",
+								children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(UserRound, {
+									size: 16,
+									"aria-hidden": "true"
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("span", {
+								className: "pet-menu__account-copy",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("strong", { children: "账号登录" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("small", { children: "扫码登录网易云音乐" })]
+							})]
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
 							className: "pet-menu__section",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
@@ -26734,6 +26771,7 @@ function NeteaseAccount() {
 	const qrimg = useNeteaseStore((state) => state.qrimg);
 	const nickname = useNeteaseStore((state) => state.nickname);
 	const profile = useNeteaseStore((state) => state.profile);
+	const playlists = useNeteaseStore((state) => state.playlists);
 	const error = useNeteaseStore((state) => state.error);
 	const beginLogin = useNeteaseStore((state) => state.beginLogin);
 	const pollQr = useNeteaseStore((state) => state.pollQr);
@@ -26748,7 +26786,7 @@ function NeteaseAccount() {
 		return () => window.clearInterval(timer);
 	}, [phase, pollQr]);
 	if (phase === "logged-in") return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
-		className: "screen-netease",
+		className: "screen-netease screen-netease--account",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
 				className: "screen-netease__label",
@@ -26760,8 +26798,13 @@ function NeteaseAccount() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
 				className: "screen-netease__hint",
-				children: "已登录 · 歌单已同步"
-			})
+				children: playlists.length > 0 ? `已登录 · 已同步 ${playlists.length} 个歌单` : "已登录 · 暂无歌单"
+			}),
+			playlists.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
+				className: "screen-netease-account-list",
+				"aria-label": "最近同步歌单",
+				children: playlists.slice(0, 3).map((playlist) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("li", { children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: playlist.name }), /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("span", { children: [playlist.trackCount, " 首"] })] }, playlist.id))
+			}) : null
 		]
 	});
 	if (!hasDesktopNetease()) return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
@@ -27837,6 +27880,13 @@ function App() {
 			scale,
 			alwaysOnTop,
 			onClose: closeMenu,
+			onOpenAccount: () => {
+				setNavigation((state) => ({
+					...state,
+					stack: ["account"]
+				}));
+				setMenuOpen(false);
+			},
 			onOpacityChange: setOpacity,
 			onScaleChange: setScale,
 			onAlwaysOnTopChange: setAlwaysOnTop

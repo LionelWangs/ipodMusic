@@ -112,6 +112,10 @@ export default function App() {
           scale={scale}
           alwaysOnTop={alwaysOnTop}
           onClose={closeMenu}
+          onOpenAccount={() => {
+            setNavigation((state) => ({ ...state, stack: ["account"] }));
+            setMenuOpen(false);
+          }}
           onOpacityChange={setOpacity}
           onScaleChange={setScale}
           onAlwaysOnTopChange={setAlwaysOnTop}

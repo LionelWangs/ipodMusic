@@ -10,6 +10,7 @@ export function NeteaseAccount() {
   const qrimg = useNeteaseStore((state) => state.qrimg);
   const nickname = useNeteaseStore((state) => state.nickname);
   const profile = useNeteaseStore((state) => state.profile);
+  const playlists = useNeteaseStore((state) => state.playlists);
   const error = useNeteaseStore((state) => state.error);
   const beginLogin = useNeteaseStore((state) => state.beginLogin);
   const pollQr = useNeteaseStore((state) => state.pollQr);
@@ -34,12 +35,26 @@ export function NeteaseAccount() {
 
   if (phase === "logged-in") {
     return (
-      <div className="screen-netease">
+      <div className="screen-netease screen-netease--account">
         <span className="screen-netease__label">ACCOUNT</span>
         <strong className="screen-netease__title">
           {nickname ?? profile?.nickname ?? "网易云用户"}
         </strong>
-        <span className="screen-netease__hint">已登录 · 歌单已同步</span>
+        <span className="screen-netease__hint">
+          {playlists.length > 0
+            ? `已登录 · 已同步 ${playlists.length} 个歌单`
+            : "已登录 · 暂无歌单"}
+        </span>
+        {playlists.length > 0 ? (
+          <ul className="screen-netease-account-list" aria-label="最近同步歌单">
+            {playlists.slice(0, 3).map((playlist) => (
+              <li key={playlist.id}>
+                <span>{playlist.name}</span>
+                <span>{playlist.trackCount} 首</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     );
   }

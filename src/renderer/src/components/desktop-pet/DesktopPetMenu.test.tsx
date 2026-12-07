@@ -124,4 +124,21 @@ describe("DesktopPetMenu", () => {
     expect(appearance).toHaveFocus();
     expect(appearance).toHaveAttribute("aria-selected", "true");
   });
+
+  it("opens the NetEase login screen from a direct menu entry", async () => {
+    render(<App />);
+    const menu = openMenu();
+
+    await userEvent.click(
+      within(menu).getByRole("button", { name: /账号登录/ }),
+    );
+
+    expect(screen.getByTestId("ipod-screen")).toHaveAttribute(
+      "data-route",
+      "account",
+    );
+    expect(
+      screen.queryByRole("dialog", { name: "播放器菜单" }),
+    ).not.toBeInTheDocument();
+  });
 });

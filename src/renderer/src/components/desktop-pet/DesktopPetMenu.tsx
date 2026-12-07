@@ -7,6 +7,7 @@ import {
   Pin,
   Power,
   Settings2,
+  UserRound,
   X,
 } from "lucide-react";
 import { SKINS } from "../../skins/registry";
@@ -17,6 +18,7 @@ interface DesktopPetMenuProps {
   scale: number;
   alwaysOnTop: boolean;
   onClose(): void;
+  onOpenAccount(): void;
   onOpacityChange(value: number): void;
   onScaleChange(value: number): void;
   onAlwaysOnTopChange(value: boolean): void;
@@ -29,6 +31,7 @@ export function DesktopPetMenu({
   scale,
   alwaysOnTop,
   onClose,
+  onOpenAccount,
   onOpacityChange,
   onScaleChange,
   onAlwaysOnTopChange,
@@ -197,6 +200,20 @@ export function DesktopPetMenu({
         <div className="pet-menu__body">
           {activeTab === "appearance" ? (
             <>
+              <button
+                type="button"
+                className="pet-menu__account"
+                onClick={onOpenAccount}
+              >
+                <span className="pet-menu__account-icon">
+                  <UserRound size={16} aria-hidden="true" />
+                </span>
+                <span className="pet-menu__account-copy">
+                  <strong>账号登录</strong>
+                  <small>扫码登录网易云音乐</small>
+                </span>
+              </button>
+
               <div className="pet-menu__section">
                 <span className="pet-menu__section-title">播放器外观</span>
                 <div className="pet-menu__skins">
