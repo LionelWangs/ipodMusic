@@ -63,11 +63,29 @@ npm run build
 npx electron .
 ```
 
-生成 macOS arm64 DMG：
+### macOS DMG 打包
+
+先安装依赖，然后执行：
 
 ```bash
 npm run dist:mac
 ```
+
+产物位于：
+
+```text
+dist/Lionel-Music-0.1.0-arm64.dmg
+```
+
+打包配置写在 `package.json` 的 `build` 字段中：应用 ID 为 `com.lionel.music`，图标使用 `build/icon.icns`，目标架构为 macOS arm64，输出目录为 `dist`。`electronDist` 指向本地已安装的 Electron，避免打包时重复下载运行时。
+
+DMG 使用 ad-hoc 签名，不包含 Apple Developer ID 签名和公证。首次打开下载的应用时，macOS 可能提示未验证开发者；可在“系统设置 → 隐私与安全性”中选择仍要打开，或执行：
+
+```bash
+xattr -d com.apple.quarantine dist/Lionel-Music-0.1.0-arm64.dmg
+```
+
+已发布的 DMG 可从 README 顶部的“下载 macOS DMG”链接获取。
 
 ## 操作方式
 
