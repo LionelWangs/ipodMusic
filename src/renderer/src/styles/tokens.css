@@ -1,0 +1,90 @@
+:root {
+  --app-bg: #0d0f10;
+  --app-ink: #f5f3ee;
+  --app-muted: #9b9d98;
+  --app-line: rgba(255, 255, 255, 0.1);
+  --panel-bg: #17191b;
+  --panel-glass: rgba(23, 25, 27, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --shell-metal: linear-gradient(145deg, #f1f2f2, #cdd1d3 45%, #aeb3b6);
+  --shell-edge: rgba(255, 255, 255, 0.72);
+  --shell-shadow: rgba(18, 23, 26, 0.38);
+  --screen-bg: #c9d1c4;
+  --screen-ink: #253125;
+  --screen-muted: rgba(37, 49, 37, 0.68);
+  --wheel-bg: linear-gradient(145deg, #fafafa, #d6d8d8 59%, #bfc2c3);
+  --wheel-ink: #686d6e;
+  --wheel-shadow: rgba(88, 95, 97, 0.22);
+  --accent: #435345;
+  --accent-soft: rgba(67, 83, 69, 0.2);
+  --screen-glow: rgba(36, 50, 35, 0.35);
+  --motion-menu: 240ms;
+  --motion-panel: 380ms;
+  --motion-skin: 520ms;
+  color-scheme: dark;
+}
+
+[data-skin="classic"] {
+  --shell-metal: linear-gradient(145deg, #f1f2f2, #cdd1d3 45%, #aeb3b6);
+  --shell-edge: rgba(255, 255, 255, 0.78);
+  --shell-shadow: rgba(18, 23, 26, 0.38);
+  --screen-bg: #c9d1c4;
+  --screen-ink: #253125;
+  --screen-muted: rgba(37, 49, 37, 0.68);
+  --wheel-bg: linear-gradient(145deg, #fafafa, #d6d8d8 59%, #bfc2c3);
+  --wheel-ink: #686d6e;
+  --wheel-shadow: rgba(88, 95, 97, 0.22);
+  --accent: #435345;
+  --accent-soft: rgba(67, 83, 69, 0.2);
+  --screen-glow: rgba(36, 50, 35, 0.35);
+  --motion-menu: 240ms;
+  --motion-skin: 520ms;
+}
+
+[data-skin="midnight"] {
+  --shell-metal: linear-gradient(150deg, #292c2e, #111315 46%, #050606);
+  --shell-edge: rgba(255, 255, 255, 0.28);
+  --shell-shadow: rgba(0, 0, 0, 0.64);
+  --screen-bg: #050606;
+  --screen-ink: #fff8f2;
+  --screen-muted: rgba(255, 248, 242, 0.58);
+  --wheel-bg: linear-gradient(145deg, #303335, #191b1c 62%, #0c0d0e);
+  --wheel-ink: rgba(255, 255, 255, 0.5);
+  --wheel-shadow: rgba(0, 0, 0, 0.52);
+  --accent: #e9413b;
+  --accent-soft: rgba(233, 65, 59, 0.18);
+  --screen-glow: rgba(0, 0, 0, 0.9);
+  --motion-menu: 190ms;
+  --motion-skin: 600ms;
+}
+
+[data-skin="clear"] {
+  --shell-metal:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.66),
+      rgba(255, 255, 255, 0.16) 34%,
+      transparent 50%
+    ),
+    rgba(193, 217, 214, 0.44);
+  --shell-edge: rgba(255, 255, 255, 0.74);
+  --shell-shadow: rgba(20, 47, 45, 0.36);
+  --screen-bg: #17302e;
+  --screen-ink: #effffa;
+  --screen-muted: rgba(239, 255, 250, 0.66);
+  --wheel-bg:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.5),
+      rgba(194, 220, 216, 0.2) 56%,
+      rgba(63, 91, 87, 0.12)
+    );
+  --wheel-ink: rgba(41, 70, 66, 0.68);
+  --wheel-shadow: rgba(31, 56, 53, 0.2);
+  --accent: #b87750;
+  --accent-soft: rgba(184, 119, 80, 0.2);
+  --screen-glow: rgba(4, 20, 18, 0.44);
+  --motion-menu: 280ms;
+  --motion-skin: 680ms;
+}
+

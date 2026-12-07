@@ -1,0 +1,28 @@
+import type { NeteaseApi } from "./netease";
+
+export type DesktopPlatform = "darwin" | "win32" | "linux";
+
+export interface PetControlsApi {
+  setScale(scale: number): Promise<void>;
+  setAlwaysOnTop(value: boolean): Promise<void>;
+  quit(): Promise<void>;
+}
+
+export interface LionelDesktopApi {
+  platform: DesktopPlatform;
+  pet: PetControlsApi;
+  netease: NeteaseApi;
+}
+
+export const PET_IPC_CHANNELS = {
+  setScale: "lionel:pet:set-scale",
+  setAlwaysOnTop: "lionel:pet:set-always-on-top",
+  quit: "lionel:pet:quit",
+} as const;
+
+declare global {
+  interface Window {
+    lionel?: LionelDesktopApi;
+  }
+}
+

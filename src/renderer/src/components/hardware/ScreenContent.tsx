@@ -1,0 +1,172 @@
+import { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  getMenuItems,
+  getRouteTitle,
+  type IpodRoute,
+} from "../../features/ipod-menu/menu-data";
+import { usePlayerStore } from "../../features/player/player-store";
+import type { SkinDefinition } from "../../skins/types";
+import {
+  NeteaseAccount,
+  NeteasePlaylists,
+  NeteaseTracks,
+} from "./NeteaseScreens";
+
+interface ScreenContentProps {
+  route: IpodRoute;
+  selectedIndex: number;
+  skin: SkinDefinition;
+}
+
+function formatDuration(milliseconds: number): string {
+  const totalSeconds = Math.floor(milliseconds / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+export function ScreenContent({
+  route,
+  selectedIndex,
+  skin,
+}: ScreenContentProps) {
+  const reduceMotion = useReducedMotion();
+  const selectedMenuItemRef = useRef<HTMLLIElement>(null);
+  const queue = usePlayerStore((state) => state.queue);
+  const currentIndex = usePlayerStore((state) => state.currentIndex);
+  const progressMs = usePlayerStore((state) => state.progressMs);
+  const isPlaying = usePlayerStore((state) => state.isPlaying);
+  const track = queue[currentIndex] ?? queue[0];
+  const menuItems = getMenuItems(route);
+  const routeTitle = getRouteTitle(route);
+  const isMenuRoute = menuItems.length > 0;
+  const selectedLabel = isMenuRoute
+    ? menuItems[Math.min(selectedIndex, menuItems.length - 1)]?.label
+    : routeTitle;
+
+  useEffect(() => {
+    selectedMenuItemRef.current?.scrollIntoView?.({
+      block: "nearest",
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [reduceMotion, route, selectedIndex]);
+
+  return (
+    <div
+      className={`screen-content screen-content--${skin.id}`}
+      data-testid="ipod-screen"
+      data-route={route}
+    >
+      <div className="sr-only" role="status" aria-live="polite">
+        {`当前选择：${selectedLabel}，第 ${
+          isMenuRoute ? Math.min(selectedIndex + 1, menuItems.length) : 1
+        } 项，共 ${isMenuRoute ? menuItems.length : 1} 项`}
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={route}
+          className="screen-content__page"
+          initial={
+            reduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  x: route === "now-playing" ? 18 : -12,
+                }
+          }
+          animate={{ opacity: 1, x: 0 }}
+          exit={reduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }}
+          transition={{
+            duration: reduceMotion ? 0 : skin.motion.menuDurationMs / 1000,
+            ease: [0.2, 0.8, 0.2, 1],
+          }}
+        >
+          <div className="screen-content__topline">
+            <span>
+              {isMenuRoute ||
+              route === "account" ||
+              route === "playlists" ||
+              route === "playlist-tracks"
+                ? routeTitle
+                : "Now Playing"}
+            </span>
+            <span>
+              {isMenuRoute
+                ? `${Math.min(selectedIndex + 1, menuItems.length)} / ${menuItems.length}`
+                : isPlaying
+                  ? "PLAYING"
+                  : "PAUSED"}
+            </span>
+          </div>
+
+          {isMenuRoute ? (
+            <>
+              <div className="screen-now-mini">
+                <img src={track.album.artworkUrl} alt="" />
+                <div>
+                  <span>ON DECK</span>
+                  <strong data-testid="current-track-title">
+                    {track.title}
+                  </strong>
+                  <small>{track.artists.map((artist) => artist.name).join(", ")}</small>
+                </div>
+              </div>
+              <ul className="screen-menu-list" aria-label={`${routeTitle} 菜单`}>
+                {menuItems.map((item, index) => (
+                  <li
+                    key={item.route}
+                    ref={index === selectedIndex ? selectedMenuItemRef : null}
+                    className={index === selectedIndex ? "is-selected" : ""}
+                    aria-current={
+                      index === selectedIndex ? "true" : undefined
+                    }
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">›</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : route === "now-playing" ? (
+            <div className="screen-now-playing">
+              <img src={track.album.artworkUrl} alt={`${track.album.name} 封面`} />
+              <div className="screen-now-playing__copy">
+                <span>NOW PLAYING</span>
+                <strong data-testid="current-track-title">{track.title}</strong>
+                <small>
+                  {track.artists.map((artist) => artist.name).join(", ")} ·{" "}
+                  {track.album.name}
+                </small>
+              </div>
+              <div className="screen-now-playing__progress">
+                <span
+                  style={{
+                    width: `${Math.min((progressMs / track.durationMs) * 100, 100)}%`,
+                  }}
+                />
+              </div>
+              <div className="screen-now-playing__time">
+                <span>{formatDuration(progressMs)}</span>
+                <span>{formatDuration(track.durationMs)}</span>
+              </div>
+            </div>
+          ) : route === "account" ? (
+            <NeteaseAccount />
+          ) : route === "playlists" ? (
+            <NeteasePlaylists />
+          ) : route === "playlist-tracks" ? (
+            <NeteaseTracks />
+          ) : (
+            <div className="screen-placeholder">
+              <span>{routeTitle.toUpperCase()}</span>
+              <strong>{route === "search" ? "Search music" : routeTitle}</strong>
+              <small>Connected to your music library</small>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
