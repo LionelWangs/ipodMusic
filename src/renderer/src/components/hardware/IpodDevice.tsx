@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type {
   CSSProperties,
-  MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from "react";
 import { BatteryMedium } from "lucide-react";
@@ -40,10 +39,6 @@ const HARDWARE_VIEWS = import.meta.glob(
 const ANGLE_COUNT = 60;
 const ANGLE_STEP = 360 / ANGLE_COUNT;
 
-function normalizeDegrees(value: number): number {
-  return ((value % 360) + 360) % 360;
-}
-
 function getHardwareView(skin: SkinDefinition["id"], yaw: number): string {
   const index = Math.round(yaw / ANGLE_STEP) % ANGLE_COUNT;
   const key = `../../assets/hardware/views/${skin}-a${String(index).padStart(3, "0")}.webp`;
@@ -58,6 +53,7 @@ interface IpodDeviceProps {
   onSelect(): void;
   onOpenPlaylist(playlistId: string): void;
   onPlayTrack(index: number): void;
+  flipped: boolean;
 }
 
 export function IpodDevice({
@@ -68,6 +64,7 @@ export function IpodDevice({
   onSelect,
   onOpenPlaylist,
   onPlayTrack,
+  flipped,
 }: IpodDeviceProps) {
   const [tilt, setTilt] = useState({
     tiltX: "0deg",
@@ -75,16 +72,8 @@ export function IpodDevice({
     lightX: "50%",
     lightY: "24%",
   });
-  const [yaw, setYaw] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
   const preloadedFrames = useRef<HTMLImageElement[]>([]);
-  const animationFrame = useRef<number | null>(null);
-  const targetYaw = useRef(0);
-  const dragStart = useRef<{
-    pointerId: number;
-    x: number;
-    yaw: number;
-  } | null>(null);
+  const yaw = flipped ? 180 : 0;
   const reduceMotion = useReducedMotion();
   const isPlaying = usePlayerStore((state) => state.isPlaying);
   const togglePlaying = usePlayerStore((state) => state.togglePlaying);
@@ -111,57 +100,19 @@ export function IpodDevice({
       });
 
     return () => {
-      if (animationFrame.current !== null) {
-        window.cancelAnimationFrame(animationFrame.current);
-      }
       preloadedFrames.current = [];
     };
   }, [skin.id]);
-
-  const scheduleViewUpdate = (nextYaw: number) => {
-    targetYaw.current = nextYaw;
-
-    if (animationFrame.current !== null) {
-      return;
-    }
-
-    animationFrame.current = window.requestAnimationFrame(() => {
-      setYaw(targetYaw.current);
-      animationFrame.current = null;
-    });
-  };
-
-  const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
-    if (
-      reduceMotion ||
-      event.button !== 0 ||
-      (event.target instanceof HTMLElement &&
-        event.target.closest(".click-wheel"))
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    dragStart.current = {
-      pointerId: event.pointerId,
-      x: event.clientX,
-      yaw,
-    };
-    targetYaw.current = yaw;
-    setIsDragging(true);
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
     if (reduceMotion) {
       return;
     }
 
-    if (dragStart.current?.pointerId === event.pointerId) {
-      const deltaX = event.clientX - dragStart.current.x;
-      scheduleViewUpdate(
-        normalizeDegrees(dragStart.current.yaw + deltaX * 1.15),
-      );
+    if (
+      event.target instanceof HTMLElement &&
+      event.target.closest(".click-wheel")
+    ) {
       return;
     }
 
@@ -176,47 +127,14 @@ export function IpodDevice({
     );
 
     setTilt({
-      tiltX: `${((0.5 - normalizedY) * 5.5).toFixed(2)}deg`,
-      tiltY: `${((normalizedX - 0.5) * 7).toFixed(2)}deg`,
+      tiltX: `${((0.5 - normalizedY) * 7).toFixed(2)}deg`,
+      tiltY: `${((normalizedX - 0.5) * 9).toFixed(2)}deg`,
       lightX: `${(normalizedX * 100).toFixed(1)}%`,
       lightY: `${(normalizedY * 100).toFixed(1)}%`,
     });
   };
 
-  const endDrag = (event: ReactPointerEvent<HTMLElement>) => {
-    if (dragStart.current?.pointerId !== event.pointerId) {
-      return;
-    }
-
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    dragStart.current = null;
-    setYaw(targetYaw.current);
-    setIsDragging(false);
-  };
-
   const resetTilt = () => {
-    if (isDragging) {
-      return;
-    }
-    setTilt({
-      tiltX: "0deg",
-      tiltY: "0deg",
-      lightX: "50%",
-      lightY: "24%",
-    });
-  };
-
-  const resetView = (event: ReactMouseEvent<HTMLElement>) => {
-    if (
-      event.target instanceof HTMLElement &&
-      event.target.closest(".click-wheel")
-    ) {
-      return;
-    }
-    setYaw(0);
-    targetYaw.current = 0;
     setTilt({
       tiltX: "0deg",
       tiltY: "0deg",
@@ -236,13 +154,10 @@ export function IpodDevice({
       className={`ipod-device ipod-device--${skin.id} has-prerendered-hardware`}
       data-testid="ipod-device"
       aria-label={`${skin.name} iPod 播放器`}
+      data-view={flipped ? "back" : "front"}
       tabIndex={-1}
-      onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
       onPointerLeave={resetTilt}
-      onDoubleClick={resetView}
       style={
         {
           "--tilt-x": tilt.tiltX,
@@ -260,6 +175,7 @@ export function IpodDevice({
         draggable={false}
         aria-hidden="true"
       />
+      <span className="ipod-surface-light" aria-hidden="true" />
       <span className="ipod-depth" aria-hidden="true" />
       <span className="ipod-faceplate" aria-hidden="true" />
       <span className="ipod-seam" aria-hidden="true" />
@@ -277,7 +193,7 @@ export function IpodDevice({
         <>
           <div className="ipod-status">
             <span>{time}</span>
-            <span>{isPlaying ? "NOW PLAYING" : "READY"}</span>
+            <span>{isPlaying ? "播放中" : "待机"}</span>
             <BatteryMedium size={12} aria-hidden="true" />
           </div>
 
@@ -293,25 +209,21 @@ export function IpodDevice({
             </div>
           </div>
 
-          {!isDragging ? (
-            <>
-              <ClickWheel
-                skin={skin}
-                isPlaying={isPlaying}
-                onStep={onStep}
-                onMenu={onMenu}
-                onPrevious={previous}
-                onNext={next}
-                onPlayPause={togglePlaying}
-                onSelect={onSelect}
-              />
+          <ClickWheel
+            skin={skin}
+            isPlaying={isPlaying}
+            onStep={onStep}
+            onMenu={onMenu}
+            onPrevious={previous}
+            onNext={next}
+            onPlayPause={togglePlaying}
+            onSelect={onSelect}
+          />
 
-              <div className="ipod-engraving" aria-hidden="true">
-                <span>LIONEL</span>
-                <span>{skin.shortName.toUpperCase()}</span>
-              </div>
-            </>
-          ) : null}
+          <div className="ipod-engraving" aria-hidden="true">
+            <span>LIONEL</span>
+            <span>{skin.shortName.toUpperCase()}</span>
+          </div>
         </>
       ) : null}
     </section>

@@ -2,6 +2,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -22,6 +23,8 @@ const getStatus = vi.fn().mockResolvedValue({ loggedIn: false });
 const getPlaylists = vi.fn().mockResolvedValue([]);
 const getPlaylistTracks = vi.fn().mockResolvedValue([]);
 const getSongUrl = vi.fn().mockResolvedValue(null);
+const searchSongs = vi.fn().mockResolvedValue([]);
+const getRecommendations = vi.fn().mockResolvedValue([]);
 const logout = vi.fn().mockResolvedValue(undefined);
 
 function openMenu() {
@@ -45,6 +48,8 @@ beforeEach(() => {
   getPlaylists.mockClear();
   getPlaylistTracks.mockClear();
   getSongUrl.mockClear();
+  searchSongs.mockClear();
+  getRecommendations.mockClear();
   logout.mockClear();
   window.lionel = {
     platform: "darwin",
@@ -60,6 +65,8 @@ beforeEach(() => {
       getPlaylists,
       getPlaylistTracks,
       getSongUrl,
+      searchSongs,
+      getRecommendations,
       logout,
     },
   };
@@ -70,6 +77,7 @@ describe("DesktopPetMenu", () => {
     render(<App />);
     const menu = openMenu();
     const scale = within(menu).getByRole("slider", { name: "尺寸缩放" });
+    expect(scale).toHaveAttribute("min", "30");
 
     scale.focus();
     fireEvent.change(scale, { target: { value: "85" } });
@@ -175,5 +183,115 @@ describe("DesktopPetMenu", () => {
     expect(
       screen.queryByRole("dialog", { name: "播放器菜单" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("uses a compact header without the app brand identity", () => {
+    render(<App />);
+    const menu = openMenu();
+
+    expect(within(menu).getByText("播放器菜单")).toBeInTheDocument();
+    expect(within(menu).queryByText("Lionel Music")).not.toBeInTheDocument();
+    expect(within(menu).queryByText("桌面播放器")).not.toBeInTheDocument();
+    expect(within(menu).queryByText(/拖动旋转/)).not.toBeInTheDocument();
+    expect(within(menu).queryByText(/Ctrl/)).not.toBeInTheDocument();
+  });
+
+  it("clamps against layout size instead of the animated bounding box", async () => {
+    const originalWidth = Object.getOwnPropertyDescriptor(window, "innerWidth");
+    const originalHeight = Object.getOwnPropertyDescriptor(
+      window,
+      "innerHeight",
+    );
+    Object.defineProperty(window, "innerWidth", {
+      configurable: true,
+      value: 430,
+    });
+    Object.defineProperty(window, "innerHeight", {
+      configurable: true,
+      value: 740,
+    });
+
+    const originalOffsetWidth = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "offsetWidth",
+    );
+    const originalOffsetHeight = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "offsetHeight",
+    );
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
+      configurable: true,
+      value: 320,
+    });
+    Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
+      configurable: true,
+      value: 520,
+    });
+
+    const animatedRect = {
+      width: 313.6,
+      height: 509.6,
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      right: 313.6,
+      bottom: 509.6,
+      toJSON() {
+        return this;
+      },
+    } as DOMRect;
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue(animatedRect);
+
+    try {
+      render(<App />);
+      const menu = openMenu();
+
+      await waitFor(() => {
+        expect(menu).toHaveStyle({ left: "102px", top: "212px" });
+      });
+    } finally {
+      rectSpy.mockRestore();
+      if (originalOffsetWidth) {
+        Object.defineProperty(
+          HTMLElement.prototype,
+          "offsetWidth",
+          originalOffsetWidth,
+        );
+      }
+      if (originalOffsetHeight) {
+        Object.defineProperty(
+          HTMLElement.prototype,
+          "offsetHeight",
+          originalOffsetHeight,
+        );
+      }
+      if (originalWidth) {
+        Object.defineProperty(window, "innerWidth", originalWidth);
+      }
+      if (originalHeight) {
+        Object.defineProperty(window, "innerHeight", originalHeight);
+      }
+    }
+  });
+
+  it("flips the device from front to back and back from the menu", async () => {
+    render(<App />);
+    const device = screen.getByTestId("ipod-device");
+    expect(device).toHaveAttribute("data-view", "front");
+
+    let menu = openMenu();
+    await userEvent.click(
+      within(menu).getByRole("button", { name: /查看背面/ }),
+    );
+    expect(device).toHaveAttribute("data-view", "back");
+
+    menu = openMenu();
+    await userEvent.click(
+      within(menu).getByRole("button", { name: /返回正面/ }),
+    );
+    expect(device).toHaveAttribute("data-view", "front");
   });
 });

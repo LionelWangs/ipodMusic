@@ -59,4 +59,10 @@ describe("usePlayerStore", () => {
       testTracks[0].durationMs,
     );
   });
+
+  it("records the selected track in recent playback history", () => {
+    usePlayerStore.getState().replaceQueue(testTracks, 1);
+
+    expect(usePlayerStore.getState().history).toEqual([testTracks[1]]);
+  });
 });

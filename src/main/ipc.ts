@@ -11,63 +11,111 @@ import {
   checkNeteaseQr,
   getNeteasePlaylistTracks,
   getNeteasePlaylists,
+  getNeteaseRecommendations,
   getNeteaseSongUrl,
   getNeteaseStatus,
   logoutNetease,
+  searchNeteaseSongs,
   startNeteaseQr,
 } from "./netease-service";
 import {
-  calculateCenteredPetBounds,
+  calculateScaledPetBounds,
   normalizePetScale,
 } from "./pet-window";
+import {
+  MENU_WINDOW_CHANNELS,
+  type MenuWindowAction,
+  type MenuWindowState,
+} from "../shared/menu-window";
 
-type WindowResolver = () => BrowserWindow | null;
+type WindowResolver = () => BrowserWindow[];
 
 function requireTrustedSender(
   event: IpcMainInvokeEvent,
   getMainWindow: WindowResolver,
 ): BrowserWindow {
-  const window = getMainWindow();
-  if (
-    !window ||
-    event.sender !== window.webContents ||
-    event.senderFrame !== window.webContents.mainFrame
-  ) {
+  const window = getMainWindow().find(
+    (candidate) =>
+      event.sender === candidate.webContents &&
+      event.senderFrame === candidate.webContents.mainFrame,
+  );
+  if (!window) {
     throw new Error("Unauthorized desktop-pet IPC sender");
   }
 
   return window;
 }
 
-export function registerDesktopPetIpc(getMainWindow: WindowResolver): void {
-  ipcMain.handle(PET_IPC_CHANNELS.setScale, (event, requestedScale) => {
-    const window = requireTrustedSender(event, getMainWindow);
-    const scale = normalizePetScale(requestedScale);
+interface MenuWindowHandlers {
+  getState(): MenuWindowState | null;
+  openMenu(state: MenuWindowState): void;
+  closeMenu(): void;
+  handleAction(action: MenuWindowAction): void;
+}
 
-    if (!scale) {
+export function registerMenuWindowIpc(
+  getWindows: WindowResolver,
+  handlers: MenuWindowHandlers,
+): void {
+  ipcMain.handle(MENU_WINDOW_CHANNELS.open, (event, state: MenuWindowState) => {
+    requireTrustedSender(event, getWindows);
+    handlers.openMenu(state);
+  });
+
+  ipcMain.handle(MENU_WINDOW_CHANNELS.close, (event) => {
+    requireTrustedSender(event, getWindows);
+    handlers.closeMenu();
+  });
+
+  ipcMain.handle(MENU_WINDOW_CHANNELS.getState, (event) => {
+    requireTrustedSender(event, getWindows);
+    return handlers.getState();
+  });
+
+  ipcMain.handle(
+    MENU_WINDOW_CHANNELS.action,
+    (event, action: MenuWindowAction) => {
+      requireTrustedSender(event, getWindows);
+      handlers.handleAction(action);
+    },
+  );
+}
+
+export function registerDesktopPetIpc(
+  getWindows: WindowResolver,
+  getMainWindow: () => BrowserWindow | null,
+): void {
+  ipcMain.handle(PET_IPC_CHANNELS.setScale, (event, requestedScale) => {
+    requireTrustedSender(event, getWindows);
+    const scale = normalizePetScale(requestedScale);
+    const mainWindow = getMainWindow();
+
+    if (!scale || !mainWindow) {
       return;
     }
 
-    const bounds = window.getBounds();
+    const bounds = mainWindow.getBounds();
     const display = screen.getDisplayMatching(bounds);
-    window.setBounds(
-      calculateCenteredPetBounds(bounds, scale, display.workArea),
+    mainWindow.setBounds(
+      calculateScaledPetBounds(bounds, scale, display.workArea),
       true,
     );
+    mainWindow.webContents.setZoomFactor(scale);
   });
 
   ipcMain.handle(PET_IPC_CHANNELS.setAlwaysOnTop, (event, enabled: unknown) => {
-    const window = requireTrustedSender(event, getMainWindow);
+    requireTrustedSender(event, getWindows);
+    const mainWindow = getMainWindow();
 
-    if (typeof enabled !== "boolean") {
+    if (typeof enabled !== "boolean" || !mainWindow) {
       return;
     }
 
-    window.setAlwaysOnTop(enabled);
+    mainWindow.setAlwaysOnTop(enabled);
   });
 
   ipcMain.handle(PET_IPC_CHANNELS.quit, (event) => {
-    requireTrustedSender(event, getMainWindow);
+    requireTrustedSender(event, getWindows);
     app.quit();
   });
 }
@@ -113,6 +161,19 @@ export function registerNeteaseIpc(getMainWindow: WindowResolver): void {
       throw new Error("Invalid song id");
     }
     return getNeteaseSongUrl(id);
+  });
+
+  ipcMain.handle(NETEASE_IPC_CHANNELS.searchSongs, async (event, keywords: unknown) => {
+    requireTrustedSender(event, getMainWindow);
+    if (typeof keywords !== "string" || keywords.trim().length === 0) {
+      return [];
+    }
+    return searchNeteaseSongs(keywords.trim());
+  });
+
+  ipcMain.handle(NETEASE_IPC_CHANNELS.getRecommendations, async (event) => {
+    requireTrustedSender(event, getMainWindow);
+    return getNeteaseRecommendations();
   });
 
   ipcMain.handle(NETEASE_IPC_CHANNELS.logout, async (event) => {

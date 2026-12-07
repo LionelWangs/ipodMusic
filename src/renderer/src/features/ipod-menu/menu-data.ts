@@ -20,21 +20,21 @@ export interface IpodMenuItem {
 }
 
 export const ROOT_MENU_ITEMS = [
-  { label: "Now Playing", route: "now-playing" },
-  { label: "Music", route: "music" },
-  { label: "Discover", route: "discover" },
-  { label: "Playlists", route: "playlists" },
-  { label: "Favorites", route: "favorites" },
-  { label: "Search", route: "search" },
-  { label: "Account", route: "account" },
-  { label: "Settings", route: "settings" },
+  { label: "正在播放", route: "now-playing" },
+  { label: "音乐", route: "music" },
+  { label: "发现", route: "discover" },
+  { label: "歌单", route: "playlists" },
+  { label: "我喜欢的", route: "favorites" },
+  { label: "搜索", route: "search" },
+  { label: "账号", route: "account" },
+  { label: "设置", route: "settings" },
 ] as const satisfies readonly IpodMenuItem[];
 
 export const MUSIC_MENU_ITEMS = [
-  { label: "Songs", route: "songs" },
-  { label: "Albums", route: "albums" },
-  { label: "Artists", route: "artists" },
-  { label: "Recently Played", route: "recently-played" },
+  { label: "歌曲", route: "songs" },
+  { label: "专辑", route: "albums" },
+  { label: "歌手", route: "artists" },
+  { label: "最近播放", route: "recently-played" },
 ] as const satisfies readonly IpodMenuItem[];
 
 const MENU_BY_ROUTE: Partial<
@@ -54,7 +54,7 @@ export function getRouteTitle(route: IpodRoute): string {
   }
 
   if (route === "playlist-tracks") {
-    return "Tracks";
+    return "曲目";
   }
 
   const title = [...ROOT_MENU_ITEMS, ...MUSIC_MENU_ITEMS].find(

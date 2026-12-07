@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   Check,
-  Disc3,
   ListMusic,
   Palette,
   Pause,
   Pin,
   Play,
   Power,
+  RotateCcw,
   SkipBack,
   SkipForward,
   Settings2,
@@ -18,33 +18,52 @@ import {
 import { SKINS } from "../../skins/registry";
 import { usePlayerStore } from "../../features/player/player-store";
 import { useSkinStore } from "../../state/skin-store";
+import { clampMenuPosition, type MenuPoint } from "./menu-position";
+
+const FALLBACK_MENU_WIDTH = 320;
+const FALLBACK_MENU_HEIGHT = 520;
 
 interface DesktopPetMenuProps {
+  anchor: MenuPoint;
   opacity: number;
   scale: number;
   alwaysOnTop: boolean;
   onClose(): void;
   onOpenAccount(): void;
   onOpenPlaylists(): void;
+  isBackFacing: boolean;
+  onToggleView(): void;
   onOpacityChange(value: number): void;
   onScaleChange(value: number): void;
   onAlwaysOnTopChange(value: boolean): void;
+  onSkinChange?(value: string): void;
+  onTogglePlayback?(): void;
+  onPrevious?(): void;
+  onNext?(): void;
 }
 
 type MenuTab = "appearance" | "system";
 
 export function DesktopPetMenu({
+  anchor,
   opacity,
   scale,
   alwaysOnTop,
   onClose,
   onOpenAccount,
   onOpenPlaylists,
+  isBackFacing,
+  onToggleView,
   onOpacityChange,
   onScaleChange,
   onAlwaysOnTopChange,
+  onSkinChange,
+  onTogglePlayback,
+  onPrevious,
+  onNext,
 }: DesktopPetMenuProps) {
   const [activeTab, setActiveTab] = useState<MenuTab>("appearance");
+  const [menuPosition, setMenuPosition] = useState<MenuPoint | null>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -55,6 +74,39 @@ export function DesktopPetMenu({
   useEffect(() => {
     closeButtonRef.current?.focus();
   }, []);
+
+  useEffect(() => {
+    const element = dialogRef.current;
+    if (!element) {
+      return;
+    }
+
+    const updatePosition = () => {
+      const nextPosition = clampMenuPosition(
+          { x: anchor.x + 8, y: anchor.y + 8 },
+          {
+          width: element.offsetWidth || FALLBACK_MENU_WIDTH,
+          height: element.offsetHeight || FALLBACK_MENU_HEIGHT,
+          },
+          { width: window.innerWidth, height: window.innerHeight },
+      );
+      setMenuPosition(nextPosition);
+    };
+
+    updatePosition();
+    const frame = requestAnimationFrame(updatePosition);
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(updatePosition);
+    observer?.observe(element);
+    window.addEventListener("resize", updatePosition);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [anchor.x, anchor.y, activeTab]);
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
@@ -144,20 +196,16 @@ export function DesktopPetMenu({
         role="dialog"
         aria-modal="true"
         aria-label="播放器菜单"
+        style={{
+          left: menuPosition?.x ?? anchor.x + 8,
+          top: menuPosition?.y ?? anchor.y + 8,
+        }}
         onPointerDown={(event) => event.stopPropagation()}
         onContextMenu={(event) => event.preventDefault()}
         onKeyDown={handleDialogKeyDown}
       >
         <header className="pet-menu__header">
-          <div className="pet-menu__identity">
-            <span className="pet-menu__app-icon">
-              <Disc3 size={20} aria-hidden="true" />
-            </span>
-            <div>
-              <strong>Lionel Music</strong>
-              <span>桌面播放器</span>
-            </div>
-          </div>
+          <span className="pet-menu__title">播放器菜单</span>
           <button
             ref={closeButtonRef}
             className="pet-menu__icon-button"
@@ -215,7 +263,10 @@ export function DesktopPetMenu({
                   className="pet-menu__playback-button"
                   aria-label="上一首"
                   title="上一首"
-                  onClick={() => usePlayerStore.getState().previous()}
+                  onClick={() => {
+                    usePlayerStore.getState().previous();
+                    onPrevious?.();
+                  }}
                 >
                   <SkipBack size={16} aria-hidden="true" />
                 </button>
@@ -224,7 +275,10 @@ export function DesktopPetMenu({
                   className="pet-menu__playback-button pet-menu__playback-button--primary"
                   aria-label={isPlaying ? "暂停" : "播放"}
                   title={isPlaying ? "暂停" : "播放"}
-                  onClick={() => usePlayerStore.getState().togglePlaying()}
+                  onClick={() => {
+                    usePlayerStore.getState().togglePlaying();
+                    onTogglePlayback?.();
+                  }}
                 >
                   {isPlaying ? (
                     <Pause size={17} fill="currentColor" aria-hidden="true" />
@@ -237,7 +291,10 @@ export function DesktopPetMenu({
                   className="pet-menu__playback-button"
                   aria-label="下一首"
                   title="下一首"
-                  onClick={() => usePlayerStore.getState().next()}
+                  onClick={() => {
+                    usePlayerStore.getState().next();
+                    onNext?.();
+                  }}
                 >
                   <SkipForward size={16} aria-hidden="true" />
                 </button>
@@ -271,6 +328,20 @@ export function DesktopPetMenu({
                 </span>
               </button>
 
+              <button
+                type="button"
+                className="pet-menu__account"
+                onClick={onToggleView}
+              >
+                <span className="pet-menu__account-icon">
+                  <RotateCcw size={16} aria-hidden="true" />
+                </span>
+                <span className="pet-menu__account-copy">
+                  <strong>{isBackFacing ? "返回正面" : "查看背面"}</strong>
+                  <small>{isBackFacing ? "回到播放操作面" : "查看设备背面细节"}</small>
+                </span>
+              </button>
+
               <div className="pet-menu__section">
                 <span className="pet-menu__section-title">播放器外观</span>
                 <div className="pet-menu__skins">
@@ -283,7 +354,10 @@ export function DesktopPetMenu({
                         type="button"
                         className={`pet-menu__skin${selected ? " is-selected" : ""}`}
                         aria-pressed={selected}
-                        onClick={() => setSkin(skin.id)}
+                        onClick={() => {
+                          setSkin(skin.id);
+                          onSkinChange?.(skin.id);
+                        }}
                       >
                         <span
                           className="pet-menu__skin-preview"
@@ -310,7 +384,7 @@ export function DesktopPetMenu({
                 <input
                   id="pet-scale"
                   type="range"
-                  min="70"
+                  min="30"
                   max="125"
                   step="5"
                   value={Math.round(scale * 100)}
@@ -321,7 +395,7 @@ export function DesktopPetMenu({
                   }}
                 />
                 <div className="pet-menu__range-marks">
-                  <span>70%</span>
+                  <span>30%</span>
                   <span>100%</span>
                   <span>125%</span>
                 </div>
@@ -386,11 +460,6 @@ export function DesktopPetMenu({
             </div>
           )}
         </div>
-
-        <footer className="pet-menu__footer">
-          <span>拖动旋转 · 双击复位 · 右键菜单</span>
-          <span>⌘ / Ctrl + 1 · 2 · 3</span>
-        </footer>
       </section>
     </div>
   );

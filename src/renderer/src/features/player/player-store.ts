@@ -3,6 +3,7 @@ import type { Track } from "../../../../shared/music";
 
 export interface PlayerSnapshot {
   queue: Track[];
+  history: Track[];
   currentIndex: number;
   isPlaying: boolean;
   progressMs: number;
@@ -21,6 +22,7 @@ export interface PlayerState extends PlayerSnapshot {
 export function createInitialPlayerState(): PlayerSnapshot {
   return {
     queue: [],
+    history: [],
     currentIndex: 0,
     isPlaying: false,
     progressMs: 0,
@@ -74,12 +76,14 @@ export const usePlayerStore = create<PlayerState>()((set, get) => ({
       return;
     }
 
-    set({
+    const selected = queue[Math.min(Math.max(index, 0), queue.length - 1)];
+    set((state) => ({
       queue,
       currentIndex: Math.min(Math.max(index, 0), queue.length - 1),
       progressMs: 0,
       isPlaying: true,
-    });
+      history: [selected, ...state.history.filter((track) => track.id !== selected.id)].slice(0, 30),
+    }));
   },
 
   seek: (progressMs) => {

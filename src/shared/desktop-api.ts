@@ -1,4 +1,5 @@
 import type { NeteaseApi } from "./netease";
+import type { MenuWindowApi } from "./menu-window";
 
 export type DesktopPlatform = "darwin" | "win32" | "linux";
 
@@ -12,6 +13,7 @@ export interface LionelDesktopApi {
   platform: DesktopPlatform;
   pet: PetControlsApi;
   netease: NeteaseApi;
+  menu?: MenuWindowApi;
 }
 
 export const PET_IPC_CHANNELS = {

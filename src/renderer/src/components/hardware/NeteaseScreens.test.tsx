@@ -2,6 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NeteaseAccount, NeteaseTracks } from "./NeteaseScreens";
+import { ScreenContent } from "./ScreenContent";
+import { getSkin } from "../../skins/registry";
 import { useNeteaseStore } from "../../state/netease-store";
 
 beforeEach(() => {
@@ -40,6 +42,8 @@ describe("NeteaseAccount", () => {
         getPlaylists: vi.fn().mockResolvedValue([]),
         getPlaylistTracks: vi.fn().mockResolvedValue([]),
         getSongUrl: vi.fn().mockResolvedValue(null),
+        searchSongs: vi.fn().mockResolvedValue([]),
+        getRecommendations: vi.fn().mockResolvedValue([]),
         logout: vi.fn().mockResolvedValue(undefined),
       },
     };
@@ -75,6 +79,8 @@ describe("NeteaseAccount", () => {
         getPlaylists: vi.fn().mockResolvedValue([]),
         getPlaylistTracks: vi.fn().mockResolvedValue([]),
         getSongUrl: vi.fn().mockResolvedValue(null),
+        searchSongs: vi.fn().mockResolvedValue([]),
+        getRecommendations: vi.fn().mockResolvedValue([]),
         logout: vi.fn().mockResolvedValue(undefined),
       },
     };
@@ -116,4 +122,82 @@ describe("NeteaseAccount", () => {
 
     expect(onPlayTrack).toHaveBeenCalledWith(0);
   });
+
+  it("renders a search field on the search route", () => {
+    render(
+      <ScreenContent
+        route="search"
+        selectedIndex={0}
+        skin={getSkin("classic")}
+        onOpenPlaylist={vi.fn()}
+        onPlayTrack={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole("textbox", { name: "搜索歌曲" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders the song library on the songs route", () => {
+    useNeteaseStore.setState({
+      tracks: [
+        {
+          id: "library-track",
+          title: "我喜欢的歌曲",
+          artists: [{ id: "artist-1", name: "歌手一" }],
+          album: { id: "album-1", name: "专辑一", artworkUrl: "" },
+          durationMs: 180_000,
+          source: "netease",
+        },
+      ],
+      selectedTrackIndex: 0,
+      error: undefined,
+    });
+
+    render(
+      <ScreenContent
+        route="songs"
+        selectedIndex={0}
+        skin={getSkin("classic")}
+        onOpenPlaylist={vi.fn()}
+        onPlayTrack={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText("我喜欢的歌曲")).toBeInTheDocument();
+    expect(screen.queryByText("暂无内容")).not.toBeInTheDocument();
+  });
+
+  it.each(["favorites", "albums", "artists", "recently-played", "settings"] as const)(
+    "renders a usable %s page without a placeholder",
+    (route) => {
+      useNeteaseStore.setState({
+        tracks: [
+          {
+            id: "library-track",
+            title: "我喜欢的歌曲",
+            artists: [{ id: "artist-1", name: "歌手一" }],
+            album: { id: "album-1", name: "专辑一", artworkUrl: "" },
+            durationMs: 180_000,
+            source: "netease",
+          },
+        ],
+        selectedTrackIndex: 0,
+        error: undefined,
+      });
+
+      render(
+        <ScreenContent
+          route={route}
+          selectedIndex={0}
+          skin={getSkin("classic")}
+          onOpenPlaylist={vi.fn()}
+          onPlayTrack={vi.fn()}
+        />,
+      );
+
+      expect(screen.queryByText("暂无内容")).not.toBeInTheDocument();
+    },
+  );
 });

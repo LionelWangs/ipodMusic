@@ -13,5 +13,7 @@ declare module "NeteaseCloudMusicApi" {
   export function login_status(query: ApiQuery): Promise<ApiResult>;
   export function user_playlist(query: ApiQuery): Promise<ApiResult>;
   export function playlist_detail(query: ApiQuery): Promise<ApiResult>;
+  export function search(query: ApiQuery): Promise<ApiResult>;
+  export function recommend_songs(query: ApiQuery): Promise<ApiResult>;
   export function song_url(query: ApiQuery): Promise<ApiResult>;
 }

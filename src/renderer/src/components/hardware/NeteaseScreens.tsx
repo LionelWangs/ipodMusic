@@ -1,4 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SKINS } from "../../skins/registry";
+import { useSkinStore } from "../../state/skin-store";
+import { usePlayerStore } from "../../features/player/player-store";
+import type { Track } from "../../../../shared/music";
 import { useNeteaseStore } from "../../state/netease-store";
 
 function hasDesktopNetease(): boolean {
@@ -40,7 +44,7 @@ export function NeteaseAccount({ onOpenPlaylist }: NeteaseAccountProps) {
   if (phase === "logged-in") {
     return (
       <div className="screen-netease screen-netease--account">
-        <span className="screen-netease__label">ACCOUNT</span>
+        <span className="screen-netease__label">账号</span>
         <strong className="screen-netease__title">
           {nickname ?? profile?.nickname ?? "网易云用户"}
         </strong>
@@ -72,16 +76,16 @@ export function NeteaseAccount({ onOpenPlaylist }: NeteaseAccountProps) {
   if (!hasDesktopNetease()) {
     return (
       <div className="screen-netease">
-        <span className="screen-netease__label">NETEASE CLOUD</span>
+        <span className="screen-netease__label">网易云</span>
         <span className="screen-netease__hint">网页预览不支持扫码登录</span>
-        <span className="screen-netease__hint">请在桌面版 Account 中扫码</span>
+        <span className="screen-netease__hint">请在桌面版“账号”页扫码</span>
       </div>
     );
   }
 
   return (
     <div className="screen-netease">
-      <span className="screen-netease__label">NETEASE CLOUD</span>
+      <span className="screen-netease__label">网易云</span>
       {qrimg ? (
         <img className="screen-netease__qr" src={qrimg} alt="扫码登录二维码" />
       ) : null}
@@ -118,12 +122,12 @@ export function NeteasePlaylists({ onOpenPlaylist }: NeteasePlaylistsProps) {
   if (phase !== "logged-in" || playlists.length === 0) {
     return (
       <div className="screen-netease">
-        <span className="screen-netease__label">PLAYLISTS</span>
+        <span className="screen-netease__label">歌单</span>
         <span className="screen-netease__hint">
           {phase === "logged-in"
             ? "暂无歌单"
             : hasDesktopNetease()
-              ? "先在 Account 扫码登录"
+              ? "先在“账号”页扫码登录"
               : "请在桌面版扫码后查看歌单"}
         </span>
       </div>
@@ -168,10 +172,12 @@ function formatDuration(durationMs: number): string {
 
 interface NeteaseTracksProps {
   onPlayTrack(index: number): void;
+  tracks?: Track[];
 }
 
-export function NeteaseTracks({ onPlayTrack }: NeteaseTracksProps) {
-  const tracks = useNeteaseStore((state) => state.tracks);
+export function NeteaseTracks({ onPlayTrack, tracks: providedTracks }: NeteaseTracksProps) {
+  const storedTracks = useNeteaseStore((state) => state.tracks);
+  const tracks = providedTracks ?? storedTracks;
   const selectedIndex = useNeteaseStore((state) => state.selectedTrackIndex);
   const error = useNeteaseStore((state) => state.error);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -183,7 +189,7 @@ export function NeteaseTracks({ onPlayTrack }: NeteaseTracksProps) {
   if (tracks.length === 0) {
     return (
       <div className="screen-netease">
-        <span className="screen-netease__label">TRACKS</span>
+        <span className="screen-netease__label">曲目</span>
         <span className="screen-netease__hint">{error ?? "暂无曲目"}</span>
       </div>
     );
@@ -213,5 +219,217 @@ export function NeteaseTracks({ onPlayTrack }: NeteaseTracksProps) {
         </li>
       ))}
     </ul>
+  );
+}
+
+interface NeteaseSearchProps {
+  onPlayTrack(index: number): void;
+}
+
+export function NeteaseSongs({ onPlayTrack }: NeteaseSearchProps) {
+  const tracks = useNeteaseStore((state) => state.tracks);
+  const error = useNeteaseStore((state) => state.error);
+  const loadLibraryTracks = useNeteaseStore((state) => state.loadLibraryTracks);
+
+  useEffect(() => {
+    void loadLibraryTracks();
+  }, [loadLibraryTracks]);
+
+  if (tracks.length === 0) {
+    return (
+      <div className="screen-netease">
+        <span className="screen-netease__label">歌曲</span>
+        <span className="screen-netease__hint">{error ?? "正在加载歌曲"}</span>
+      </div>
+    );
+  }
+
+  return <NeteaseTracks onPlayTrack={onPlayTrack} />;
+}
+
+export function NeteaseSearch({ onPlayTrack }: NeteaseSearchProps) {
+  const [query, setQuery] = useState("");
+  const tracks = useNeteaseStore((state) => state.tracks);
+  const error = useNeteaseStore((state) => state.error);
+  const searchSongs = useNeteaseStore((state) => state.searchSongs);
+
+  return (
+    <div className="screen-netease screen-netease--search">
+      <form
+        className="screen-search-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void searchSongs(query);
+        }}
+      >
+        <input
+          aria-label="搜索歌曲"
+          value={query}
+          placeholder="输入歌名或歌手"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <button type="submit">搜索</button>
+      </form>
+
+      {error ? (
+        <span className="screen-netease__hint">{error}</span>
+      ) : tracks.length > 0 ? (
+        <NeteaseTracks onPlayTrack={onPlayTrack} />
+      ) : (
+        <span className="screen-netease__hint">输入关键词后搜索</span>
+      )}
+    </div>
+  );
+}
+
+export function NeteaseDiscover({ onPlayTrack }: NeteaseSearchProps) {
+  const tracks = useNeteaseStore((state) => state.tracks);
+  const error = useNeteaseStore((state) => state.error);
+  const loadRecommendations = useNeteaseStore((state) => state.loadRecommendations);
+
+  useEffect(() => {
+    void loadRecommendations();
+  }, [loadRecommendations]);
+
+  if (tracks.length === 0) {
+    return (
+      <div className="screen-netease">
+        <span className="screen-netease__label">发现</span>
+        <span className="screen-netease__hint">{error ?? "正在加载推荐"}</span>
+      </div>
+    );
+  }
+
+  return <NeteaseTracks onPlayTrack={onPlayTrack} />;
+}
+
+interface NeteaseCollectionsProps {
+  mode: "albums" | "artists";
+  onPlayTrack(index: number): void;
+}
+
+function groupTracks(tracks: Track[], mode: "albums" | "artists") {
+  const groups = new Map<string, number>();
+
+  for (const track of tracks) {
+    const name =
+      mode === "albums" ? track.album.name : (track.artists[0]?.name ?? "");
+    if (!name) {
+      continue;
+    }
+    groups.set(name, (groups.get(name) ?? 0) + 1);
+  }
+
+  return [...groups.entries()].map(([name, count]) => ({ name, count }));
+}
+
+export function NeteaseCollections({
+  mode,
+  onPlayTrack,
+}: NeteaseCollectionsProps) {
+  const storeTracks = useNeteaseStore((state) => state.tracks);
+  const searchSongs = useNeteaseStore((state) => state.searchSongs);
+  const [library] = useState(() => storeTracks);
+  const [selected, setSelected] = useState<string | null>(null);
+  const groups = groupTracks(library, mode);
+
+  if (selected) {
+    return (
+      <div className="screen-netease screen-netease--search">
+        <button
+          type="button"
+          className="screen-netease-row-button"
+          onClick={() => setSelected(null)}
+        >
+          <span className="screen-netease-list__index">‹</span>
+          <span className="screen-netease-list__name">{selected}</span>
+        </button>
+        <NeteaseTracks onPlayTrack={onPlayTrack} />
+      </div>
+    );
+  }
+
+  if (groups.length === 0) {
+    return (
+      <div className="screen-netease">
+        <span className="screen-netease__label">
+          {mode === "albums" ? "专辑" : "歌手"}
+        </span>
+        <span className="screen-netease__hint">请先进入“歌曲”加载音乐库</span>
+      </div>
+    );
+  }
+
+  return (
+    <ul
+      className="screen-netease-list"
+      aria-label={mode === "albums" ? "专辑列表" : "歌手列表"}
+    >
+      {groups.map((group) => (
+        <li key={group.name}>
+          <button
+            type="button"
+            className="screen-netease-row-button"
+            onClick={() => {
+              setSelected(group.name);
+              void searchSongs(group.name);
+            }}
+          >
+            <span className="screen-netease-list__index">›</span>
+            <span className="screen-netease-list__name">{group.name}</span>
+            <span className="screen-netease-list__count">{group.count}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function NeteaseRecent() {
+  const history = usePlayerStore((state) => state.history);
+
+  if (history.length === 0) {
+    return (
+      <div className="screen-netease">
+        <span className="screen-netease__label">最近播放</span>
+        <span className="screen-netease__hint">还没有播放记录</span>
+      </div>
+    );
+  }
+
+  return (
+    <NeteaseTracks
+      tracks={history}
+      onPlayTrack={(index) =>
+        usePlayerStore.getState().replaceQueue(history, index)
+      }
+    />
+  );
+}
+
+export function NeteaseSettings() {
+  const activeSkin = useSkinStore((state) => state.activeSkin);
+  const setSkin = useSkinStore((state) => state.setSkin);
+
+  return (
+    <div className="screen-netease screen-netease--account">
+      <span className="screen-netease__label">设置</span>
+      <strong className="screen-netease__title">外观</strong>
+      <ul className="screen-netease-account-list" aria-label="皮肤设置">
+        {SKINS.map((skin) => (
+          <li key={skin.id}>
+            <button
+              type="button"
+              className="screen-netease-account-row"
+              aria-pressed={activeSkin === skin.id}
+              onClick={() => setSkin(skin.id)}
+            >
+              <span>{skin.name}</span>
+              <span>{activeSkin === skin.id ? "已启用" : skin.shortcut}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

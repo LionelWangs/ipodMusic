@@ -7,6 +7,8 @@ import {
   login_qr_key,
   login_status,
   playlist_detail,
+  recommend_songs,
+  search,
   song_url,
   user_playlist,
 } from "NeteaseCloudMusicApi";
@@ -226,6 +228,91 @@ export async function getNeteasePlaylistTracks(
         },
         durationMs:
           typeof track?.dt === "number" ? track.dt : 0,
+        source: "netease" as const,
+      },
+    ];
+  });
+}
+
+export async function searchNeteaseSongs(keywords: string): Promise<Track[]> {
+  const result = await search({
+    keywords,
+    type: 1,
+    limit: 30,
+    timestamp: Date.now(),
+  });
+  const body = asRecord(result.body) ?? {};
+  const resultBody = nested(body, "result") ?? body;
+  const songs = Array.isArray(resultBody.songs) ? resultBody.songs : [];
+
+  return songs.flatMap((entry) => {
+    const song = asRecord(entry);
+    const id = readId(song?.id);
+    const title = readString(song?.name);
+    if (!id || !title) {
+      return [];
+    }
+
+    const album = nested(song ?? {}, "al") ?? nested(song ?? {}, "album") ?? {};
+    const artists = Array.isArray(song?.ar) ? song.ar : [];
+
+    return [
+      {
+        id,
+        title,
+        artists: artists.flatMap((artistEntry) => {
+          const artist = asRecord(artistEntry);
+          const artistId = readId(artist?.id);
+          const name = readString(artist?.name);
+          return artistId && name ? [{ id: artistId, name }] : [];
+        }),
+        album: {
+          id: readId(album.id) ?? "",
+          name: readString(album.name) ?? "",
+          artworkUrl:
+            readString(album.picUrl)?.replace(/^http:/, "https:") ?? "",
+        },
+        durationMs: typeof song?.dt === "number" ? song.dt : 0,
+        source: "netease" as const,
+      },
+    ];
+  });
+}
+
+export async function getNeteaseRecommendations(): Promise<Track[]> {
+  const result = await recommend_songs({ timestamp: Date.now() });
+  const body = asRecord(result.body) ?? {};
+  const data = nested(body, "data") ?? body;
+  const songs = Array.isArray(data.dailySongs) ? data.dailySongs : [];
+
+  return songs.flatMap((entry) => {
+    const song = asRecord(entry);
+    const id = readId(song?.id);
+    const title = readString(song?.name);
+    if (!id || !title) {
+      return [];
+    }
+
+    const album = nested(song ?? {}, "al") ?? nested(song ?? {}, "album") ?? {};
+    const artists = Array.isArray(song?.ar) ? song.ar : [];
+
+    return [
+      {
+        id,
+        title,
+        artists: artists.flatMap((artistEntry) => {
+          const artist = asRecord(artistEntry);
+          const artistId = readId(artist?.id);
+          const name = readString(artist?.name);
+          return artistId && name ? [{ id: artistId, name }] : [];
+        }),
+        album: {
+          id: readId(album.id) ?? "",
+          name: readString(album.name) ?? "",
+          artworkUrl:
+            readString(album.picUrl)?.replace(/^http:/, "https:") ?? "",
+        },
+        durationMs: typeof song?.dt === "number" ? song.dt : 0,
         source: "netease" as const,
       },
     ];

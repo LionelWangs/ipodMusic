@@ -31,6 +31,9 @@ export interface NeteaseState {
   scrollPlaylist(delta: number): void;
   scrollTrack(delta: number): void;
   loadTracks(playlistId: string): Promise<void>;
+  loadLibraryTracks(): Promise<void>;
+  searchSongs(keywords: string): Promise<void>;
+  loadRecommendations(): Promise<void>;
   logout(): Promise<void>;
 }
 
@@ -164,6 +167,78 @@ export const useNeteaseStore = create<NeteaseState>()((set, get) => ({
         activePlaylistId: playlistId,
         selectedTrackIndex: 0,
         error: undefined,
+      });
+    } catch (error) {
+      set({ error: errorMessage(error) });
+    }
+  },
+
+  loadLibraryTracks: async () => {
+    const api = neteaseApi();
+    if (!api) {
+      set({ error: "请在桌面版登录后查看歌曲" });
+      return;
+    }
+
+    const { playlists } = get();
+    const library = playlists.find((playlist) =>
+      playlist.name.includes("喜欢"),
+    ) ?? playlists[0];
+
+    if (!library) {
+      set({ error: "没有找到可播放的歌曲" });
+      return;
+    }
+
+    try {
+      const tracks = await api.getPlaylistTracks(library.id);
+      set({
+        tracks,
+        activePlaylistId: library.id,
+        selectedTrackIndex: 0,
+        error: tracks.length === 0 ? "我喜欢的音乐暂无曲目" : undefined,
+      });
+    } catch (error) {
+      set({ error: errorMessage(error) });
+    }
+  },
+
+  searchSongs: async (keywords) => {
+    const api = neteaseApi();
+    const query = keywords.trim();
+    if (!api || query.length === 0) {
+      return;
+    }
+
+    set({ error: undefined });
+    try {
+      const tracks = await api.searchSongs(query);
+      set({
+        tracks,
+        activePlaylistId: null,
+        selectedTrackIndex: 0,
+        error: tracks.length === 0 ? "没有找到相关歌曲" : undefined,
+      });
+    } catch (error) {
+      set({ error: errorMessage(error) });
+    }
+  },
+
+  loadRecommendations: async () => {
+    const api = neteaseApi();
+    if (!api) {
+      set({ error: "请在桌面版登录后查看推荐" });
+      return;
+    }
+
+    set({ error: undefined });
+    try {
+      const tracks = await api.getRecommendations();
+      set({
+        tracks,
+        activePlaylistId: null,
+        selectedTrackIndex: 0,
+        error: tracks.length === 0 ? "暂无推荐内容" : undefined,
       });
     } catch (error) {
       set({ error: errorMessage(error) });

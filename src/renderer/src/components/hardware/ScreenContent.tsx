@@ -9,7 +9,13 @@ import { usePlayerStore } from "../../features/player/player-store";
 import type { SkinDefinition } from "../../skins/types";
 import {
   NeteaseAccount,
+  NeteaseCollections,
+  NeteaseDiscover,
   NeteasePlaylists,
+  NeteaseRecent,
+  NeteaseSearch,
+  NeteaseSettings,
+  NeteaseSongs,
   NeteaseTracks,
 } from "./NeteaseScreens";
 
@@ -88,21 +94,16 @@ export function ScreenContent({
         >
           <div className="screen-content__topline">
             <span>
-              {isMenuRoute ||
-              route === "account" ||
-              route === "playlists" ||
-              route === "playlist-tracks"
-                ? routeTitle
-                : "Now Playing"}
+              {route === "now-playing" ? "正在播放" : routeTitle}
             </span>
             <span>
               {isMenuRoute
                 ? `${Math.min(selectedIndex + 1, menuItems.length)} / ${menuItems.length}`
                 : !track
-                  ? "EMPTY"
+                  ? "空"
                   : isPlaying
-                    ? "PLAYING"
-                    : "PAUSED"}
+                    ? "播放中"
+                    : "已暂停"}
             </span>
           </div>
 
@@ -112,7 +113,7 @@ export function ScreenContent({
                 <div className="screen-now-mini">
                   <img src={track.album.artworkUrl} alt="" />
                   <div>
-                    <span>ON DECK</span>
+                    <span>即将播放</span>
                     <strong data-testid="current-track-title">
                       {track.title}
                     </strong>
@@ -145,7 +146,7 @@ export function ScreenContent({
               <div className="screen-now-playing">
                 <img src={track.album.artworkUrl} alt={`${track.album.name} 封面`} />
                 <div className="screen-now-playing__copy">
-                  <span>NOW PLAYING</span>
+                  <span>正在播放</span>
                   <strong data-testid="current-track-title">{track.title}</strong>
                   <small>
                     {track.artists.map((artist) => artist.name).join(", ")} ·{" "}
@@ -177,6 +178,20 @@ export function ScreenContent({
             <NeteasePlaylists onOpenPlaylist={onOpenPlaylist} />
           ) : route === "playlist-tracks" ? (
             <NeteaseTracks onPlayTrack={onPlayTrack} />
+          ) : route === "songs" ? (
+            <NeteaseSongs onPlayTrack={onPlayTrack} />
+          ) : route === "favorites" ? (
+            <NeteaseSongs onPlayTrack={onPlayTrack} />
+          ) : route === "discover" ? (
+            <NeteaseDiscover onPlayTrack={onPlayTrack} />
+          ) : route === "albums" || route === "artists" ? (
+            <NeteaseCollections mode={route} onPlayTrack={onPlayTrack} />
+          ) : route === "recently-played" ? (
+            <NeteaseRecent />
+          ) : route === "settings" ? (
+            <NeteaseSettings />
+          ) : route === "search" ? (
+            <NeteaseSearch onPlayTrack={onPlayTrack} />
           ) : (
             <div className="screen-placeholder">
               <span>{routeTitle.toUpperCase()}</span>

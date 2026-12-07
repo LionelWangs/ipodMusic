@@ -11577,21 +11577,21 @@ var init_hasA11yProp = __esmMin((() => {
 	};
 }));
 // node_modules/lucide-react/dist/esm/context.mjs
-var import_react$39, LucideContext, useLucideContext;
+var import_react$40, LucideContext, useLucideContext;
 var init_context = __esmMin((() => {
-	import_react$39 = /* @__PURE__ */ __toESM(require_react(), 1);
-	LucideContext = (0, import_react$39.createContext)({});
-	useLucideContext = () => (0, import_react$39.useContext)(LucideContext);
+	import_react$40 = /* @__PURE__ */ __toESM(require_react(), 1);
+	LucideContext = (0, import_react$40.createContext)({});
+	useLucideContext = () => (0, import_react$40.useContext)(LucideContext);
 }));
 // node_modules/lucide-react/dist/esm/Icon.mjs
-var import_react$38, Icon;
+var import_react$39, Icon;
 var init_Icon = __esmMin((() => {
-	import_react$38 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$39 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_mergeClasses();
 	init_buildLucideIconForReact();
 	init_hasA11yProp();
 	init_context();
-	Icon = (0, import_react$38.forwardRef)(({ color, size, width, height, strokeWidth, absoluteStrokeWidth, nonScalingStroke, className = "", children, iconNode = [], icon = {
+	Icon = (0, import_react$39.forwardRef)(({ color, size, width, height, strokeWidth, absoluteStrokeWidth, nonScalingStroke, className = "", children, iconNode = [], icon = {
 		node: iconNode,
 		aliases: [],
 		size: 24
@@ -11615,16 +11615,16 @@ var init_Icon = __esmMin((() => {
 			hasA11yProp: hasAccessibleProp,
 			attributes: rest
 		});
-		return (0, import_react$38.createElement)(name, {
+		return (0, import_react$39.createElement)(name, {
 			ref,
 			...svgAttributes
-		}, [...builtIconNode.map(([tag, attrs]) => (0, import_react$38.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]);
+		}, [...builtIconNode.map(([tag, attrs]) => (0, import_react$39.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]);
 	});
 }));
 // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
 	const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
-	const Component = (0, import_react$37.forwardRef)(({ className, ...props }, ref) => (0, import_react$37.createElement)(Icon, {
+	const Component = (0, import_react$38.forwardRef)(({ className, ...props }, ref) => (0, import_react$38.createElement)(Icon, {
 		ref,
 		icon: iconData,
 		className,
@@ -11633,9 +11633,9 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
 	if (iconData.name) Component.displayName = toPascalCase(iconData.name);
 	return Component;
 }
-var import_react$37;
+var import_react$38;
 var init_createLucideIcon = __esmMin((() => {
-	import_react$37 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$38 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_toLucideIconData();
 	init_toPascalCase();
 	init_Icon();
@@ -11688,44 +11688,11 @@ var init_check = __esmMin((() => {
 	__iconData$12.node;
 	Check = createLucideIcon(__iconData$12);
 }));
-// node_modules/lucide-react/dist/esm/icons/disc-3.mjs
-var __iconData$11, Disc3;
-var init_disc_3 = __esmMin((() => {
-	init_createLucideIcon();
-	__iconData$11 = {
-		name: "disc-3",
-		size: 24,
-		node: [
-			["circle", {
-				cx: "12",
-				cy: "12",
-				r: "10",
-				key: "1mglay"
-			}],
-			["path", {
-				d: "M6 12c0-1.7.7-3.2 1.8-4.2",
-				key: "oqkarx"
-			}],
-			["circle", {
-				cx: "12",
-				cy: "12",
-				r: "2",
-				key: "1c9p78"
-			}],
-			["path", {
-				d: "M18 12c0 1.7-.7 3.2-1.8 4.2",
-				key: "1eah9h"
-			}]
-		]
-	};
-	__iconData$11.node;
-	Disc3 = createLucideIcon(__iconData$11);
-}));
 // node_modules/lucide-react/dist/esm/icons/list-music.mjs
-var __iconData$10, ListMusic;
+var __iconData$11, ListMusic;
 var init_list_music = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$10 = {
+	__iconData$11 = {
 		name: "list-music",
 		size: 24,
 		node: [
@@ -11753,14 +11720,14 @@ var init_list_music = __esmMin((() => {
 			}]
 		]
 	};
-	__iconData$10.node;
-	ListMusic = createLucideIcon(__iconData$10);
+	__iconData$11.node;
+	ListMusic = createLucideIcon(__iconData$11);
 }));
 // node_modules/lucide-react/dist/esm/icons/palette.mjs
-var __iconData$9, Palette;
+var __iconData$10, Palette;
 var init_palette = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$9 = {
+	__iconData$10 = {
 		name: "palette",
 		size: 24,
 		node: [
@@ -11798,14 +11765,14 @@ var init_palette = __esmMin((() => {
 			}]
 		]
 	};
-	__iconData$9.node;
-	Palette = createLucideIcon(__iconData$9);
+	__iconData$10.node;
+	Palette = createLucideIcon(__iconData$10);
 }));
 // node_modules/lucide-react/dist/esm/icons/pause.mjs
-var __iconData$8, Pause;
+var __iconData$9, Pause;
 var init_pause = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$8 = {
+	__iconData$9 = {
 		name: "pause",
 		size: 24,
 		node: [["rect", {
@@ -11824,14 +11791,14 @@ var init_pause = __esmMin((() => {
 			key: "1wsw3u"
 		}]]
 	};
-	__iconData$8.node;
-	Pause = createLucideIcon(__iconData$8);
+	__iconData$9.node;
+	Pause = createLucideIcon(__iconData$9);
 }));
 // node_modules/lucide-react/dist/esm/icons/pin.mjs
-var __iconData$7, Pin;
+var __iconData$8, Pin;
 var init_pin = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$7 = {
+	__iconData$8 = {
 		name: "pin",
 		size: 24,
 		node: [["path", {
@@ -11842,14 +11809,14 @@ var init_pin = __esmMin((() => {
 			key: "1nkz8b"
 		}]]
 	};
-	__iconData$7.node;
-	Pin = createLucideIcon(__iconData$7);
+	__iconData$8.node;
+	Pin = createLucideIcon(__iconData$8);
 }));
 // node_modules/lucide-react/dist/esm/icons/play.mjs
-var __iconData$6, Play;
+var __iconData$7, Play;
 var init_play = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$6 = {
+	__iconData$7 = {
 		name: "play",
 		size: 24,
 		node: [["path", {
@@ -11857,14 +11824,14 @@ var init_play = __esmMin((() => {
 			key: "10ikf1"
 		}]]
 	};
-	__iconData$6.node;
-	Play = createLucideIcon(__iconData$6);
+	__iconData$7.node;
+	Play = createLucideIcon(__iconData$7);
 }));
 // node_modules/lucide-react/dist/esm/icons/power.mjs
-var __iconData$5, Power;
+var __iconData$6, Power;
 var init_power = __esmMin((() => {
 	init_createLucideIcon();
-	__iconData$5 = {
+	__iconData$6 = {
 		name: "power",
 		size: 24,
 		node: [["path", {
@@ -11875,8 +11842,26 @@ var init_power = __esmMin((() => {
 			key: "obofu9"
 		}]]
 	};
+	__iconData$6.node;
+	Power = createLucideIcon(__iconData$6);
+}));
+// node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
+var __iconData$5, RotateCcw;
+var init_rotate_ccw = __esmMin((() => {
+	init_createLucideIcon();
+	__iconData$5 = {
+		name: "rotate-ccw",
+		size: 24,
+		node: [["path", {
+			d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+			key: "1357e3"
+		}], ["path", {
+			d: "M3 3v5h5",
+			key: "1xhq8a"
+		}]]
+	};
 	__iconData$5.node;
-	Power = createLucideIcon(__iconData$5);
+	RotateCcw = createLucideIcon(__iconData$5);
 }));
 // node_modules/lucide-react/dist/esm/icons/settings-2.mjs
 var __iconData$4, Settings2;
@@ -11991,13 +11976,13 @@ var init_lucide_react = __esmMin((() => {
 	init_createLucideIcon();
 	init_battery_medium();
 	init_check();
-	init_disc_3();
 	init_list_music();
 	init_palette();
 	init_pause();
 	init_pin();
 	init_play();
 	init_power();
+	init_rotate_ccw();
 	init_settings_2();
 	init_skip_back();
 	init_skip_forward();
@@ -12101,13 +12086,13 @@ var init_vanilla = __esmMin((() => {
 }));
 // node_modules/zustand/esm/react.mjs
 function useStore(api, selector = identity) {
-	const slice = import_react$36.useSyncExternalStore(api.subscribe, import_react$36.useCallback(() => selector(api.getState()), [api, selector]), () => selector(api.getInitialState()));
-	import_react$36.useDebugValue(slice);
+	const slice = import_react$37.useSyncExternalStore(api.subscribe, import_react$37.useCallback(() => selector(api.getState()), [api, selector]), () => selector(api.getInitialState()));
+	import_react$37.useDebugValue(slice);
 	return slice;
 }
-var import_react$36, identity, createImpl, create;
+var import_react$37, identity, createImpl, create;
 var init_react$1 = __esmMin((() => {
-	import_react$36 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$37 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_vanilla();
 	identity = (arg) => arg;
 	createImpl = (createState) => {
@@ -12127,6 +12112,7 @@ var init_esm = __esmMin((() => {
 function createInitialPlayerState() {
 	return {
 		queue: [],
+		history: [],
 		currentIndex: 0,
 		isPlaying: false,
 		progressMs: 0,
@@ -12170,12 +12156,14 @@ var init_player_store = __esmMin((() => {
 		},
 		replaceQueue: (queue, index = 0) => {
 			if (queue.length === 0) return;
-			set({
+			const selected = queue[Math.min(Math.max(index, 0), queue.length - 1)];
+			set((state) => ({
 				queue,
 				currentIndex: Math.min(Math.max(index, 0), queue.length - 1),
 				progressMs: 0,
-				isPlaying: true
-			});
+				isPlaying: true,
+				history: [selected, ...state.history.filter((track) => track.id !== selected.id)].slice(0, 30)
+			}));
 		},
 		seek: (progressMs) => {
 			const { queue, currentIndex } = get();
@@ -12369,6 +12357,13 @@ var init_skin_store = __esmMin((() => {
 		}
 	}));
 }));
+// src/renderer/src/components/desktop-pet/menu-position.ts
+function clampMenuPosition(anchor, menu, viewport, gap = 8) {
+	return {
+		x: Math.max(gap, Math.min(anchor.x, viewport.width - menu.width - gap)),
+		y: Math.max(gap, Math.min(anchor.y, viewport.height - menu.height - gap))
+	};
+}
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
@@ -12408,18 +12403,50 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
 // src/renderer/src/components/desktop-pet/DesktopPetMenu.tsx
-function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, onOpenPlaylists, onOpacityChange, onScaleChange, onAlwaysOnTopChange }) {
-	const [activeTab, setActiveTab] = (0, import_react$35.useState)("appearance");
-	const dialogRef = (0, import_react$35.useRef)(null);
-	const closeButtonRef = (0, import_react$35.useRef)(null);
-	const tabRefs = (0, import_react$35.useRef)([]);
+function DesktopPetMenu({ anchor, opacity, scale, alwaysOnTop, onClose, onOpenAccount, onOpenPlaylists, isBackFacing, onToggleView, onOpacityChange, onScaleChange, onAlwaysOnTopChange, onSkinChange, onTogglePlayback, onPrevious, onNext }) {
+	const [activeTab, setActiveTab] = (0, import_react$36.useState)("appearance");
+	const [menuPosition, setMenuPosition] = (0, import_react$36.useState)(null);
+	const dialogRef = (0, import_react$36.useRef)(null);
+	const closeButtonRef = (0, import_react$36.useRef)(null);
+	const tabRefs = (0, import_react$36.useRef)([]);
 	const activeSkin = useSkinStore((state) => state.activeSkin);
 	const setSkin = useSkinStore((state) => state.setSkin);
 	const isPlaying = usePlayerStore((state) => state.isPlaying);
-	(0, import_react$35.useEffect)(() => {
+	(0, import_react$36.useEffect)(() => {
 		closeButtonRef.current?.focus();
 	}, []);
-	(0, import_react$35.useEffect)(() => {
+	(0, import_react$36.useEffect)(() => {
+		const element = dialogRef.current;
+		if (!element) return;
+		const updatePosition = () => {
+			const nextPosition = clampMenuPosition({
+				x: anchor.x + 8,
+				y: anchor.y + 8
+			}, {
+				width: element.offsetWidth || FALLBACK_MENU_WIDTH,
+				height: element.offsetHeight || FALLBACK_MENU_HEIGHT
+			}, {
+				width: window.innerWidth,
+				height: window.innerHeight
+			});
+			setMenuPosition(nextPosition);
+		};
+		updatePosition();
+		const frame = requestAnimationFrame(updatePosition);
+		const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(updatePosition);
+		observer?.observe(element);
+		window.addEventListener("resize", updatePosition);
+		return () => {
+			cancelAnimationFrame(frame);
+			observer?.disconnect();
+			window.removeEventListener("resize", updatePosition);
+		};
+	}, [
+		anchor.x,
+		anchor.y,
+		activeTab
+	]);
+	(0, import_react$36.useEffect)(() => {
 		const handleEscape = (event) => {
 			if (event.key === "Escape") onClose();
 		};
@@ -12456,50 +12483,48 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 			first.focus();
 		}
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("div", {
 		className: "pet-menu-backdrop",
 		onPointerDown: onClose,
 		role: "presentation",
-		children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("section", {
+		children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("section", {
 			ref: dialogRef,
 			className: "pet-menu",
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-label": "播放器菜单",
+			style: {
+				left: menuPosition?.x ?? anchor.x + 8,
+				top: menuPosition?.y ?? anchor.y + 8
+			},
 			onPointerDown: (event) => event.stopPropagation(),
 			onContextMenu: (event) => event.preventDefault(),
 			onKeyDown: handleDialogKeyDown,
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("header", {
+				/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("header", {
 					className: "pet-menu__header",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
-						className: "pet-menu__identity",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
-							className: "pet-menu__app-icon",
-							children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Disc3, {
-								size: 20,
-								"aria-hidden": "true"
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("strong", { children: "Lionel Music" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "桌面播放器" })] })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("button", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {
+						className: "pet-menu__title",
+						children: "播放器菜单"
+					}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("button", {
 						ref: closeButtonRef,
 						className: "pet-menu__icon-button",
 						type: "button",
 						"aria-label": "关闭菜单",
 						title: "关闭菜单",
 						onClick: onClose,
-						children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(X, {
+						children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(X, {
 							size: 16,
 							"aria-hidden": "true"
 						})
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+				/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 					className: "pet-menu__tabs",
 					role: "tablist",
 					"aria-label": "播放器设置",
 					onKeyDown: handleTabKeyDown,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
 						ref: (element) => {
 							tabRefs.current[0] = element;
 						},
@@ -12509,11 +12534,11 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 						tabIndex: activeTab === "appearance" ? 0 : -1,
 						className: activeTab === "appearance" ? "is-active" : "",
 						onClick: () => setActiveTab("appearance"),
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Palette, {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(Palette, {
 							size: 14,
 							"aria-hidden": "true"
 						}), "外观"]
-					}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
 						ref: (element) => {
 							tabRefs.current[1] = element;
 						},
@@ -12523,112 +12548,139 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 						tabIndex: activeTab === "system" ? 0 : -1,
 						className: activeTab === "system" ? "is-active" : "",
 						onClick: () => setActiveTab("system"),
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Settings2, {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(Settings2, {
 							size: 14,
 							"aria-hidden": "true"
 						}), "系统"]
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("div", {
+				/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("div", {
 					className: "pet-menu__body",
-					children: activeTab === "appearance" ? /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)(import_jsx_runtime$12.Fragment, { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+					children: activeTab === "appearance" ? /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)(import_jsx_runtime$13.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 							className: "pet-menu__playback",
 							role: "group",
 							"aria-label": "播放控制",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("button", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("button", {
 									type: "button",
 									className: "pet-menu__playback-button",
 									"aria-label": "上一首",
 									title: "上一首",
-									onClick: () => usePlayerStore.getState().previous(),
-									children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(SkipBack, {
+									onClick: () => {
+										usePlayerStore.getState().previous();
+										onPrevious?.();
+									},
+									children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(SkipBack, {
 										size: 16,
 										"aria-hidden": "true"
 									})
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("button", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("button", {
 									type: "button",
 									className: "pet-menu__playback-button pet-menu__playback-button--primary",
 									"aria-label": isPlaying ? "暂停" : "播放",
 									title: isPlaying ? "暂停" : "播放",
-									onClick: () => usePlayerStore.getState().togglePlaying(),
-									children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Pause, {
+									onClick: () => {
+										usePlayerStore.getState().togglePlaying();
+										onTogglePlayback?.();
+									},
+									children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(Pause, {
 										size: 17,
 										fill: "currentColor",
 										"aria-hidden": "true"
-									}) : /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Play, {
+									}) : /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(Play, {
 										size: 17,
 										fill: "currentColor",
 										"aria-hidden": "true"
 									})
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("button", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("button", {
 									type: "button",
 									className: "pet-menu__playback-button",
 									"aria-label": "下一首",
 									title: "下一首",
-									onClick: () => usePlayerStore.getState().next(),
-									children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(SkipForward, {
+									onClick: () => {
+										usePlayerStore.getState().next();
+										onNext?.();
+									},
+									children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(SkipForward, {
 										size: 16,
 										"aria-hidden": "true"
 									})
 								})
 							]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+						/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
 							type: "button",
 							className: "pet-menu__account",
 							onClick: onOpenAccount,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {
 								className: "pet-menu__account-icon",
-								children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(UserRound, {
+								children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(UserRound, {
 									size: 16,
 									"aria-hidden": "true"
 								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("span", {
+							}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("span", {
 								className: "pet-menu__account-copy",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("strong", { children: "账号登录" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("small", { children: "扫码登录网易云音乐" })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("strong", { children: "账号登录" }), /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("small", { children: "扫码登录网易云音乐" })]
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+						/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
 							type: "button",
 							className: "pet-menu__account",
 							onClick: onOpenPlaylists,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {
 								className: "pet-menu__account-icon",
-								children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(ListMusic, {
+								children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(ListMusic, {
 									size: 16,
 									"aria-hidden": "true"
 								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("span", {
+							}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("span", {
 								className: "pet-menu__account-copy",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("strong", { children: "我的歌单" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("small", { children: "查看已同步的网易云歌单" })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("strong", { children: "我的歌单" }), /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("small", { children: "查看已同步的网易云歌单" })]
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+						/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
+							type: "button",
+							className: "pet-menu__account",
+							onClick: onToggleView,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {
+								className: "pet-menu__account-icon",
+								children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(RotateCcw, {
+									size: 16,
+									"aria-hidden": "true"
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("span", {
+								className: "pet-menu__account-copy",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("strong", { children: isBackFacing ? "返回正面" : "查看背面" }), /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("small", { children: isBackFacing ? "回到播放操作面" : "查看设备背面细节" })]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 							className: "pet-menu__section",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {
 								className: "pet-menu__section-title",
 								children: "播放器外观"
-							}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("div", {
+							}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("div", {
 								className: "pet-menu__skins",
 								children: SKINS.map((skin) => {
 									const selected = activeSkin === skin.id;
-									return /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+									return /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
 										type: "button",
 										className: `pet-menu__skin${selected ? " is-selected" : ""}`,
 										"aria-pressed": selected,
-										onClick: () => setSkin(skin.id),
+										onClick: () => {
+											setSkin(skin.id);
+											onSkinChange?.(skin.id);
+										},
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
+											/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {
 												className: "pet-menu__skin-preview",
 												style: { background: `linear-gradient(145deg, ${skin.swatches[0]}, ${skin.swatches[1]} 58%, ${skin.swatches[2]})` },
 												"aria-hidden": "true"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: skin.name }),
-											selected ? /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Check, {
+											/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", { children: skin.name }),
+											selected ? /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(Check, {
 												size: 13,
 												"aria-hidden": "true"
 											}) : null
@@ -12637,20 +12689,20 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 								})
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+						/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 							className: "pet-menu__section pet-menu__range-section",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 									className: "pet-menu__range-head",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("label", {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("label", {
 										htmlFor: "pet-scale",
 										children: "尺寸缩放"
-									}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("output", { children: [Math.round(scale * 100), "%"] })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("output", { children: [Math.round(scale * 100), "%"] })]
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("input", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("input", {
 									id: "pet-scale",
 									type: "range",
-									min: "70",
+									min: "30",
 									max: "125",
 									step: "5",
 									value: Math.round(scale * 100),
@@ -12660,27 +12712,27 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 										window.lionel?.pet.setScale(value);
 									}
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 									className: "pet-menu__range-marks",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "70%" }),
-										/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "100%" }),
-										/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "125%" })
+										/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", { children: "30%" }),
+										/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", { children: "100%" }),
+										/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", { children: "125%" })
 									]
 								})
 							]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+						/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 							className: "pet-menu__section pet-menu__range-section",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 									className: "pet-menu__range-head",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("label", {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("label", {
 										htmlFor: "pet-opacity",
 										children: "不透明度"
-									}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("output", { children: [Math.round(opacity * 100), "%"] })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("output", { children: [Math.round(opacity * 100), "%"] })]
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("input", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("input", {
 									id: "pet-opacity",
 									type: "range",
 									min: "35",
@@ -12691,59 +12743,57 @@ function DesktopPetMenu({ opacity, scale, alwaysOnTop, onClose, onOpenAccount, o
 										onOpacityChange(Number(event.target.value) / 100);
 									}
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+								/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 									className: "pet-menu__range-marks",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "35%" }),
-										/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "70%" }),
-										/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "100%" })
+										/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", { children: "35%" }),
+										/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", { children: "70%" }),
+										/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", { children: "100%" })
 									]
 								})
 							]
 						})
-					] }) : /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("div", {
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("div", {
 						className: "pet-menu__section pet-menu__system",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
 							type: "button",
 							role: "switch",
 							"aria-checked": alwaysOnTop,
 							className: "pet-menu__system-row",
 							onClick: toggleAlwaysOnTop,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Pin, {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(Pin, {
 								size: 15,
 								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("strong", { children: "窗口置顶" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("small", { children: "让播放器一直停留在其他窗口上方" })] })] }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {
+							}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("strong", { children: "窗口置顶" }), /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("small", { children: "让播放器一直停留在其他窗口上方" })] })] }), /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {
 								className: `pet-menu__switch${alwaysOnTop ? " is-on" : ""}`,
 								"aria-hidden": "true",
-								children: /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", {})
+								children: /* @__PURE__ */ (0, import_jsx_runtime$13.jsx)("span", {})
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("button", {
+						}), /* @__PURE__ */ (0, import_jsx_runtime$13.jsxs)("button", {
 							type: "button",
 							className: "pet-menu__quit",
 							onClick: quitApp,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)(Power, {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$13.jsx)(Power, {
 								size: 15,
 								"aria-hidden": "true"
 							}), "退出播放器"]
 						})]
 					})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$12.jsxs)("footer", {
-					className: "pet-menu__footer",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "拖动旋转 · 双击复位 · 右键菜单" }), /* @__PURE__ */ (0, import_jsx_runtime$12.jsx)("span", { children: "⌘ / Ctrl + 1 · 2 · 3" })]
 				})
 			]
 		})
 	});
 }
-var import_react$35, import_jsx_runtime$12;
+var import_react$36, import_jsx_runtime$13, FALLBACK_MENU_WIDTH, FALLBACK_MENU_HEIGHT;
 var init_DesktopPetMenu = __esmMin((() => {
-	import_react$35 = /* @__PURE__ */ __toESM(require_react());
+	import_react$36 = /* @__PURE__ */ __toESM(require_react());
 	init_lucide_react();
 	init_registry();
 	init_player_store();
 	init_skin_store();
-	import_jsx_runtime$12 = require_jsx_runtime();
+	import_jsx_runtime$13 = require_jsx_runtime();
+	FALLBACK_MENU_WIDTH = 320;
+	FALLBACK_MENU_HEIGHT = 520;
 }));
 // src/renderer/src/assets/hardware/views/classic-a000.webp?url
 var classic_a000_default;
@@ -13646,10 +13696,10 @@ var init_midnight_a059 = __esmMin((() => {
 	midnight_a059_default = new URL("midnight-a059-D-avgwFd.webp", import.meta.url).href;
 }));
 // node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
-var import_react$34, LayoutGroupContext;
+var import_react$35, LayoutGroupContext;
 var init_LayoutGroupContext = __esmMin((() => {
-	import_react$34 = /* @__PURE__ */ __toESM(require_react(), 1);
-	LayoutGroupContext = /* @__PURE__ */ (0, import_react$34.createContext)({});
+	import_react$35 = /* @__PURE__ */ __toESM(require_react(), 1);
+	LayoutGroupContext = /* @__PURE__ */ (0, import_react$35.createContext)({});
 }));
 // node_modules/framer-motion/dist/es/utils/use-constant.mjs
 /**
@@ -13660,13 +13710,13 @@ var init_LayoutGroupContext = __esmMin((() => {
 * you can ensure that initialisers don't execute twice or more.
 */
 function useConstant(init) {
-	const ref = (0, import_react$33.useRef)(null);
+	const ref = (0, import_react$34.useRef)(null);
 	if (ref.current === null) ref.current = init();
 	return ref.current;
 }
-var import_react$33;
+var import_react$34;
 var init_use_constant = __esmMin((() => {
-	import_react$33 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$34 = /* @__PURE__ */ __toESM(require_react(), 1);
 }));
 // node_modules/framer-motion/dist/es/utils/is-browser.mjs
 var isBrowser$2;
@@ -13674,17 +13724,17 @@ var init_is_browser = __esmMin((() => {
 	isBrowser$2 = typeof window !== "undefined";
 }));
 // node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
-var import_react$32, useIsomorphicLayoutEffect;
+var import_react$33, useIsomorphicLayoutEffect;
 var init_use_isomorphic_effect = __esmMin((() => {
-	import_react$32 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$33 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_is_browser();
-	useIsomorphicLayoutEffect = isBrowser$2 ? import_react$32.useLayoutEffect : import_react$32.useEffect;
+	useIsomorphicLayoutEffect = isBrowser$2 ? import_react$33.useLayoutEffect : import_react$33.useEffect;
 }));
 // node_modules/framer-motion/dist/es/context/PresenceContext.mjs
-var import_react$31, PresenceContext;
+var import_react$32, PresenceContext;
 var init_PresenceContext = __esmMin((() => {
-	import_react$31 = /* @__PURE__ */ __toESM(require_react(), 1);
-	PresenceContext = /* @__PURE__ */ (0, import_react$31.createContext)(null);
+	import_react$32 = /* @__PURE__ */ __toESM(require_react(), 1);
+	PresenceContext = /* @__PURE__ */ (0, import_react$32.createContext)(null);
 }));
 // node_modules/motion-utils/dist/es/array.mjs
 function addUniqueItem(arr, item) {
@@ -24337,10 +24387,10 @@ var init_es$1 = __esmMin((() => {
 	init_state$1();
 }));
 // node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs
-var import_react$30, MotionConfigContext;
+var import_react$31, MotionConfigContext;
 var init_MotionConfigContext = __esmMin((() => {
-	import_react$30 = /* @__PURE__ */ __toESM(require_react(), 1);
-	MotionConfigContext = /* @__PURE__ */ (0, import_react$30.createContext)({
+	import_react$31 = /* @__PURE__ */ __toESM(require_react(), 1);
+	MotionConfigContext = /* @__PURE__ */ (0, import_react$31.createContext)({
 		transformPagePoint: (p) => p,
 		isStatic: false,
 		reducedMotion: "never"
@@ -24384,17 +24434,17 @@ function composeRefs(...refs) {
 * Accepts callback refs and RefObject(s)
 */
 function useComposedRefs(...refs) {
-	return import_react$29.useCallback(composeRefs(...refs), refs);
+	return import_react$30.useCallback(composeRefs(...refs), refs);
 }
-var import_react$29;
+var import_react$30;
 var init_use_composed_ref = __esmMin((() => {
-	import_react$29 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$30 = /* @__PURE__ */ __toESM(require_react(), 1);
 }));
 // node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
 function PopChild({ children, isPresent, anchorX, anchorY, root, pop, popNode }) {
-	const id = (0, import_react$28.useId)();
-	const ref = (0, import_react$28.useRef)(null);
-	const size = (0, import_react$28.useRef)({
+	const id = (0, import_react$29.useId)();
+	const ref = (0, import_react$29.useRef)(null);
+	const size = (0, import_react$29.useRef)({
 		width: 0,
 		height: 0,
 		top: 0,
@@ -24403,7 +24453,7 @@ function PopChild({ children, isPresent, anchorX, anchorY, root, pop, popNode })
 		bottom: 0,
 		direction: "ltr"
 	});
-	const { nonce } = (0, import_react$28.useContext)(MotionConfigContext);
+	const { nonce } = (0, import_react$29.useContext)(MotionConfigContext);
 	const composedRef = useComposedRefs(ref, pop !== false ? children.props?.ref ?? children?.ref : void 0);
 	/**
 	* The child's element: the one our ref reached or, if the child can't
@@ -24427,7 +24477,7 @@ function PopChild({ children, isPresent, anchorX, anchorY, root, pop, popNode })
 	* styles directly on the DOM node, we might be overwriting
 	* styles set via the style prop.
 	*/
-	(0, import_react$28.useInsertionEffect)(() => {
+	(0, import_react$29.useInsertionEffect)(() => {
 		const { width, height } = size.current;
 		const element = getElement();
 		if (isPresent || pop === false || !element || !width || !height) return;
@@ -24483,20 +24533,20 @@ function PopChild({ children, isPresent, anchorX, anchorY, root, pop, popNode })
 			if (parent.contains(style)) parent.removeChild(style);
 		};
 	}, [isPresent]);
-	return (0, import_jsx_runtime$11.jsx)(PopChildMeasure, {
+	return (0, import_jsx_runtime$12.jsx)(PopChildMeasure, {
 		isPresent,
 		getElement,
 		sizeRef: size,
 		pop,
-		children: pop === false ? children : import_react$27.cloneElement(children, { ref: composedRef })
+		children: pop === false ? children : import_react$28.cloneElement(children, { ref: composedRef })
 	});
 }
-var import_jsx_runtime$11, import_react$27, import_react$28, measureScale, measurePoint, PopChildMeasure;
+var import_jsx_runtime$12, import_react$28, import_react$29, measureScale, measurePoint, PopChildMeasure;
 var init_PopChild = __esmMin((() => {
-	import_jsx_runtime$11 = require_jsx_runtime();
+	import_jsx_runtime$12 = require_jsx_runtime();
 	init_es$1();
-	import_react$27 = /* @__PURE__ */ __toESM(require_react(), 1);
 	import_react$28 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$29 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_MotionConfigContext();
 	init_use_composed_ref();
 	measureScale = (element) => {
@@ -24518,7 +24568,7 @@ var init_PopChild = __esmMin((() => {
 		const [x, y] = measureScale(element.offsetParent);
 		return [left / x, top / y];
 	};
-	PopChildMeasure = class extends import_react$27.Component {
+	PopChildMeasure = class extends import_react$28.Component {
 		getSnapshotBeforeUpdate(prevProps) {
 			const element = this.props.getElement();
 			if (isHTMLElement(element) && prevProps.isPresent && !this.props.isPresent && this.props.pop !== false) {
@@ -24551,32 +24601,32 @@ var init_PopChild = __esmMin((() => {
 function newChildrenMap() {
 	return /* @__PURE__ */ new Map();
 }
-var import_jsx_runtime$10, import_react$25, import_react$26, PresenceChild;
+var import_jsx_runtime$11, import_react$26, import_react$27, PresenceChild;
 var init_PresenceChild = __esmMin((() => {
-	import_jsx_runtime$10 = require_jsx_runtime();
-	import_react$25 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_jsx_runtime$11 = require_jsx_runtime();
 	import_react$26 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$27 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_PresenceContext();
 	init_use_constant();
 	init_use_isomorphic_effect();
 	init_PopChild();
 	PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, presenceAffectsLayout, mode, anchorX, anchorY, root }) => {
 		const presenceChildren = useConstant(newChildrenMap);
-		const id = (0, import_react$26.useId)();
+		const id = (0, import_react$27.useId)();
 		/**
 		* The outermost motion component within this child. popLayout falls
 		* back to its element when the child can't be given a ref, for instance
 		* a function component that doesn't forward refs (#2503).
 		*/
-		const popNode = (0, import_react$26.useRef)();
-		const isPresentRef = (0, import_react$26.useRef)(isPresent);
-		const onExitCompleteRef = (0, import_react$26.useRef)(onExitComplete);
+		const popNode = (0, import_react$27.useRef)();
+		const isPresentRef = (0, import_react$27.useRef)(isPresent);
+		const onExitCompleteRef = (0, import_react$27.useRef)(onExitComplete);
 		useIsomorphicLayoutEffect(() => {
 			isPresentRef.current = isPresent;
 			onExitCompleteRef.current = onExitComplete;
 		});
 		let isReusedContext = true;
-		let context = (0, import_react$26.useMemo)(() => {
+		let context = (0, import_react$27.useMemo)(() => {
 			isReusedContext = false;
 			return {
 				id,
@@ -24608,17 +24658,17 @@ var init_PresenceChild = __esmMin((() => {
 		* so they can detect that layout change.
 		*/
 		if (presenceAffectsLayout && isReusedContext) context = { ...context };
-		(0, import_react$26.useMemo)(() => {
+		(0, import_react$27.useMemo)(() => {
 			presenceChildren.forEach((_, key) => presenceChildren.set(key, false));
 		}, [isPresent]);
 		/**
 		* If there's no `motion` components to fire exit animations, we want to remove this
 		* component immediately.
 		*/
-		import_react$25.useEffect(() => {
+		import_react$26.useEffect(() => {
 			!isPresent && !presenceChildren.size && onExitComplete && onExitComplete();
 		}, [isPresent]);
-		children = (0, import_jsx_runtime$10.jsx)(PopChild, {
+		children = (0, import_jsx_runtime$11.jsx)(PopChild, {
 			pop: mode === "popLayout",
 			isPresent,
 			anchorX,
@@ -24627,7 +24677,7 @@ var init_PresenceChild = __esmMin((() => {
 			popNode,
 			children
 		});
-		return (0, import_jsx_runtime$10.jsx)(PresenceContext.Provider, {
+		return (0, import_jsx_runtime$11.jsx)(PresenceContext.Provider, {
 			value: context,
 			children
 		});
@@ -24658,43 +24708,43 @@ var init_PresenceChild = __esmMin((() => {
 * @public
 */
 function usePresence(subscribe = true) {
-	const context = (0, import_react$24.useContext)(PresenceContext);
+	const context = (0, import_react$25.useContext)(PresenceContext);
 	if (context === null) return [true, null];
 	const { isPresent, onExitComplete, register } = context;
-	const id = (0, import_react$24.useId)();
-	(0, import_react$24.useEffect)(() => {
+	const id = (0, import_react$25.useId)();
+	(0, import_react$25.useEffect)(() => {
 		if (subscribe) return register(id);
 	}, [subscribe]);
-	const safeToRemove = (0, import_react$24.useCallback)(() => subscribe && onExitComplete && onExitComplete(id), [
+	const safeToRemove = (0, import_react$25.useCallback)(() => subscribe && onExitComplete && onExitComplete(id), [
 		id,
 		onExitComplete,
 		subscribe
 	]);
 	return !isPresent && onExitComplete ? [false, safeToRemove] : [true];
 }
-var import_react$24;
+var import_react$25;
 var init_use_presence = __esmMin((() => {
-	import_react$24 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$25 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_PresenceContext();
 }));
 // node_modules/framer-motion/dist/es/components/AnimatePresence/utils.mjs
 function onlyElements(children) {
 	const filtered = [];
-	import_react$23.Children.forEach(children, (child) => {
-		if ((0, import_react$23.isValidElement)(child)) filtered.push(child);
+	import_react$24.Children.forEach(children, (child) => {
+		if ((0, import_react$24.isValidElement)(child)) filtered.push(child);
 	});
 	return filtered;
 }
-var import_react$23, getChildKey;
+var import_react$24, getChildKey;
 var init_utils$1 = __esmMin((() => {
-	import_react$23 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$24 = /* @__PURE__ */ __toESM(require_react(), 1);
 	getChildKey = (child) => child.key || "";
 }));
 // node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
-var import_jsx_runtime$9, import_react$22, AnimatePresence;
+var import_jsx_runtime$10, import_react$23, AnimatePresence;
 var init_AnimatePresence = __esmMin((() => {
-	import_jsx_runtime$9 = require_jsx_runtime();
-	import_react$22 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_jsx_runtime$10 = require_jsx_runtime();
+	import_react$23 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_LayoutGroupContext();
 	init_use_constant();
 	init_use_isomorphic_effect();
@@ -24707,7 +24757,7 @@ var init_AnimatePresence = __esmMin((() => {
 		* Filter any children that aren't ReactElements. We can only track components
 		* between renders with a props.key.
 		*/
-		const presentChildren = (0, import_react$22.useMemo)(() => onlyElements(children), [children]);
+		const presentChildren = (0, import_react$23.useMemo)(() => onlyElements(children), [children]);
 		/**
 		* Track the keys of the currently rendered children. This is used to
 		* determine which children are exiting.
@@ -24716,7 +24766,7 @@ var init_AnimatePresence = __esmMin((() => {
 		/**
 		* If `initial={false}` we only want to pass this to components in the first render.
 		*/
-		const isInitialRender = (0, import_react$22.useRef)(true);
+		const isInitialRender = (0, import_react$23.useRef)(true);
 		/**
 		* Track which exiting children have finished animating out.
 		*/
@@ -24724,13 +24774,13 @@ var init_AnimatePresence = __esmMin((() => {
 		/**
 		* Track which components are currently processing exit to prevent duplicate processing.
 		*/
-		const exitingComponents = (0, import_react$22.useRef)(/* @__PURE__ */ new Set());
+		const exitingComponents = (0, import_react$23.useRef)(/* @__PURE__ */ new Set());
 		/**
 		* Save children to render as React state. To ensure this component is concurrent-safe,
 		* we check for exiting children via an effect.
 		*/
-		const [diffedChildren, setDiffedChildren] = (0, import_react$22.useState)(presentChildren);
-		const [renderedChildren, setRenderedChildren] = (0, import_react$22.useState)(presentChildren);
+		const [diffedChildren, setDiffedChildren] = (0, import_react$23.useState)(presentChildren);
+		const [renderedChildren, setRenderedChildren] = (0, import_react$23.useState)(presentChildren);
 		useIsomorphicLayoutEffect(() => {
 			if (propagate && !isParentPresent && !renderedChildren.length) safeToRemove?.();
 		}, [
@@ -24745,8 +24795,8 @@ var init_AnimatePresence = __esmMin((() => {
 		* keyed on the rendered children, so it runs in the commit that removes
 		* them (or when we unmount), after their own effect cleanups.
 		*/
-		const pendingExitComplete = (0, import_react$22.useRef)();
-		(0, import_react$22.useEffect)(() => () => {
+		const pendingExitComplete = (0, import_react$23.useRef)();
+		(0, import_react$23.useEffect)(() => () => {
 			const callback = pendingExitComplete.current;
 			pendingExitComplete.current = void 0;
 			callback?.();
@@ -24811,8 +24861,8 @@ var init_AnimatePresence = __esmMin((() => {
 		* we can use it to force a re-render amongst all surrounding components once
 		* all components have finished animating out.
 		*/
-		const { forceRender } = (0, import_react$22.useContext)(LayoutGroupContext);
-		return (0, import_jsx_runtime$9.jsx)(import_jsx_runtime$9.Fragment, { children: renderedChildren.map((child) => {
+		const { forceRender } = (0, import_react$23.useContext)(LayoutGroupContext);
+		return (0, import_jsx_runtime$10.jsx)(import_jsx_runtime$10.Fragment, { children: renderedChildren.map((child) => {
 			const key = getChildKey(child);
 			const isPresent = propagate && !isParentPresent ? false : presentChildren === renderedChildren || presentKeys.includes(key);
 			const onExit = () => {
@@ -24838,7 +24888,7 @@ var init_AnimatePresence = __esmMin((() => {
 					pendingExitComplete.current = onExitComplete;
 				}
 			};
-			return (0, import_jsx_runtime$9.jsx)(PresenceChild, {
+			return (0, import_jsx_runtime$10.jsx)(PresenceChild, {
 				isPresent,
 				initial: !isInitialRender.current || initial ? void 0 : false,
 				custom,
@@ -24854,10 +24904,10 @@ var init_AnimatePresence = __esmMin((() => {
 	};
 }));
 // node_modules/framer-motion/dist/es/context/LazyContext.mjs
-var import_react$21, LazyContext;
+var import_react$22, LazyContext;
 var init_LazyContext = __esmMin((() => {
-	import_react$21 = /* @__PURE__ */ __toESM(require_react(), 1);
-	LazyContext = /* @__PURE__ */ (0, import_react$21.createContext)({ strict: false });
+	import_react$22 = /* @__PURE__ */ __toESM(require_react(), 1);
+	LazyContext = /* @__PURE__ */ (0, import_react$22.createContext)({ strict: false });
 }));
 // node_modules/framer-motion/dist/es/motion/features/definitions.mjs
 /**
@@ -24926,10 +24976,10 @@ var init_load_features = __esmMin((() => {
 	init_definitions();
 }));
 // node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
-var import_react$20, MotionContext;
+var import_react$21, MotionContext;
 var init_MotionContext = __esmMin((() => {
-	import_react$20 = /* @__PURE__ */ __toESM(require_react(), 1);
-	MotionContext = /* @__PURE__ */ (0, import_react$20.createContext)({});
+	import_react$21 = /* @__PURE__ */ __toESM(require_react(), 1);
+	MotionContext = /* @__PURE__ */ (0, import_react$21.createContext)({});
 }));
 // node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
 function getCurrentTreeVariants(props, context) {
@@ -24947,8 +24997,8 @@ var init_utils = __esmMin((() => {
 }));
 // node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
 function useCreateMotionContext(props) {
-	const { initial, animate } = getCurrentTreeVariants(props, (0, import_react$19.useContext)(MotionContext));
-	return (0, import_react$19.useMemo)(() => ({
+	const { initial, animate } = getCurrentTreeVariants(props, (0, import_react$20.useContext)(MotionContext));
+	return (0, import_react$20.useMemo)(() => ({
 		initial,
 		animate
 	}), [variantLabelsAsDependency(initial), variantLabelsAsDependency(animate)]);
@@ -24956,9 +25006,9 @@ function useCreateMotionContext(props) {
 function variantLabelsAsDependency(prop) {
 	return Array.isArray(prop) ? prop.join(" ") : prop;
 }
-var import_react$19;
+var import_react$20;
 var init_create = __esmMin((() => {
-	import_react$19 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$20 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_MotionContext();
 	init_utils();
 }));
@@ -24977,7 +25027,7 @@ function copyRawValuesOnly(target, source, props) {
 	for (const key in source) if (!isMotionValue(source[key]) && !isForcedMotionValue(key, props)) target[key] = source[key];
 }
 function useInitialMotionValues({ transformTemplate }, visualState) {
-	return (0, import_react$18.useMemo)(() => {
+	return (0, import_react$19.useMemo)(() => {
 		const state = createHtmlRenderState();
 		buildHTMLStyles(state, visualState, transformTemplate);
 		return Object.assign({}, state.vars, state.style);
@@ -25005,10 +25055,10 @@ function useHTMLProps(props, visualState) {
 	htmlProps.style = style;
 	return htmlProps;
 }
-var import_react$18;
+var import_react$19;
 var init_use_props$1 = __esmMin((() => {
 	init_es$1();
-	import_react$18 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$19 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_create_render_state$1();
 }));
 // node_modules/framer-motion/dist/es/render/svg/utils/create-render-state.mjs
@@ -25022,7 +25072,7 @@ var init_create_render_state = __esmMin((() => {
 }));
 // node_modules/framer-motion/dist/es/render/svg/use-props.mjs
 function useSVGProps(props, visualState, _isStatic, Component) {
-	const visualProps = (0, import_react$17.useMemo)(() => {
+	const visualProps = (0, import_react$18.useMemo)(() => {
 		const state = createSvgRenderState();
 		buildSVGAttrs(state, visualState, isSVGTag(Component), props.transformTemplate, props.style);
 		return {
@@ -25048,10 +25098,10 @@ function useSVGProps(props, visualState, _isStatic, Component) {
 	}
 	return visualProps;
 }
-var import_react$17;
+var import_react$18;
 var init_use_props = __esmMin((() => {
 	init_es$1();
-	import_react$17 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$18 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_use_props$1();
 	init_create_render_state();
 }));
@@ -25180,7 +25230,7 @@ var init_is_svg_component = __esmMin((() => {
 function useRender(Component, props, ref, { latestValues }, isStatic, forwardMotionProps = false, isSVG, isValidProp) {
 	const visualProps = (isSVG ?? isSVGComponent(Component) ? useSVGProps : useHTMLProps)(props, latestValues, isStatic, Component);
 	const filteredProps = filterProps(props, typeof Component === "string", forwardMotionProps, isValidProp);
-	const elementProps = Component !== import_react$16.Fragment ? {
+	const elementProps = Component !== import_react$17.Fragment ? {
 		...filteredProps,
 		...visualProps,
 		ref
@@ -25191,16 +25241,16 @@ function useRender(Component, props, ref, { latestValues }, isStatic, forwardMot
 	* will be handled by the onChange handler
 	*/
 	const { children } = props;
-	const renderedChildren = (0, import_react$16.useMemo)(() => isMotionValue(children) ? children.get() : children, [children]);
-	return (0, import_react$16.createElement)(Component, {
+	const renderedChildren = (0, import_react$17.useMemo)(() => isMotionValue(children) ? children.get() : children, [children]);
+	return (0, import_react$17.createElement)(Component, {
 		...elementProps,
 		children: renderedChildren
 	});
 }
-var import_react$16;
+var import_react$17;
 var init_use_render = __esmMin((() => {
 	init_es$1();
-	import_react$16 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$17 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_use_props$1();
 	init_use_props();
 	init_filter_props();
@@ -25251,16 +25301,16 @@ function makeLatestValues(props, context, presenceContext, scrapeMotionValues) {
 	}
 	return values;
 }
-var import_react$15, makeUseVisualState;
+var import_react$16, makeUseVisualState;
 var init_use_visual_state = __esmMin((() => {
 	init_es$1();
-	import_react$15 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$16 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_MotionContext();
 	init_PresenceContext();
 	init_use_constant();
 	makeUseVisualState = (config) => (props, isStatic) => {
-		const context = (0, import_react$15.useContext)(MotionContext);
-		const presenceContext = (0, import_react$15.useContext)(PresenceContext);
+		const context = (0, import_react$16.useContext)(MotionContext);
+		const presenceContext = (0, import_react$16.useContext)(PresenceContext);
 		const make = () => makeState(config, props, context, presenceContext);
 		return isStatic ? make() : useConstant(make);
 	};
@@ -25305,12 +25355,12 @@ function useMotionRef(visualState, visualElement, externalRef) {
 	* when using asChild - this would cause the callback to be recreated,
 	* triggering element remounts and breaking AnimatePresence exit animations.
 	*/
-	const externalRefContainer = (0, import_react$14.useRef)(externalRef);
-	(0, import_react$14.useInsertionEffect)(() => {
+	const externalRefContainer = (0, import_react$15.useRef)(externalRef);
+	(0, import_react$15.useInsertionEffect)(() => {
 		externalRefContainer.current = externalRef;
 	});
-	const refCleanup = (0, import_react$14.useRef)(null);
-	return (0, import_react$14.useCallback)((instance) => {
+	const refCleanup = (0, import_react$15.useRef)(null);
+	return (0, import_react$15.useCallback)((instance) => {
 		if (instance) visualState.onMount?.(instance);
 		if (visualElement) instance ? visualElement.mount(instance) : visualElement.unmount();
 		const ref = externalRefContainer.current;
@@ -25325,30 +25375,30 @@ function useMotionRef(visualState, visualElement, externalRef) {
 		} else if (ref) ref.current = instance;
 	}, [visualElement]);
 }
-var import_react$14;
+var import_react$15;
 var init_use_motion_ref = __esmMin((() => {
-	import_react$14 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$15 = /* @__PURE__ */ __toESM(require_react(), 1);
 }));
 // node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs
-var import_react$13, SwitchLayoutGroupContext;
+var import_react$14, SwitchLayoutGroupContext;
 var init_SwitchLayoutGroupContext = __esmMin((() => {
-	import_react$13 = /* @__PURE__ */ __toESM(require_react(), 1);
-	SwitchLayoutGroupContext = /* @__PURE__ */ (0, import_react$13.createContext)({});
+	import_react$14 = /* @__PURE__ */ __toESM(require_react(), 1);
+	SwitchLayoutGroupContext = /* @__PURE__ */ (0, import_react$14.createContext)({});
 }));
 // node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
 function useVisualElement(Component, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
-	const { visualElement: parent } = (0, import_react$12.useContext)(MotionContext);
-	const lazyContext = (0, import_react$12.useContext)(LazyContext);
-	const presenceContext = (0, import_react$12.useContext)(PresenceContext);
-	const motionConfig = (0, import_react$12.useContext)(MotionConfigContext);
+	const { visualElement: parent } = (0, import_react$13.useContext)(MotionContext);
+	const lazyContext = (0, import_react$13.useContext)(LazyContext);
+	const presenceContext = (0, import_react$13.useContext)(PresenceContext);
+	const motionConfig = (0, import_react$13.useContext)(MotionConfigContext);
 	const reducedMotionConfig = motionConfig.reducedMotion;
 	const skipAnimations = motionConfig.skipAnimations;
-	const visualElementRef = (0, import_react$12.useRef)(null);
+	const visualElementRef = (0, import_react$13.useRef)(null);
 	/**
 	* Track whether the component has been through React's commit phase.
 	* Used to detect when LazyMotion features load after the component has mounted.
 	*/
-	const hasMountedOnce = (0, import_react$12.useRef)(false);
+	const hasMountedOnce = (0, import_react$13.useRef)(false);
 	/**
 	* If we haven't preloaded a renderer, check to see if we have one lazy-loaded
 	*/
@@ -25377,7 +25427,7 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 	* Load Motion gesture and animation features. These are rendered as renderless
 	* components so each feature can optionally make use of React lifecycle methods.
 	*/
-	const initialLayoutGroupConfig = (0, import_react$12.useContext)(SwitchLayoutGroupContext);
+	const initialLayoutGroupConfig = (0, import_react$13.useContext)(SwitchLayoutGroupContext);
 	if (visualElement && !visualElement.projection && ProjectionNodeConstructor && (visualElement.type === "html" || visualElement.type === "svg"))
  /**
 	* Classes built by createProjectionNode set up their node from the
@@ -25385,7 +25435,7 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 	* layout and drag features.
 	*/
 	ProjectionNodeConstructor.create(visualElement, props, initialLayoutGroupConfig);
-	(0, import_react$12.useInsertionEffect)(() => {
+	(0, import_react$13.useInsertionEffect)(() => {
 		/**
 		* Skip the update if the visual element was created with these props.
 		* This isn't gated on the layout effect below having run, as a hidden
@@ -25399,7 +25449,7 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 	* was present on initial render - it will be deleted after this.
 	*/
 	const optimisedAppearId = props[optimizedAppearDataAttribute];
-	const wantsHandoff = (0, import_react$12.useRef)(Boolean(optimisedAppearId) && typeof window !== "undefined" && !window.MotionHandoffIsComplete?.(optimisedAppearId) && window.MotionHasOptimisedAnimation?.(optimisedAppearId));
+	const wantsHandoff = (0, import_react$13.useRef)(Boolean(optimisedAppearId) && typeof window !== "undefined" && !window.MotionHandoffIsComplete?.(optimisedAppearId) && window.MotionHasOptimisedAnimation?.(optimisedAppearId));
 	/**
 	* Layout effects re-run when a hidden Suspense/Activity boundary is
 	* revealed, but passive effects only re-run if this component re-renders
@@ -25433,7 +25483,7 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 		*/
 		if (wantsHandoff.current && visualElement.animationState) visualElement.animationState.animateChanges();
 	});
-	(0, import_react$12.useEffect)(() => {
+	(0, import_react$13.useEffect)(() => {
 		if (!visualElement) return;
 		if (!wantsHandoff.current && visualElement.animationState) visualElement.animationState.animateChanges();
 		if (wantsHandoff.current) {
@@ -25450,10 +25500,10 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 	});
 	return visualElement;
 }
-var import_react$12;
+var import_react$13;
 var init_use_visual_element = __esmMin((() => {
 	init_es$1();
-	import_react$12 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$13 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_LazyContext();
 	init_MotionConfigContext();
 	init_MotionContext();
@@ -25502,7 +25552,7 @@ function createMotionComponent(Component, { forwardMotionProps = false, type } =
 			initial: false
 		};
 		const configAndProps = {
-			...(0, import_react$11.useContext)(MotionConfigContext),
+			...(0, import_react$12.useContext)(MotionConfigContext),
 			...props,
 			layoutId
 		};
@@ -25529,25 +25579,25 @@ function createMotionComponent(Component, { forwardMotionProps = false, type } =
 		* The mount order and hierarchy is specific to ensure our element ref
 		* is hydrated by the time features fire their effects.
 		*/
-		return (0, import_jsx_runtime$8.jsxs)(MotionContext.Provider, {
+		return (0, import_jsx_runtime$9.jsxs)(MotionContext.Provider, {
 			value: context,
-			children: [MeasureLayout && context.visualElement ? (0, import_jsx_runtime$8.jsx)(MeasureLayout, {
+			children: [MeasureLayout && context.visualElement ? (0, import_jsx_runtime$9.jsx)(MeasureLayout, {
 				visualElement: context.visualElement,
 				...configAndProps
 			}) : null, useRender(Component, props, useMotionRef(visualState, context.visualElement, externalRef), visualState, isStatic, forwardMotionProps, isSVG, isValidProp)]
 		});
 	}
 	MotionDOMComponent.displayName = `motion.${typeof Component === "string" ? Component : `create(${Component.displayName ?? Component.name ?? ""})`}`;
-	const ForwardRefMotionComponent = (0, import_react$11.forwardRef)(MotionDOMComponent);
+	const ForwardRefMotionComponent = (0, import_react$12.forwardRef)(MotionDOMComponent);
 	ForwardRefMotionComponent[motionComponentSymbol] = Component;
 	return ForwardRefMotionComponent;
 }
 function useLayoutId({ layoutId }) {
-	const layoutGroupId = (0, import_react$11.useContext)(LayoutGroupContext).id;
+	const layoutGroupId = (0, import_react$12.useContext)(LayoutGroupContext).id;
 	return layoutGroupId && layoutId !== void 0 ? layoutGroupId + "-" + layoutId : layoutId;
 }
 function useStrictMode(configAndProps, preloadedFeatures) {
-	(0, import_react$11.useContext)(LazyContext).strict;
+	(0, import_react$12.useContext)(LazyContext).strict;
 }
 function getProjectionFunctionality(props) {
 	const { drag, layout } = getInitializedFeatureDefinitions();
@@ -25562,11 +25612,11 @@ function getProjectionFunctionality(props) {
 		ProjectionNode: combined.ProjectionNode
 	};
 }
-var import_jsx_runtime$8, import_react$11;
+var import_jsx_runtime$9, import_react$12;
 var init_motion = __esmMin((() => {
-	import_jsx_runtime$8 = require_jsx_runtime();
+	import_jsx_runtime$9 = require_jsx_runtime();
 	init_es$1();
-	import_react$11 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$12 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_LayoutGroupContext();
 	init_LazyContext();
 	init_MotionConfigContext();
@@ -25619,13 +25669,13 @@ var init_create_proxy = __esmMin((() => {
 	init_motion();
 }));
 // node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
-var import_react$10, createDomVisualElement;
+var import_react$11, createDomVisualElement;
 var init_create_visual_element = __esmMin((() => {
 	init_es$1();
-	import_react$10 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$11 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_is_svg_component();
 	createDomVisualElement = (Component, options) => {
-		return options.isSVG ?? isSVGComponent(Component) ? new SVGVisualElement(options) : new HTMLVisualElement(options, { allowProjection: Component !== import_react$10.Fragment });
+		return options.isSVG ?? isSVGComponent(Component) ? new SVGVisualElement(options) : new HTMLVisualElement(options, { allowProjection: Component !== import_react$11.Fragment });
 	};
 }));
 // node_modules/framer-motion/dist/es/motion/features/animation/index.mjs
@@ -25830,20 +25880,20 @@ var init_pan = __esmMin((() => {
 // node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs
 function MeasureLayout(props) {
 	const [isPresent, safeToRemove] = usePresence();
-	const layoutGroup = (0, import_react$9.useContext)(LayoutGroupContext);
-	return (0, import_jsx_runtime$7.jsx)(MeasureLayoutWithContext, {
+	const layoutGroup = (0, import_react$10.useContext)(LayoutGroupContext);
+	return (0, import_jsx_runtime$8.jsx)(MeasureLayoutWithContext, {
 		...props,
 		layoutGroup,
-		switchLayoutGroup: (0, import_react$9.useContext)(SwitchLayoutGroupContext),
+		switchLayoutGroup: (0, import_react$10.useContext)(SwitchLayoutGroupContext),
 		isPresent,
 		safeToRemove
 	});
 }
-var import_jsx_runtime$7, import_react$9, hasTakenAnySnapshot, layoutOptions, switchLayoutId, MeasureLayoutWithContext;
+var import_jsx_runtime$8, import_react$10, hasTakenAnySnapshot, layoutOptions, switchLayoutId, MeasureLayoutWithContext;
 var init_MeasureLayout = __esmMin((() => {
-	import_jsx_runtime$7 = require_jsx_runtime();
+	import_jsx_runtime$8 = require_jsx_runtime();
 	init_es$1();
-	import_react$9 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$10 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_use_presence();
 	init_LayoutGroupContext();
 	init_SwitchLayoutGroupContext();
@@ -25895,7 +25945,7 @@ var init_MeasureLayout = __esmMin((() => {
 			}
 		};
 	};
-	MeasureLayoutWithContext = class extends import_react$9.Component {
+	MeasureLayoutWithContext = class extends import_react$10.Component {
 		/**
 		* This only mounts projection nodes for components that
 		* need measuring, we might want to do it for all components
@@ -26291,16 +26341,16 @@ function useReducedMotion() {
 	* Lazy initialisation of prefersReducedMotion
 	*/
 	!hasReducedMotionListener.current && initPrefersReducedMotion();
-	const [shouldReduceMotion] = (0, import_react$8.useState)(prefersReducedMotion.current);
+	const [shouldReduceMotion] = (0, import_react$9.useState)(prefersReducedMotion.current);
 	/**
 	* TODO See if people miss automatically updating shouldReduceMotion setting
 	*/
 	return shouldReduceMotion;
 }
-var import_react$8;
+var import_react$9;
 var init_use_reduced_motion = __esmMin((() => {
 	init_es$1();
-	import_react$8 = /* @__PURE__ */ __toESM(require_react(), 1);
+	import_react$9 = /* @__PURE__ */ __toESM(require_react(), 1);
 }));
 // node_modules/framer-motion/dist/es/index.mjs
 var init_es = __esmMin((() => {
@@ -26349,60 +26399,60 @@ function getMenuItems(route) {
 }
 function getRouteTitle(route) {
 	if (route === "root") return "iPod";
-	if (route === "playlist-tracks") return "Tracks";
+	if (route === "playlist-tracks") return "曲目";
 	return [...ROOT_MENU_ITEMS, ...MUSIC_MENU_ITEMS].find((item) => item.route === route)?.label ?? "iPod";
 }
 var ROOT_MENU_ITEMS, MUSIC_MENU_ITEMS, MENU_BY_ROUTE;
 var init_menu_data = __esmMin((() => {
 	ROOT_MENU_ITEMS = [
 		{
-			label: "Now Playing",
+			label: "正在播放",
 			route: "now-playing"
 		},
 		{
-			label: "Music",
+			label: "音乐",
 			route: "music"
 		},
 		{
-			label: "Discover",
+			label: "发现",
 			route: "discover"
 		},
 		{
-			label: "Playlists",
+			label: "歌单",
 			route: "playlists"
 		},
 		{
-			label: "Favorites",
+			label: "我喜欢的",
 			route: "favorites"
 		},
 		{
-			label: "Search",
+			label: "搜索",
 			route: "search"
 		},
 		{
-			label: "Account",
+			label: "账号",
 			route: "account"
 		},
 		{
-			label: "Settings",
+			label: "设置",
 			route: "settings"
 		}
 	];
 	MUSIC_MENU_ITEMS = [
 		{
-			label: "Songs",
+			label: "歌曲",
 			route: "songs"
 		},
 		{
-			label: "Albums",
+			label: "专辑",
 			route: "albums"
 		},
 		{
-			label: "Artists",
+			label: "歌手",
 			route: "artists"
 		},
 		{
-			label: "Recently Played",
+			label: "最近播放",
 			route: "recently-played"
 		}
 	];
@@ -26487,19 +26537,19 @@ var init_geometry = __esmMin((() => {
 }));
 // src/renderer/src/components/click-wheel/useWheelDrag.ts
 function useWheelDrag({ onStep, damping }) {
-	const [isDragging, setIsDragging] = (0, import_react$7.useState)(false);
-	const [rotation, setRotation] = (0, import_react$7.useState)(0);
-	const activePointer = (0, import_react$7.useRef)(null);
-	const previousAngle = (0, import_react$7.useRef)(null);
-	const angleRemainder = (0, import_react$7.useRef)(0);
-	const lastTimestamp = (0, import_react$7.useRef)(0);
-	const velocity = (0, import_react$7.useRef)(0);
-	const coastTimers = (0, import_react$7.useRef)([]);
+	const [isDragging, setIsDragging] = (0, import_react$8.useState)(false);
+	const [rotation, setRotation] = (0, import_react$8.useState)(0);
+	const activePointer = (0, import_react$8.useRef)(null);
+	const previousAngle = (0, import_react$8.useRef)(null);
+	const angleRemainder = (0, import_react$8.useRef)(0);
+	const lastTimestamp = (0, import_react$8.useRef)(0);
+	const velocity = (0, import_react$8.useRef)(0);
+	const coastTimers = (0, import_react$8.useRef)([]);
 	const clearCoastTimers = () => {
 		coastTimers.current.forEach((timer) => window.clearTimeout(timer));
 		coastTimers.current = [];
 	};
-	(0, import_react$7.useEffect)(() => clearCoastTimers, []);
+	(0, import_react$8.useEffect)(() => clearCoastTimers, []);
 	const getAngle = (event) => {
 		const bounds = event.currentTarget.getBoundingClientRect();
 		return angleFromPoint({
@@ -26565,9 +26615,9 @@ function useWheelDrag({ onStep, damping }) {
 		}
 	};
 }
-var import_react$7;
+var import_react$8;
 var init_useWheelDrag = __esmMin((() => {
-	import_react$7 = /* @__PURE__ */ __toESM(require_react());
+	import_react$8 = /* @__PURE__ */ __toESM(require_react());
 	init_geometry();
 }));
 // src/renderer/src/components/click-wheel/ClickWheel.tsx
@@ -26586,7 +26636,7 @@ function ClickWheel({ skin, isPlaying = false, onStep, onMenu, onPrevious, onNex
 			onStep(1);
 		}
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("div", {
 		className: `click-wheel click-wheel--${skin.id}${isDragging ? " is-dragging" : ""}`,
 		role: "group",
 		"aria-label": "点击轮",
@@ -26596,7 +26646,7 @@ function ClickWheel({ skin, isPlaying = false, onStep, onMenu, onPrevious, onNex
 			"--wheel-rotation": `${rotation}deg`
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("div", {
+			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("div", {
 				className: "click-wheel__surface",
 				"data-testid": "click-wheel-drag-surface",
 				role: "group",
@@ -26604,7 +26654,7 @@ function ClickWheel({ skin, isPlaying = false, onStep, onMenu, onPrevious, onNex
 				tabIndex: 0,
 				...dragHandlers
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("button", {
 				className: "click-wheel__control click-wheel__control--menu",
 				type: "button",
 				"aria-label": "返回",
@@ -26612,62 +26662,62 @@ function ClickWheel({ skin, isPlaying = false, onStep, onMenu, onPrevious, onNex
 				onClick: onMenu,
 				children: "MENU"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("button", {
 				className: "click-wheel__control click-wheel__control--previous",
 				type: "button",
 				"aria-label": "上一首",
 				title: "上一首",
 				onClick: onPrevious,
-				children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(SkipBack, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)(SkipBack, {
 					"aria-hidden": "true",
 					size: 16,
 					fill: "currentColor"
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("button", {
 				className: "click-wheel__control click-wheel__control--next",
 				type: "button",
 				"aria-label": "下一首",
 				title: "下一首",
 				onClick: onNext,
-				children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(SkipForward, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)(SkipForward, {
 					"aria-hidden": "true",
 					size: 16,
 					fill: "currentColor"
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("button", {
 				className: "click-wheel__control click-wheel__control--play",
 				type: "button",
 				"aria-label": "播放或暂停",
 				title: "播放或暂停",
 				onClick: onPlayPause,
-				children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(Pause, {
+				children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)(Pause, {
 					"aria-hidden": "true",
 					size: 15,
 					fill: "currentColor"
-				}) : /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(Play, {
+				}) : /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)(Play, {
 					"aria-hidden": "true",
 					size: 15,
 					fill: "currentColor"
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("button", {
 				className: "click-wheel__center",
 				type: "button",
 				"aria-label": "确认",
 				title: "确认",
 				onClick: onSelect,
-				children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", { "aria-hidden": "true" })
+				children: /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", { "aria-hidden": "true" })
 			})
 		]
 	});
 }
-var import_jsx_runtime$6;
+var import_jsx_runtime$7;
 var init_ClickWheel = __esmMin((() => {
 	init_lucide_react();
 	init_useWheelDrag();
-	import_jsx_runtime$6 = require_jsx_runtime();
+	import_jsx_runtime$7 = require_jsx_runtime();
 }));
 // src/renderer/src/state/netease-store.ts
 function neteaseApi() {
@@ -26786,6 +26836,66 @@ var init_netease_store = __esmMin((() => {
 				set({ error: errorMessage(error) });
 			}
 		},
+		loadLibraryTracks: async () => {
+			const api = neteaseApi();
+			if (!api) {
+				set({ error: "请在桌面版登录后查看歌曲" });
+				return;
+			}
+			const { playlists } = get();
+			const library = playlists.find((playlist) => playlist.name.includes("喜欢")) ?? playlists[0];
+			if (!library) {
+				set({ error: "没有找到可播放的歌曲" });
+				return;
+			}
+			try {
+				const tracks = await api.getPlaylistTracks(library.id);
+				set({
+					tracks,
+					activePlaylistId: library.id,
+					selectedTrackIndex: 0,
+					error: tracks.length === 0 ? "我喜欢的音乐暂无曲目" : void 0
+				});
+			} catch (error) {
+				set({ error: errorMessage(error) });
+			}
+		},
+		searchSongs: async (keywords) => {
+			const api = neteaseApi();
+			const query = keywords.trim();
+			if (!api || query.length === 0) return;
+			set({ error: void 0 });
+			try {
+				const tracks = await api.searchSongs(query);
+				set({
+					tracks,
+					activePlaylistId: null,
+					selectedTrackIndex: 0,
+					error: tracks.length === 0 ? "没有找到相关歌曲" : void 0
+				});
+			} catch (error) {
+				set({ error: errorMessage(error) });
+			}
+		},
+		loadRecommendations: async () => {
+			const api = neteaseApi();
+			if (!api) {
+				set({ error: "请在桌面版登录后查看推荐" });
+				return;
+			}
+			set({ error: void 0 });
+			try {
+				const tracks = await api.getRecommendations();
+				set({
+					tracks,
+					activePlaylistId: null,
+					selectedTrackIndex: 0,
+					error: tracks.length === 0 ? "暂无推荐内容" : void 0
+				});
+			} catch (error) {
+				set({ error: errorMessage(error) });
+			}
+		},
 		logout: async () => {
 			const api = neteaseApi();
 			if (!api) return;
@@ -26819,73 +26929,73 @@ function NeteaseAccount({ onOpenPlaylist }) {
 	const error = useNeteaseStore((state) => state.error);
 	const beginLogin = useNeteaseStore((state) => state.beginLogin);
 	const pollQr = useNeteaseStore((state) => state.pollQr);
-	(0, import_react$6.useEffect)(() => {
+	(0, import_react$7.useEffect)(() => {
 		if (phase === "idle") beginLogin();
 	}, [phase, beginLogin]);
-	(0, import_react$6.useEffect)(() => {
+	(0, import_react$7.useEffect)(() => {
 		if (phase !== "waiting" && phase !== "scanned") return;
 		const timer = window.setInterval(() => {
 			pollQr();
 		}, 2e3);
 		return () => window.clearInterval(timer);
 	}, [phase, pollQr]);
-	if (phase === "logged-in") return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
+	if (phase === "logged-in") return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
 		className: "screen-netease screen-netease--account",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 				className: "screen-netease__label",
-				children: "ACCOUNT"
+				children: "账号"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("strong", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("strong", {
 				className: "screen-netease__title",
 				children: nickname ?? profile?.nickname ?? "网易云用户"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 				className: "screen-netease__hint",
 				children: playlists.length > 0 ? `已登录 · 已同步 ${playlists.length} 个歌单` : "已登录 · 暂无歌单"
 			}),
-			playlists.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
+			playlists.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("ul", {
 				className: "screen-netease-account-list",
 				"aria-label": "最近同步歌单",
-				children: playlists.slice(0, 3).map((playlist) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("button", {
+				children: playlists.slice(0, 3).map((playlist) => /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("button", {
 					type: "button",
 					className: "screen-netease-account-row",
 					onClick: () => onOpenPlaylist(playlist.id),
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: playlist.name }), /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("span", { children: [playlist.trackCount, " 首"] })]
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", { children: playlist.name }), /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("span", { children: [playlist.trackCount, " 首"] })]
 				}) }, playlist.id))
 			}) : null
 		]
 	});
-	if (!hasDesktopNetease()) return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
+	if (!hasDesktopNetease()) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
 		className: "screen-netease",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 				className: "screen-netease__label",
-				children: "NETEASE CLOUD"
+				children: "网易云"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 				className: "screen-netease__hint",
 				children: "网页预览不支持扫码登录"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 				className: "screen-netease__hint",
-				children: "请在桌面版 Account 中扫码"
+				children: "请在桌面版“账号”页扫码"
 			})
 		]
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
 		className: "screen-netease",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 				className: "screen-netease__label",
-				children: "NETEASE CLOUD"
+				children: "网易云"
 			}),
-			qrimg ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("img", {
+			qrimg ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("img", {
 				className: "screen-netease__qr",
 				src: qrimg,
 				alt: "扫码登录二维码"
 			}) : null,
-			/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 				className: "screen-netease__hint",
 				children: phase === "scanned" ? "已扫码 · 请在手机确认" : phase === "error" ? error ?? "服务不可用" : "使用网易云音乐 App 扫码"
 			})
@@ -26897,48 +27007,48 @@ function NeteasePlaylists({ onOpenPlaylist }) {
 	const selectedIndex = useNeteaseStore((state) => state.selectedPlaylistIndex);
 	const refresh = useNeteaseStore((state) => state.refresh);
 	const phase = useNeteaseStore((state) => state.phase);
-	const itemRefs = (0, import_react$6.useRef)([]);
-	(0, import_react$6.useEffect)(() => {
+	const itemRefs = (0, import_react$7.useRef)([]);
+	(0, import_react$7.useEffect)(() => {
 		refresh();
 	}, [refresh]);
-	(0, import_react$6.useEffect)(() => {
+	(0, import_react$7.useEffect)(() => {
 		itemRefs.current[selectedIndex]?.scrollIntoView?.({ block: "nearest" });
 	}, [selectedIndex, playlists]);
-	if (phase !== "logged-in" || playlists.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
+	if (phase !== "logged-in" || playlists.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
 		className: "screen-netease",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 			className: "screen-netease__label",
-			children: "PLAYLISTS"
-		}), /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			children: "歌单"
+		}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 			className: "screen-netease__hint",
-			children: phase === "logged-in" ? "暂无歌单" : hasDesktopNetease() ? "先在 Account 扫码登录" : "请在桌面版扫码后查看歌单"
+			children: phase === "logged-in" ? "暂无歌单" : hasDesktopNetease() ? "先在“账号”页扫码登录" : "请在桌面版扫码后查看歌单"
 		})]
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("ul", {
 		className: "screen-netease-list",
 		"aria-label": "网易云歌单",
-		children: playlists.map((playlist, index) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("li", {
+		children: playlists.map((playlist, index) => /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("li", {
 			ref: (element) => {
 				itemRefs.current[index] = element;
 			},
 			className: index === selectedIndex ? "is-selected" : "",
-			children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("button", {
+			children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("button", {
 				type: "button",
 				className: "screen-netease-row-button",
 				onClick: () => onOpenPlaylist(playlist.id),
 				children: [
-					playlist.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("img", {
+					playlist.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("img", {
 						src: playlist.coverUrl,
 						alt: ""
-					}) : /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+					}) : /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 						className: "screen-netease-list__cover",
 						"aria-hidden": "true"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+					/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 						className: "screen-netease-list__name",
 						children: playlist.name
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+					/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 						className: "screen-netease-list__count",
 						children: playlist.trackCount
 					})
@@ -26951,46 +27061,47 @@ function formatDuration$1(durationMs) {
 	const seconds = Math.max(0, Math.floor(durationMs / 1e3));
 	return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
-function NeteaseTracks({ onPlayTrack }) {
-	const tracks = useNeteaseStore((state) => state.tracks);
+function NeteaseTracks({ onPlayTrack, tracks: providedTracks }) {
+	const storedTracks = useNeteaseStore((state) => state.tracks);
+	const tracks = providedTracks ?? storedTracks;
 	const selectedIndex = useNeteaseStore((state) => state.selectedTrackIndex);
 	const error = useNeteaseStore((state) => state.error);
-	const itemRefs = (0, import_react$6.useRef)([]);
-	(0, import_react$6.useEffect)(() => {
+	const itemRefs = (0, import_react$7.useRef)([]);
+	(0, import_react$7.useEffect)(() => {
 		itemRefs.current[selectedIndex]?.scrollIntoView?.({ block: "nearest" });
 	}, [selectedIndex, tracks]);
-	if (tracks.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
+	if (tracks.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
 		className: "screen-netease",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 			className: "screen-netease__label",
-			children: "TRACKS"
-		}), /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+			children: "曲目"
+		}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 			className: "screen-netease__hint",
 			children: error ?? "暂无曲目"
 		})]
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("ul", {
 		className: "screen-netease-list",
 		"aria-label": "网易云曲目",
-		children: tracks.map((track, index) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("li", {
+		children: tracks.map((track, index) => /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("li", {
 			ref: (element) => {
 				itemRefs.current[index] = element;
 			},
 			className: index === selectedIndex ? "is-selected" : "",
-			children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("button", {
+			children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("button", {
 				type: "button",
 				className: "screen-netease-row-button",
 				onClick: () => onPlayTrack(index),
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+					/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 						className: "screen-netease-list__index",
 						children: index + 1
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+					/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 						className: "screen-netease-list__name",
 						children: track.title
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
+					/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
 						className: "screen-netease-list__count",
 						children: formatDuration$1(track.durationMs)
 					})
@@ -26999,11 +27110,198 @@ function NeteaseTracks({ onPlayTrack }) {
 		}, track.id))
 	});
 }
-var import_react$6, import_jsx_runtime$5;
+function NeteaseSongs({ onPlayTrack }) {
+	const tracks = useNeteaseStore((state) => state.tracks);
+	const error = useNeteaseStore((state) => state.error);
+	const loadLibraryTracks = useNeteaseStore((state) => state.loadLibraryTracks);
+	(0, import_react$7.useEffect)(() => {
+		loadLibraryTracks();
+	}, [loadLibraryTracks]);
+	if (tracks.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+		className: "screen-netease",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__label",
+			children: "歌曲"
+		}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__hint",
+			children: error ?? "正在加载歌曲"
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(NeteaseTracks, { onPlayTrack });
+}
+function NeteaseSearch({ onPlayTrack }) {
+	const [query, setQuery] = (0, import_react$7.useState)("");
+	const tracks = useNeteaseStore((state) => state.tracks);
+	const error = useNeteaseStore((state) => state.error);
+	const searchSongs = useNeteaseStore((state) => state.searchSongs);
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+		className: "screen-netease screen-netease--search",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("form", {
+			className: "screen-search-form",
+			onSubmit: (event) => {
+				event.preventDefault();
+				searchSongs(query);
+			},
+			children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("input", {
+				"aria-label": "搜索歌曲",
+				value: query,
+				placeholder: "输入歌名或歌手",
+				onChange: (event) => setQuery(event.target.value)
+			}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+				type: "submit",
+				children: "搜索"
+			})]
+		}), error ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__hint",
+			children: error
+		}) : tracks.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(NeteaseTracks, { onPlayTrack }) : /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__hint",
+			children: "输入关键词后搜索"
+		})]
+	});
+}
+function NeteaseDiscover({ onPlayTrack }) {
+	const tracks = useNeteaseStore((state) => state.tracks);
+	const error = useNeteaseStore((state) => state.error);
+	const loadRecommendations = useNeteaseStore((state) => state.loadRecommendations);
+	(0, import_react$7.useEffect)(() => {
+		loadRecommendations();
+	}, [loadRecommendations]);
+	if (tracks.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+		className: "screen-netease",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__label",
+			children: "发现"
+		}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__hint",
+			children: error ?? "正在加载推荐"
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(NeteaseTracks, { onPlayTrack });
+}
+function groupTracks(tracks, mode) {
+	const groups = /* @__PURE__ */ new Map();
+	for (const track of tracks) {
+		const name = mode === "albums" ? track.album.name : track.artists[0]?.name ?? "";
+		if (!name) continue;
+		groups.set(name, (groups.get(name) ?? 0) + 1);
+	}
+	return [...groups.entries()].map(([name, count]) => ({
+		name,
+		count
+	}));
+}
+function NeteaseCollections({ mode, onPlayTrack }) {
+	const storeTracks = useNeteaseStore((state) => state.tracks);
+	const searchSongs = useNeteaseStore((state) => state.searchSongs);
+	const [library] = (0, import_react$7.useState)(() => storeTracks);
+	const [selected, setSelected] = (0, import_react$7.useState)(null);
+	const groups = groupTracks(library, mode);
+	if (selected) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+		className: "screen-netease screen-netease--search",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("button", {
+			type: "button",
+			className: "screen-netease-row-button",
+			onClick: () => setSelected(null),
+			children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+				className: "screen-netease-list__index",
+				children: "‹"
+			}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+				className: "screen-netease-list__name",
+				children: selected
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(NeteaseTracks, { onPlayTrack })]
+	});
+	if (groups.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+		className: "screen-netease",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__label",
+			children: mode === "albums" ? "专辑" : "歌手"
+		}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__hint",
+			children: "请先进入“歌曲”加载音乐库"
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("ul", {
+		className: "screen-netease-list",
+		"aria-label": mode === "albums" ? "专辑列表" : "歌手列表",
+		children: groups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("button", {
+			type: "button",
+			className: "screen-netease-row-button",
+			onClick: () => {
+				setSelected(group.name);
+				searchSongs(group.name);
+			},
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+					className: "screen-netease-list__index",
+					children: "›"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+					className: "screen-netease-list__name",
+					children: group.name
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+					className: "screen-netease-list__count",
+					children: group.count
+				})
+			]
+		}) }, group.name))
+	});
+}
+function NeteaseRecent() {
+	const history = usePlayerStore((state) => state.history);
+	if (history.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+		className: "screen-netease",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__label",
+			children: "最近播放"
+		}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+			className: "screen-netease__hint",
+			children: "还没有播放记录"
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(NeteaseTracks, {
+		tracks: history,
+		onPlayTrack: (index) => usePlayerStore.getState().replaceQueue(history, index)
+	});
+}
+function NeteaseSettings() {
+	const activeSkin = useSkinStore((state) => state.activeSkin);
+	const setSkin = useSkinStore((state) => state.setSkin);
+	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+		className: "screen-netease screen-netease--account",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+				className: "screen-netease__label",
+				children: "设置"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("strong", {
+				className: "screen-netease__title",
+				children: "外观"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("ul", {
+				className: "screen-netease-account-list",
+				"aria-label": "皮肤设置",
+				children: SKINS.map((skin) => /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("button", {
+					type: "button",
+					className: "screen-netease-account-row",
+					"aria-pressed": activeSkin === skin.id,
+					onClick: () => setSkin(skin.id),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", { children: skin.name }), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", { children: activeSkin === skin.id ? "已启用" : skin.shortcut })]
+				}) }, skin.id))
+			})
+		]
+	});
+}
+var import_react$7, import_jsx_runtime$6;
 var init_NeteaseScreens = __esmMin((() => {
-	import_react$6 = /* @__PURE__ */ __toESM(require_react());
+	import_react$7 = /* @__PURE__ */ __toESM(require_react());
+	init_registry();
+	init_skin_store();
+	init_player_store();
 	init_netease_store();
-	import_jsx_runtime$5 = require_jsx_runtime();
+	import_jsx_runtime$6 = require_jsx_runtime();
 }));
 // src/renderer/src/components/hardware/ScreenContent.tsx
 function formatDuration(milliseconds) {
@@ -27012,7 +27310,7 @@ function formatDuration(milliseconds) {
 }
 function ScreenContent({ route, selectedIndex, skin, onOpenPlaylist, onPlayTrack }) {
 	const reduceMotion = useReducedMotion();
-	const selectedMenuItemRef = (0, import_react$5.useRef)(null);
+	const selectedMenuItemRef = (0, import_react$6.useRef)(null);
 	const queue = usePlayerStore((state) => state.queue);
 	const currentIndex = usePlayerStore((state) => state.currentIndex);
 	const progressMs = usePlayerStore((state) => state.progressMs);
@@ -27022,7 +27320,7 @@ function ScreenContent({ route, selectedIndex, skin, onOpenPlaylist, onPlayTrack
 	const routeTitle = getRouteTitle(route);
 	const isMenuRoute = menuItems.length > 0;
 	const selectedLabel = isMenuRoute ? menuItems[Math.min(selectedIndex, menuItems.length - 1)]?.label : routeTitle;
-	(0, import_react$5.useEffect)(() => {
+	(0, import_react$6.useEffect)(() => {
 		selectedMenuItemRef.current?.scrollIntoView?.({
 			block: "nearest",
 			behavior: reduceMotion ? "auto" : "smooth"
@@ -27032,19 +27330,19 @@ function ScreenContent({ route, selectedIndex, skin, onOpenPlaylist, onPlayTrack
 		route,
 		selectedIndex
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 		className: `screen-content screen-content--${skin.id}`,
 		"data-testid": "ipod-screen",
 		"data-route": route,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("div", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("div", {
 			className: "sr-only",
 			role: "status",
 			"aria-live": "polite",
 			children: `当前选择：${selectedLabel}，第 ${isMenuRoute ? Math.min(selectedIndex + 1, menuItems.length) : 1} 项，共 ${isMenuRoute ? menuItems.length : 1} 项`
-		}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(AnimatePresence, {
+		}), /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(AnimatePresence, {
 			mode: "wait",
 			initial: false,
-			children: /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(motion.div, {
+			children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(motion.div, {
 				className: "screen-content__page",
 				initial: reduceMotion ? false : {
 					opacity: 0,
@@ -27067,53 +27365,53 @@ function ScreenContent({ route, selectedIndex, skin, onOpenPlaylist, onPlayTrack
 						1
 					]
 				},
-				children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					className: "screen-content__topline",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: isMenuRoute || route === "account" || route === "playlists" || route === "playlist-tracks" ? routeTitle : "Now Playing" }), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: isMenuRoute ? `${Math.min(selectedIndex + 1, menuItems.length)} / ${menuItems.length}` : !track ? "EMPTY" : isPlaying ? "PLAYING" : "PAUSED" })]
-				}), isMenuRoute ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(import_jsx_runtime$4.Fragment, { children: [track ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: route === "now-playing" ? "正在播放" : routeTitle }), /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: isMenuRoute ? `${Math.min(selectedIndex + 1, menuItems.length)} / ${menuItems.length}` : !track ? "空" : isPlaying ? "播放中" : "已暂停" })]
+				}), isMenuRoute ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(import_jsx_runtime$5.Fragment, { children: [track ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					className: "screen-now-mini",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("img", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("img", {
 						src: track.album.artworkUrl,
 						alt: ""
-					}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "ON DECK" }),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: "即将播放" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("strong", {
 							"data-testid": "current-track-title",
 							children: track.title
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: track.artists.map((artist) => artist.name).join(", ") })
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("small", { children: track.artists.map((artist) => artist.name).join(", ") })
 					] })]
-				}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("div", {
+				}) : /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("div", {
 					className: "screen-empty-mini",
-					children: /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "暂无播放曲目" })
-				}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("ul", {
+					children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: "暂无播放曲目" })
+				}), /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("ul", {
 					className: "screen-menu-list",
 					"aria-label": `${routeTitle} 菜单`,
-					children: menuItems.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("li", {
+					children: menuItems.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("li", {
 						ref: index === selectedIndex ? selectedMenuItemRef : null,
 						className: index === selectedIndex ? "is-selected" : "",
 						"aria-current": index === selectedIndex ? "true" : void 0,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: item.label }), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: item.label }), /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", {
 							"aria-hidden": "true",
 							children: "›"
 						})]
 					}, item.route))
-				})] }) : route === "now-playing" ? track ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+				})] }) : route === "now-playing" ? track ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					className: "screen-now-playing",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("img", {
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("img", {
 							src: track.album.artworkUrl,
 							alt: `${track.album.name} 封面`
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 							className: "screen-now-playing__copy",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "NOW PLAYING" }),
-								/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", {
+								/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: "正在播放" }),
+								/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("strong", {
 									"data-testid": "current-track-title",
 									children: track.title
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("small", { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("small", { children: [
 									track.artists.map((artist) => artist.name).join(", "),
 									" ·",
 									" ",
@@ -27121,58 +27419,61 @@ function ScreenContent({ route, selectedIndex, skin, onOpenPlaylist, onPlayTrack
 								] })
 							]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("div", {
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("div", {
 							className: "screen-now-playing__progress",
-							children: /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { style: { width: `${Math.min(progressMs / track.durationMs * 100, 100)}%` } })
+							children: /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { style: { width: `${Math.min(progressMs / track.durationMs * 100, 100)}%` } })
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 							className: "screen-now-playing__time",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: formatDuration(progressMs) }), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: formatDuration(track.durationMs) })]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: formatDuration(progressMs) }), /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: formatDuration(track.durationMs) })]
 						})
 					]
-				}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+				}) : /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					className: "screen-placeholder",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "NOW PLAYING" }),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", { children: "暂无播放曲目" }),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: "登录后从歌单选择歌曲" })
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: "NOW PLAYING" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("strong", { children: "暂无播放曲目" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("small", { children: "登录后从歌单选择歌曲" })
 					]
-				}) : route === "account" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseAccount, { onOpenPlaylist }) : route === "playlists" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteasePlaylists, { onOpenPlaylist }) : route === "playlist-tracks" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(NeteaseTracks, { onPlayTrack }) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+				}) : route === "account" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseAccount, { onOpenPlaylist }) : route === "playlists" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteasePlaylists, { onOpenPlaylist }) : route === "playlist-tracks" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseTracks, { onPlayTrack }) : route === "songs" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseSongs, { onPlayTrack }) : route === "favorites" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseSongs, { onPlayTrack }) : route === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseDiscover, { onPlayTrack }) : route === "albums" || route === "artists" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseCollections, {
+					mode: route,
+					onPlayTrack
+				}) : route === "recently-played" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseRecent, {}) : route === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseSettings, {}) : route === "search" ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(NeteaseSearch, { onPlayTrack }) : /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					className: "screen-placeholder",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: routeTitle.toUpperCase() }),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("strong", { children: "暂无内容" }),
-						/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: "此页面尚未接入真实数据" })
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("span", { children: routeTitle.toUpperCase() }),
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("strong", { children: "暂无内容" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("small", { children: "此页面尚未接入真实数据" })
 					]
 				})]
 			}, route)
 		})]
 	});
 }
-var import_react$5, import_jsx_runtime$4;
+var import_react$6, import_jsx_runtime$5;
 var init_ScreenContent = __esmMin((() => {
-	import_react$5 = /* @__PURE__ */ __toESM(require_react());
+	import_react$6 = /* @__PURE__ */ __toESM(require_react());
 	init_react();
 	init_menu_data();
 	init_player_store();
 	init_NeteaseScreens();
-	import_jsx_runtime$4 = require_jsx_runtime();
+	import_jsx_runtime$5 = require_jsx_runtime();
 }));
 // src/renderer/src/components/hardware/SkinAtmosphere.tsx
 function SkinAtmosphere({ skin }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 		className: `skin-atmosphere skin-atmosphere--${skin.id}`,
 		"aria-hidden": "true",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", { className: "skin-atmosphere__sweep" }),
-			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", { className: "skin-atmosphere__edge" }),
-			skin.id === "clear" ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", { className: "skin-atmosphere__chassis" }) : null
+			/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { className: "skin-atmosphere__sweep" }),
+			/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { className: "skin-atmosphere__edge" }),
+			skin.id === "clear" ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { className: "skin-atmosphere__chassis" }) : null
 		]
 	});
 }
-var import_jsx_runtime$3;
+var import_jsx_runtime$4;
 var init_SkinAtmosphere = __esmMin((() => {
-	import_jsx_runtime$3 = require_jsx_runtime();
+	import_jsx_runtime$4 = require_jsx_runtime();
 }));
 // src/renderer/src/assets/hardware/classic-front.png
 var classic_front_default;
@@ -27190,27 +27491,20 @@ var init_clear_front = __esmMin((() => {
 	clear_front_default = new URL("clear-front-BmjYIZoN.png", import.meta.url).href;
 }));
 // src/renderer/src/components/hardware/IpodDevice.tsx
-function normalizeDegrees(value) {
-	return (value % 360 + 360) % 360;
-}
 function getHardwareView(skin, yaw) {
 	const index = Math.round(yaw / ANGLE_STEP) % ANGLE_COUNT;
 	const key = `../../assets/hardware/views/${skin}-a${String(index).padStart(3, "0")}.webp`;
 	return HARDWARE_VIEWS[key] ?? HARDWARE_IMAGES[skin];
 }
-function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist, onPlayTrack }) {
-	const [tilt, setTilt] = (0, import_react$4.useState)({
+function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist, onPlayTrack, flipped }) {
+	const [tilt, setTilt] = (0, import_react$5.useState)({
 		tiltX: "0deg",
 		tiltY: "0deg",
 		lightX: "50%",
 		lightY: "24%"
 	});
-	const [yaw, setYaw] = (0, import_react$4.useState)(0);
-	const [isDragging, setIsDragging] = (0, import_react$4.useState)(false);
-	const preloadedFrames = (0, import_react$4.useRef)([]);
-	const animationFrame = (0, import_react$4.useRef)(null);
-	const targetYaw = (0, import_react$4.useRef)(0);
-	const dragStart = (0, import_react$4.useRef)(null);
+	const preloadedFrames = (0, import_react$5.useRef)([]);
+	const yaw = flipped ? 180 : 0;
 	const reduceMotion = useReducedMotion();
 	const isPlaying = usePlayerStore((state) => state.isPlaying);
 	const togglePlaying = usePlayerStore((state) => state.togglePlaying);
@@ -27218,7 +27512,7 @@ function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist
 	const previous = usePlayerStore((state) => state.previous);
 	const now = /* @__PURE__ */ new Date();
 	const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-	(0, import_react$4.useEffect)(() => {
+	(0, import_react$5.useEffect)(() => {
 		const prefix = `/${skin.id}-a`;
 		preloadedFrames.current = Object.values(HARDWARE_VIEWS).filter((url) => url.includes(prefix)).map((url) => {
 			const image = new Image();
@@ -27229,67 +27523,23 @@ function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist
 			return image;
 		});
 		return () => {
-			if (animationFrame.current !== null) window.cancelAnimationFrame(animationFrame.current);
 			preloadedFrames.current = [];
 		};
 	}, [skin.id]);
-	const scheduleViewUpdate = (nextYaw) => {
-		targetYaw.current = nextYaw;
-		if (animationFrame.current !== null) return;
-		animationFrame.current = window.requestAnimationFrame(() => {
-			setYaw(targetYaw.current);
-			animationFrame.current = null;
-		});
-	};
-	const handlePointerDown = (event) => {
-		if (reduceMotion || event.button !== 0 || event.target instanceof HTMLElement && event.target.closest(".click-wheel")) return;
-		event.preventDefault();
-		dragStart.current = {
-			pointerId: event.pointerId,
-			x: event.clientX,
-			yaw
-		};
-		targetYaw.current = yaw;
-		setIsDragging(true);
-		event.currentTarget.setPointerCapture(event.pointerId);
-	};
 	const handlePointerMove = (event) => {
 		if (reduceMotion) return;
-		if (dragStart.current?.pointerId === event.pointerId) {
-			const deltaX = event.clientX - dragStart.current.x;
-			scheduleViewUpdate(normalizeDegrees(dragStart.current.yaw + deltaX * 1.15));
-			return;
-		}
+		if (event.target instanceof HTMLElement && event.target.closest(".click-wheel")) return;
 		const bounds = event.currentTarget.getBoundingClientRect();
 		const normalizedX = Math.min(Math.max((event.clientX - bounds.left) / bounds.width, 0), 1);
 		const normalizedY = Math.min(Math.max((event.clientY - bounds.top) / bounds.height, 0), 1);
 		setTilt({
-			tiltX: `${((.5 - normalizedY) * 5.5).toFixed(2)}deg`,
-			tiltY: `${((normalizedX - .5) * 7).toFixed(2)}deg`,
+			tiltX: `${((.5 - normalizedY) * 7).toFixed(2)}deg`,
+			tiltY: `${((normalizedX - .5) * 9).toFixed(2)}deg`,
 			lightX: `${(normalizedX * 100).toFixed(1)}%`,
 			lightY: `${(normalizedY * 100).toFixed(1)}%`
 		});
 	};
-	const endDrag = (event) => {
-		if (dragStart.current?.pointerId !== event.pointerId) return;
-		if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-		dragStart.current = null;
-		setYaw(targetYaw.current);
-		setIsDragging(false);
-	};
 	const resetTilt = () => {
-		if (isDragging) return;
-		setTilt({
-			tiltX: "0deg",
-			tiltY: "0deg",
-			lightX: "50%",
-			lightY: "24%"
-		});
-	};
-	const resetView = (event) => {
-		if (event.target instanceof HTMLElement && event.target.closest(".click-wheel")) return;
-		setYaw(0);
-		targetYaw.current = 0;
 		setTilt({
 			tiltX: "0deg",
 			tiltY: "0deg",
@@ -27300,17 +27550,14 @@ function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist
 	const frontFacing = Math.cos(yaw * Math.PI / 180) > .82;
 	const signedYaw = yaw > 180 ? yaw - 360 : yaw;
 	const hardwareSource = frontFacing ? HARDWARE_IMAGES[skin.id] : getHardwareView(skin.id, yaw);
-	return /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("section", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("section", {
 		className: `ipod-device ipod-device--${skin.id} has-prerendered-hardware`,
 		"data-testid": "ipod-device",
 		"aria-label": `${skin.name} iPod 播放器`,
+		"data-view": flipped ? "back" : "front",
 		tabIndex: -1,
-		onPointerDown: handlePointerDown,
 		onPointerMove: handlePointerMove,
-		onPointerUp: endDrag,
-		onPointerCancel: endDrag,
 		onPointerLeave: resetTilt,
-		onDoubleClick: resetView,
 		style: {
 			"--tilt-x": tilt.tiltX,
 			"--tilt-y": tilt.tiltY,
@@ -27319,53 +27566,57 @@ function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist
 			"--light-y": tilt.lightY
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("img", {
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("img", {
 				className: "ipod-hardware-image",
 				src: hardwareSource,
 				alt: "",
 				draggable: false,
 				"aria-hidden": "true"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", {
+				className: "ipod-surface-light",
+				"aria-hidden": "true"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", {
 				className: "ipod-depth",
 				"aria-hidden": "true"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", {
 				className: "ipod-faceplate",
 				"aria-hidden": "true"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", {
 				className: "ipod-seam",
 				"aria-hidden": "true"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", {
 				className: "ipod-window-grip",
 				"aria-hidden": "true"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(SkinAtmosphere, { skin }),
-			/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)(SkinAtmosphere, { skin }),
+			/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", {
 				className: `skin-switch-flash skin-switch-flash--${skin.id}`,
 				"data-testid": "skin-transition",
 				"aria-hidden": "true",
 				style: { animationDuration: `${skin.motion.switchDurationMs}ms` }
 			}, skin.id),
-			frontFacing ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)(import_jsx_runtime$2.Fragment, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
+			frontFacing ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)(import_jsx_runtime$3.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					className: "ipod-status",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", { children: time }),
-						/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", { children: isPlaying ? "NOW PLAYING" : "READY" }),
-						/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(BatteryMedium, {
+						/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", { children: time }),
+						/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", { children: isPlaying ? "播放中" : "待机" }),
+						/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)(BatteryMedium, {
 							size: 12,
 							"aria-hidden": "true"
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("div", {
+				/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("div", {
 					className: "ipod-screen-bezel",
-					children: /* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("div", {
+					children: /* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("div", {
 						className: "ipod-screen-plane",
-						children: /* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(ScreenContent, {
+						children: /* @__PURE__ */ (0, import_jsx_runtime$3.jsx)(ScreenContent, {
 							route: currentRoute(navigation),
 							selectedIndex: currentSelection(navigation),
 							skin,
@@ -27374,7 +27625,7 @@ function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist
 						})
 					})
 				}),
-				!isDragging ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)(import_jsx_runtime$2.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(ClickWheel, {
+				/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)(ClickWheel, {
 					skin,
 					isPlaying,
 					onStep,
@@ -27383,16 +27634,17 @@ function IpodDevice({ skin, navigation, onStep, onMenu, onSelect, onOpenPlaylist
 					onNext: next,
 					onPlayPause: togglePlaying,
 					onSelect
-				}), /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					className: "ipod-engraving",
 					"aria-hidden": "true",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", { children: "LIONEL" }), /* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("span", { children: skin.shortName.toUpperCase() })]
-				})] }) : null
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", { children: "LIONEL" }), /* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("span", { children: skin.shortName.toUpperCase() })]
+				})
 			] }) : null
 		]
 	});
 }
-var import_react$4, import_jsx_runtime$2, HARDWARE_IMAGES, HARDWARE_VIEWS, ANGLE_COUNT, ANGLE_STEP;
+var import_react$5, import_jsx_runtime$3, HARDWARE_IMAGES, HARDWARE_VIEWS, ANGLE_COUNT, ANGLE_STEP;
 var init_IpodDevice = __esmMin((() => {
 	init_classic_a000();
 	init_classic_a001();
@@ -27574,7 +27826,7 @@ var init_IpodDevice = __esmMin((() => {
 	init_midnight_a057();
 	init_midnight_a058();
 	init_midnight_a059();
-	import_react$4 = /* @__PURE__ */ __toESM(require_react());
+	import_react$5 = /* @__PURE__ */ __toESM(require_react());
 	init_lucide_react();
 	init_react();
 	init_navigation();
@@ -27585,7 +27837,7 @@ var init_IpodDevice = __esmMin((() => {
 	init_classic_front();
 	init_midnight_front();
 	init_clear_front();
-	import_jsx_runtime$2 = require_jsx_runtime();
+	import_jsx_runtime$3 = require_jsx_runtime();
 	HARDWARE_IMAGES = {
 		classic: classic_front_default,
 		midnight: midnight_front_default,
@@ -27781,9 +28033,9 @@ function useAudioPlayer() {
 	const queue = usePlayerStore((state) => state.queue);
 	const currentIndex = usePlayerStore((state) => state.currentIndex);
 	const isPlaying = usePlayerStore((state) => state.isPlaying);
-	const audioRef = (0, import_react$3.useRef)(null);
+	const audioRef = (0, import_react$4.useRef)(null);
 	const track = queue[currentIndex];
-	(0, import_react$3.useEffect)(() => {
+	(0, import_react$4.useEffect)(() => {
 		if (typeof Audio === "undefined") return;
 		const audio = new Audio();
 		audio.preload = "metadata";
@@ -27805,7 +28057,7 @@ function useAudioPlayer() {
 			audioRef.current = null;
 		};
 	}, []);
-	(0, import_react$3.useEffect)(() => {
+	(0, import_react$4.useEffect)(() => {
 		const audio = audioRef.current;
 		if (!audio) return;
 		let cancelled = false;
@@ -27829,13 +28081,13 @@ function useAudioPlayer() {
 			cancelled = true;
 		};
 	}, [track]);
-	(0, import_react$3.useEffect)(() => {
+	(0, import_react$4.useEffect)(() => {
 		const audio = audioRef.current;
 		if (!audio || !audio.src) return;
 		if (isPlaying) audio.play().catch(() => void 0);
 		else audio.pause();
 	}, [isPlaying, track?.id]);
-	(0, import_react$3.useEffect)(() => {
+	(0, import_react$4.useEffect)(() => {
 		if (!isPlaying || !track || track.source === "netease") return;
 		const timer = window.setInterval(() => {
 			const state = usePlayerStore.getState();
@@ -27845,9 +28097,9 @@ function useAudioPlayer() {
 		return () => window.clearInterval(timer);
 	}, [isPlaying, track]);
 }
-var import_react$3;
+var import_react$4;
 var init_use_audio_player = __esmMin((() => {
-	import_react$3 = /* @__PURE__ */ __toESM(require_react());
+	import_react$4 = /* @__PURE__ */ __toESM(require_react());
 	init_player_store();
 }));
 // src/renderer/src/state/use-skin-shortcuts.ts
@@ -27856,7 +28108,7 @@ function isEditableElement(target) {
 }
 function useSkinShortcuts() {
 	const setSkin = useSkinStore((state) => state.setSkin);
-	(0, import_react$2.useEffect)(() => {
+	(0, import_react$3.useEffect)(() => {
 		const handleShortcut = (event) => {
 			if (!event.metaKey && !event.ctrlKey || isEditableElement(event.target) || isEditableElement(document.activeElement)) return;
 			const skin = SKINS.find((candidate) => candidate.shortcut === event.key);
@@ -27868,9 +28120,9 @@ function useSkinShortcuts() {
 		return () => window.removeEventListener("keydown", handleShortcut);
 	}, [setSkin]);
 }
-var import_react$2;
+var import_react$3;
 var init_use_skin_shortcuts = __esmMin((() => {
-	import_react$2 = /* @__PURE__ */ __toESM(require_react());
+	import_react$3 = /* @__PURE__ */ __toESM(require_react());
 	init_registry();
 	init_skin_store();
 }));
@@ -27878,18 +28130,48 @@ var init_use_skin_shortcuts = __esmMin((() => {
 function App() {
 	const activeSkin = useSkinStore((state) => state.activeSkin);
 	const skin = getSkin(activeSkin);
-	const [navigation, setNavigation] = (0, import_react$1.useState)(createNavigationState);
-	const [menuOpen, setMenuOpen] = (0, import_react$1.useState)(false);
-	const [opacity, setOpacity] = (0, import_react$1.useState)(1);
-	const [scale, setScale] = (0, import_react$1.useState)(1);
-	const [alwaysOnTop, setAlwaysOnTop] = (0, import_react$1.useState)(false);
+	const [navigation, setNavigation] = (0, import_react$2.useState)(createNavigationState);
+	const [menuOpen, setMenuOpen] = (0, import_react$2.useState)(false);
+	const [menuAnchor, setMenuAnchor] = (0, import_react$2.useState)({
+		x: 0,
+		y: 0
+	});
+	const [opacity, setOpacity] = (0, import_react$2.useState)(1);
+	const [scale, setScale] = (0, import_react$2.useState)(1);
+	const [alwaysOnTop, setAlwaysOnTop] = (0, import_react$2.useState)(false);
+	const [showBack, setShowBack] = (0, import_react$2.useState)(false);
 	useSkinShortcuts();
 	useAudioPlayer();
 	const openContextMenu = (event) => {
 		event.preventDefault();
+		const menuApi = window.lionel?.menu;
+		if (menuApi) {
+			menuApi.open({
+				anchor: {
+					x: event.screenX,
+					y: event.screenY
+				},
+				opacity,
+				scale,
+				alwaysOnTop,
+				activeSkin,
+				isPlaying: usePlayerStore.getState().isPlaying,
+				isBackFacing: showBack
+			});
+			return;
+		}
+		setMenuAnchor({
+			x: event.clientX,
+			y: event.clientY
+		});
 		setMenuOpen(true);
 	};
-	const closeMenu = (0, import_react$1.useCallback)(() => {
+	const closeMenu = (0, import_react$2.useCallback)(() => {
+		const menuApi = window.lionel?.menu;
+		if (menuApi) {
+			menuApi.close();
+			return;
+		}
 		setMenuOpen(false);
 		requestAnimationFrame(() => {
 			document.querySelector("[data-testid=\"ipod-device\"]")?.focus();
@@ -27902,7 +28184,7 @@ function App() {
 			netease.scrollPlaylist(delta);
 			return;
 		}
-		if (route === "playlist-tracks") {
+		if (route === "playlist-tracks" || route === "songs" || route === "favorites" || route === "discover" || route === "albums" || route === "artists") {
 			netease.scrollTrack(delta);
 			return;
 		}
@@ -27927,14 +28209,56 @@ function App() {
 			if (tracks[selectedTrackIndex]) usePlayerStore.getState().replaceQueue(tracks, selectedTrackIndex);
 			return;
 		}
+		if (route === "songs" || route === "favorites" || route === "discover" || route === "albums" || route === "artists") {
+			playTrack(useNeteaseStore.getState().selectedTrackIndex);
+			return;
+		}
 		setNavigation((state) => selectCurrentItem(state));
 	};
-	const pushRoute = (route) => {
+	const pushRoute = (0, import_react$2.useCallback)((route) => {
 		setNavigation((state) => ({
 			...state,
 			stack: [...state.stack.filter((item) => item !== route), route]
 		}));
-	};
+	}, []);
+	(0, import_react$2.useEffect)(() => {
+		const menuApi = window.lionel?.menu;
+		const handleAction = (action) => {
+			switch (action.type) {
+				case "setOpacity":
+					setOpacity(action.value);
+					break;
+				case "setScale":
+					setScale(action.value);
+					break;
+				case "setAlwaysOnTop":
+					setAlwaysOnTop(action.value);
+					break;
+				case "setSkin":
+					if (isSkinId(action.value)) useSkinStore.getState().setSkin(action.value);
+					break;
+				case "togglePlayback":
+					usePlayerStore.getState().togglePlaying();
+					break;
+				case "previous":
+					usePlayerStore.getState().previous();
+					break;
+				case "next":
+					usePlayerStore.getState().next();
+					break;
+				case "openAccount":
+					pushRoute("account");
+					menuApi?.close();
+					break;
+				case "openPlaylists":
+					pushRoute("playlists");
+					menuApi?.close();
+					break;
+				case "toggleView": setShowBack((value) => !value);
+			}
+		};
+		return menuApi?.onAction(handleAction);
+	}, [pushRoute]);
 	const openPlaylist = (playlistId) => {
 		useNeteaseStore.getState().loadTracks(playlistId).then(() => pushRoute("playlist-tracks"));
 	};
@@ -27944,26 +28268,28 @@ function App() {
 		useNeteaseStore.setState({ selectedTrackIndex: index });
 		usePlayerStore.getState().replaceQueue(netease.tracks, index);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("main", {
+	return /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("main", {
 		role: "application",
 		"aria-label": "Lionel Music",
 		"data-skin": activeSkin,
 		onContextMenu: openContextMenu,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("div", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("div", {
 			className: "desktop-pet-stage",
 			style: { opacity },
 			inert: menuOpen,
 			"aria-hidden": menuOpen,
-			children: /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(IpodDevice, {
+			children: /* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(IpodDevice, {
 				skin,
 				navigation,
 				onStep: handleStep,
 				onMenu: () => setNavigation((state) => goBack(state)),
 				onSelect: handleSelect,
 				onOpenPlaylist: openPlaylist,
-				onPlayTrack: playTrack
+				onPlayTrack: playTrack,
+				flipped: showBack
 			})
-		}), menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(DesktopPetMenu, {
+		}), menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(DesktopPetMenu, {
+			anchor: menuAnchor,
 			opacity,
 			scale,
 			alwaysOnTop,
@@ -27976,15 +28302,17 @@ function App() {
 				pushRoute("playlists");
 				setMenuOpen(false);
 			},
+			isBackFacing: showBack,
+			onToggleView: () => setShowBack((value) => !value),
 			onOpacityChange: setOpacity,
 			onScaleChange: setScale,
 			onAlwaysOnTopChange: setAlwaysOnTop
 		}) : null]
 	});
 }
-var import_react$1, import_jsx_runtime$1;
+var import_react$2, import_jsx_runtime$2;
 var init_App = __esmMin((() => {
-	import_react$1 = /* @__PURE__ */ __toESM(require_react());
+	import_react$2 = /* @__PURE__ */ __toESM(require_react());
 	init_DesktopPetMenu();
 	init_IpodDevice();
 	init_navigation();
@@ -27994,12 +28322,112 @@ var init_App = __esmMin((() => {
 	init_netease_store();
 	init_skin_store();
 	init_use_skin_shortcuts();
+	import_jsx_runtime$2 = require_jsx_runtime();
+}));
+// src/renderer/src/menu-app.tsx
+function MenuApp() {
+	const [state, setState] = (0, import_react$1.useState)(null);
+	(0, import_react$1.useEffect)(() => {
+		let active = true;
+		window.lionel?.menu?.getState().then((current) => {
+			if (active && current) setState(current);
+		});
+		const offState = window.lionel?.menu?.onState(setState);
+		return () => {
+			active = false;
+			offState?.();
+		};
+	}, []);
+	(0, import_react$1.useEffect)(() => {
+		if (!state) return;
+		usePlayerStore.setState({ isPlaying: state.isPlaying });
+		if (isSkinId(state.activeSkin)) useSkinStore.setState({ activeSkin: state.activeSkin });
+	}, [state]);
+	if (!state) return null;
+	const send = (action) => {
+		setState((current) => {
+			if (!current) return current;
+			switch (action.type) {
+				case "setOpacity": return {
+					...current,
+					opacity: action.value
+				};
+				case "setScale": return {
+					...current,
+					scale: action.value
+				};
+				case "setAlwaysOnTop": return {
+					...current,
+					alwaysOnTop: action.value
+				};
+				case "setSkin": return isSkinId(action.value) ? {
+					...current,
+					activeSkin: action.value
+				} : current;
+				case "togglePlayback": return {
+					...current,
+					isPlaying: !current.isPlaying
+				};
+				case "toggleView": return {
+					...current,
+					isBackFacing: !current.isBackFacing
+				};
+				default: return current;
+			}
+		});
+		window.lionel?.menu?.action(action);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(DesktopPetMenu, {
+		anchor: {
+			x: 0,
+			y: 0
+		},
+		opacity: state.opacity,
+		scale: state.scale,
+		alwaysOnTop: state.alwaysOnTop,
+		isBackFacing: state.isBackFacing,
+		onClose: () => void window.lionel?.menu?.close(),
+		onOpenAccount: () => send({ type: "openAccount" }),
+		onOpenPlaylists: () => send({ type: "openPlaylists" }),
+		onToggleView: () => send({ type: "toggleView" }),
+		onOpacityChange: (value) => send({
+			type: "setOpacity",
+			value
+		}),
+		onScaleChange: (value) => send({
+			type: "setScale",
+			value
+		}),
+		onAlwaysOnTopChange: (value) => send({
+			type: "setAlwaysOnTop",
+			value
+		}),
+		onSkinChange: (value) => {
+			if (isSkinId(value)) send({
+				type: "setSkin",
+				value
+			});
+		},
+		onTogglePlayback: () => send({ type: "togglePlayback" }),
+		onPrevious: () => send({ type: "previous" }),
+		onNext: () => send({ type: "next" })
+	});
+}
+var import_react$1, import_jsx_runtime$1;
+var init_menu_app = __esmMin((() => {
+	import_react$1 = /* @__PURE__ */ __toESM(require_react());
+	init_DesktopPetMenu();
+	init_player_store();
+	init_registry();
+	init_skin_store();
 	import_jsx_runtime$1 = require_jsx_runtime();
 }));
 (/* @__PURE__ */ __commonJSMin((() => {
 	var import_react = /* @__PURE__ */ __toESM(require_react());
 	var import_client = /* @__PURE__ */ __toESM(require_client());
 	init_App();
+	init_menu_app();
 	var import_jsx_runtime = require_jsx_runtime();
-	import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}) }));
+	var surface = new URLSearchParams(window.location.search).get("surface");
+	import_client.createRoot(document.getElementById("root")).render(surface === "menu" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuApp, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}) }));
 })))();

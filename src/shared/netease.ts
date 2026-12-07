@@ -34,6 +34,8 @@ export interface NeteaseApi {
   getStatus(): Promise<NeteaseStatus>;
   getPlaylists(): Promise<NeteasePlaylist[]>;
   getPlaylistTracks(id: string): Promise<Track[]>;
+  searchSongs(keywords: string): Promise<Track[]>;
+  getRecommendations(): Promise<Track[]>;
   getSongUrl(id: string): Promise<string | null>;
   logout(): Promise<void>;
 }
@@ -44,6 +46,8 @@ export const NETEASE_IPC_CHANNELS = {
   getStatus: "lionel:netease:get-status",
   getPlaylists: "lionel:netease:get-playlists",
   getPlaylistTracks: "lionel:netease:get-playlist-tracks",
+  searchSongs: "lionel:netease:search-songs",
+  getRecommendations: "lionel:netease:get-recommendations",
   getSongUrl: "lionel:netease:get-song-url",
   logout: "lionel:netease:logout",
 } as const;

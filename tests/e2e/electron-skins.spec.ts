@@ -4,6 +4,145 @@ import { tmpdir } from "node:os";
 import { test, expect } from "@playwright/test";
 import { _electron as electron } from "playwright";
 
+test("30% scale shrinks the native window while keeping the logical canvas", async () => {
+  const userDataDir = await mkdtemp(join(tmpdir(), "lionel-music-scale-e2e-"));
+  const electronApp = await electron.launch({
+    args: ["."],
+    env: {
+      ...process.env,
+      LIONEL_USER_DATA_DIR: userDataDir,
+    },
+  });
+
+  try {
+    const page = await electronApp.firstWindow();
+    await page.waitForLoadState("domcontentloaded");
+
+    const readBounds = async () => {
+      const native = await electronApp.evaluate(({ BrowserWindow }) => {
+        const window = BrowserWindow.getAllWindows()[0];
+        return window ? window.getBounds() : null;
+      });
+      const viewport = await page.evaluate(() => ({
+        width: innerWidth,
+        height: innerHeight,
+      }));
+
+      return { native, viewport };
+    };
+
+    const before = await readBounds();
+    await page.evaluate(() => window.lionel?.pet.setScale(0.3));
+    await page.waitForTimeout(250);
+    const after = await readBounds();
+
+    expect(after.native?.width).toBe(129);
+    expect(after.native?.height).toBe(222);
+    expect(after.viewport.width).toBe(430);
+    expect(after.viewport.height).toBe(740);
+    expect(after.native?.x).toBe(before.native?.x);
+    expect(after.native?.y).toBe(before.native?.y);
+  } finally {
+    await electronApp.close();
+    await rm(userDataDir, { recursive: true, force: true });
+  }
+});
+
+test("renderer zoom resets after restarting the app", async () => {
+  const userDataDir = await mkdtemp(join(tmpdir(), "lionel-zoom-reset-e2e-"));
+  const launch = () =>
+    electron.launch({
+      args: ["."],
+      env: { ...process.env, LIONEL_USER_DATA_DIR: userDataDir },
+    });
+  const readViewport = async (electronApp: Awaited<ReturnType<typeof launch>>) => {
+    const page = await electronApp.firstWindow();
+    await page.waitForLoadState("domcontentloaded");
+    return page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+  };
+
+  try {
+    const firstApp = await launch();
+    const page = await firstApp.firstWindow();
+    await page.waitForLoadState("domcontentloaded");
+    await page.evaluate(() => window.lionel?.pet.setScale(0.3));
+    await page.waitForTimeout(250);
+    await firstApp.close();
+
+    const secondApp = await launch();
+    expect(await readViewport(secondApp)).toEqual({
+      width: 430,
+      height: 740,
+    });
+    await secondApp.close();
+  } finally {
+    await rm(userDataDir, { recursive: true, force: true });
+  }
+});
+
+test("settings menu stays a fixed independent window while scaling", async () => {
+  const userDataDir = await mkdtemp(join(tmpdir(), "lionel-menu-window-e2e-"));
+  const electronApp = await electron.launch({
+    args: ["."],
+    env: { ...process.env, LIONEL_USER_DATA_DIR: userDataDir },
+  });
+
+  try {
+    const page = await electronApp.firstWindow();
+    await page.waitForLoadState("domcontentloaded");
+    const device = await page.getByTestId("ipod-device").boundingBox();
+    await page.mouse.click(
+      (device?.x ?? 0) + (device?.width ?? 0) / 2,
+      (device?.y ?? 0) + (device?.height ?? 0) / 2,
+      { button: "right" },
+    );
+    await page.waitForTimeout(300);
+
+    const readWindows = () =>
+      electronApp.evaluate(({ BrowserWindow }) =>
+        BrowserWindow.getAllWindows().map((window) => ({
+          bounds: window.getBounds(),
+          zoom: window.webContents.getZoomFactor(),
+          url: window.webContents.getURL(),
+        })),
+      );
+
+    const before = await readWindows();
+    expect(before).toHaveLength(2);
+    const menuWindow = before.find((window) =>
+      window.url.includes("surface=menu"),
+    );
+    expect(menuWindow?.bounds.width).toBe(346);
+    expect(menuWindow?.bounds.height).toBe(610);
+    expect(menuWindow?.zoom).toBe(1);
+
+    const menuPage = electronApp
+      .windows()
+      .find((window) => window.url().includes("surface=menu"));
+    expect(menuPage).toBeDefined();
+    if (!menuPage) {
+      throw new Error("Menu window page was not found");
+    }
+    expect(await menuPage.evaluate(() => innerWidth)).toBe(346);
+    expect(await menuPage.evaluate(() => innerHeight)).toBe(610);
+
+    await page.evaluate(() => window.lionel?.pet.setScale(0.3));
+    await page.waitForTimeout(300);
+
+    const after = await readWindows();
+    const scaledMenuWindow = after.find((window) =>
+      window.url.includes("surface=menu"),
+    );
+    expect(scaledMenuWindow?.bounds).toEqual(menuWindow?.bounds);
+    expect(scaledMenuWindow?.zoom).toBe(1);
+    expect(await menuPage.evaluate(() => innerWidth)).toBe(346);
+    expect(await menuPage.evaluate(() => innerHeight)).toBe(610);
+  } finally {
+    await electronApp.close();
+    await rm(userDataDir, { recursive: true, force: true });
+  }
+});
+
 test("all skins show honest empty states in the transparent desktop-pet player", async () => {
   const screenshotDir = join(process.cwd(), "test-results", "skins");
   await mkdir(screenshotDir, { recursive: true });
@@ -68,12 +207,25 @@ test("all skins show honest empty states in the transparent desktop-pet player",
       (box?.y ?? 0) + (box?.height ?? 0) / 2,
       { button: "right" },
     );
+    await expect
+      .poll(() =>
+        electronApp.windows().some((window) => window.url().includes("surface=menu")),
+      )
+      .toBe(true);
 
-    const menu = page.getByRole("dialog", { name: "播放器菜单" });
+    const menuPage = electronApp
+      .windows()
+      .find((window) => window.url().includes("surface=menu"));
+    expect(menuPage).toBeDefined();
+    if (!menuPage) {
+      throw new Error("Menu window page was not found");
+    }
+
+    const menu = menuPage.getByRole("dialog", { name: "播放器菜单" });
     await expect(menu).toBeVisible();
     await page.waitForTimeout(250);
     expect(
-      await page.locator(".pet-menu-backdrop").evaluate(
+      await menuPage.locator(".pet-menu-backdrop").evaluate(
         (element) => getComputedStyle(element).backgroundColor,
       ),
     ).toBe("rgba(0, 0, 0, 0)");
@@ -95,7 +247,7 @@ test("all skins show honest empty states in the transparent desktop-pet player",
     await menu.getByRole("button", { name: /午夜玻璃/ }).click();
     await expect(application).toHaveAttribute("data-skin", "midnight");
     await expect(page.getByText("暂无播放曲目")).toBeVisible();
-    await page.screenshot({
+    await menuPage.screenshot({
       path: join(screenshotDir, "context-menu.png"),
       omitBackground: true,
     });
@@ -103,12 +255,28 @@ test("all skins show honest empty states in the transparent desktop-pet player",
     const scale = menu.getByRole("slider", { name: "尺寸缩放" });
     await scale.evaluate((element) => {
       const input = element as HTMLInputElement;
-      input.value = "70";
-      input.dispatchEvent(new Event("change", { bubbles: true }));
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, "70");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
     });
     await page.waitForTimeout(350);
 
-    const scaledMetrics = await page.evaluate(() => {
+    await expect(
+      menu.locator(".pet-menu__range-head output").first(),
+    ).toHaveText("70%");
+    const mainWindowBounds = await electronApp.evaluate(
+      ({ BrowserWindow }) =>
+        BrowserWindow.getAllWindows().find(
+          (window) => !window.webContents.getURL().includes("surface=menu"),
+        )?.getBounds(),
+    );
+    expect(mainWindowBounds?.width).toBe(301);
+    expect(mainWindowBounds?.height).toBe(518);
+
+    const scaledMetrics = await menuPage.evaluate(() => {
       const menuBox = document
         .querySelector(".pet-menu")
         ?.getBoundingClientRect();
@@ -128,12 +296,14 @@ test("all skins show honest empty states in the transparent desktop-pet player",
       scaledMetrics.height,
     );
 
-    const widthBeforeInvalidScale = scaledMetrics.width;
+    const mainWidthBeforeInvalidScale = await page.evaluate(() => innerWidth);
     await page.evaluate(async () => {
       await window.lionel?.pet.setScale(Number.NaN);
     });
     await page.waitForTimeout(150);
-    expect(await page.evaluate(() => innerWidth)).toBe(widthBeforeInvalidScale);
+    expect(await page.evaluate(() => innerWidth)).toBe(
+      mainWidthBeforeInvalidScale,
+    );
 
     let dialogFocusStayedInside = true;
     for (let index = 0; index < 20; index += 1) {
@@ -144,7 +314,7 @@ test("all skins show honest empty states in the transparent desktop-pet player",
         dialogFocusStayedInside = false;
         break;
       }
-      await page.keyboard.press("Tab");
+      await menuPage.keyboard.press("Tab");
     }
     expect(dialogFocusStayedInside).toBe(true);
   } finally {

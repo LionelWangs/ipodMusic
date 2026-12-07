@@ -5,8 +5,32 @@
   "description": "A tactile, multi-skin desktop music player.",
   "private": true,
   "main": "./out/main/index.js",
-  "directories": {
-    "doc": "docs"
+  "build": {
+    "appId": "com.lionel.music",
+    "productName": "Lionel Music",
+    "electronDist": "node_modules/electron/dist",
+    "artifactName": "Lionel-Music-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "publish": null,
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.icns",
+      "identity": null
+    },
+    "dmg": {
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
   },
   "scripts": {
     "dev": "electron-vite dev",
@@ -14,6 +38,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm run build && playwright test --config tests/e2e/playwright.config.ts",
+    "dist:mac": "npm run build && electron-builder --mac --arm64 --publish never",
     "typecheck": "tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.node.json",
     "lint": "eslint ."
   },
@@ -40,6 +65,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",

@@ -70,14 +70,14 @@ describe("IpodDevice composition", () => {
 
     const ipodScreen = screen.getByTestId("ipod-screen");
     const musicMenu = await within(ipodScreen).findByRole("list", {
-      name: "Music 菜单",
+      name: "音乐 菜单",
     });
     const currentItem = musicMenu.querySelector("[aria-current='true']");
     expect(screen.getByTestId("ipod-screen")).toHaveAttribute(
       "data-route",
       "music",
     );
-    expect(currentItem).toHaveTextContent("Albums");
+    expect(currentItem).toHaveTextContent("专辑");
     expect(screen.getByTestId("skin-transition")).toHaveClass(
       "skin-switch-flash--midnight",
     );
@@ -141,8 +141,8 @@ describe("IpodDevice composition", () => {
     });
 
     fireEvent.pointerMove(device, { clientX: 500, clientY: 100 });
-    expect(device.style.getPropertyValue("--tilt-x")).toBe("2.75deg");
-    expect(device.style.getPropertyValue("--tilt-y")).toBe("3.50deg");
+    expect(device.style.getPropertyValue("--tilt-x")).toBe("3.50deg");
+    expect(device.style.getPropertyValue("--tilt-y")).toBe("4.50deg");
 
     fireEvent.pointerLeave(device);
     expect(device.style.getPropertyValue("--tilt-x")).toBe("0deg");
@@ -162,11 +162,26 @@ describe("IpodDevice composition", () => {
     delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
   });
 
+  it("keeps the device steady while hovering click-wheel buttons", () => {
+    render(<App />);
+    const device = screen.getByTestId("ipod-device");
+    const beforeX = device.style.getPropertyValue("--tilt-x");
+    const beforeY = device.style.getPropertyValue("--tilt-y");
+
+    fireEvent.pointerMove(
+      screen.getByTestId("click-wheel-drag-surface"),
+      { clientX: 500, clientY: 100 },
+    );
+
+    expect(device.style.getPropertyValue("--tilt-x")).toBe(beforeX);
+    expect(device.style.getPropertyValue("--tilt-y")).toBe(beforeY);
+  });
+
   it("announces the currently selected iPod menu item", () => {
     render(<App />);
 
     expect(screen.getByRole("status")).toHaveTextContent(
-      "当前选择：Now Playing，第 1 项，共 8 项",
+      "当前选择：正在播放，第 1 项，共 8 项",
     );
   });
 
