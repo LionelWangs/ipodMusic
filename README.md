@@ -4,7 +4,7 @@
 
 一台悬浮在桌面上的 iPod 风格音乐播放器。保留点击轮、菜单、屏幕和机身材质的触觉体验，同时接入网易云音乐的扫码登录、歌单与播放链路。
 
-[下载 macOS DMG](https://github.com/LionelWangs/ipodMusic/releases/latest/download/Lionel-Music-0.1.0-arm64.dmg) · [体验网址](https://lionelwangs.github.io/ipodMusic/) · [GitHub 仓库](https://github.com/LionelWangs/ipodMusic)
+[下载 macOS DMG](https://github.com/LionelWangs/ipodMusic/releases/latest/download/Lionel-Music-1.2.0-arm64.dmg) · [体验网址](https://lionelwangs.github.io/ipodMusic/) · [GitHub 仓库](https://github.com/LionelWangs/ipodMusic)
 
 ## 界面预览
 
@@ -74,7 +74,7 @@ npm run dist:mac
 产物位于：
 
 ```text
-dist/Lionel-Music-0.1.0-arm64.dmg
+dist/Lionel-Music-1.2.0-arm64.dmg
 ```
 
 打包配置写在 `package.json` 的 `build` 字段中：应用 ID 为 `com.lionel.music`，图标使用 `build/icon.icns`，目标架构为 macOS arm64，输出目录为 `dist`。`electronDist` 指向本地已安装的 Electron，避免打包时重复下载运行时。
@@ -82,7 +82,7 @@ dist/Lionel-Music-0.1.0-arm64.dmg
 DMG 使用 ad-hoc 签名，不包含 Apple Developer ID 签名和公证。首次打开下载的应用时，macOS 可能提示未验证开发者；可在“系统设置 → 隐私与安全性”中选择仍要打开，或执行：
 
 ```bash
-xattr -d com.apple.quarantine dist/Lionel-Music-0.1.0-arm64.dmg
+xattr -d com.apple.quarantine dist/Lionel-Music-1.2.0-arm64.dmg
 ```
 
 已发布的 DMG 可从 README 顶部的“下载 macOS DMG”链接获取。
