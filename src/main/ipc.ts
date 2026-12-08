@@ -19,6 +19,7 @@ import {
   startNeteaseQr,
 } from "./netease-service";
 import {
+  calculateModeBounds,
   calculateScaledPetBounds,
   normalizePetScale,
 } from "./pet-window";
@@ -112,6 +113,22 @@ export function registerDesktopPetIpc(
     }
 
     mainWindow.setAlwaysOnTop(enabled);
+  });
+
+  ipcMain.handle(PET_IPC_CHANNELS.setLandscape, (event, enabled: unknown) => {
+    requireTrustedSender(event, getWindows);
+    const mainWindow = getMainWindow();
+
+    if (typeof enabled !== "boolean" || !mainWindow) {
+      return;
+    }
+
+    const bounds = mainWindow.getBounds();
+    const display = screen.getDisplayMatching(bounds);
+    mainWindow.setBounds(
+      calculateModeBounds(bounds, enabled, display.workArea),
+      true,
+    );
   });
 
   ipcMain.handle(PET_IPC_CHANNELS.quit, (event) => {

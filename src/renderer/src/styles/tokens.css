@@ -18,12 +18,14 @@
   --accent: #435345;
   --accent-soft: rgba(67, 83, 69, 0.2);
   --screen-glow: rgba(36, 50, 35, 0.35);
-  --menu-surface: rgba(18, 20, 19, 0.96);
-  --menu-ink: #f3f5ef;
-  --menu-muted: rgba(243, 245, 239, 0.58);
-  --menu-line: rgba(243, 245, 239, 0.1);
-  --menu-accent: #b9cfb3;
-  --menu-accent-soft: rgba(185, 207, 179, 0.14);
+  --menu-surface: rgba(235, 237, 235, 0.96);
+  --menu-ink: #26302a;
+  --menu-muted: rgba(38, 48, 42, 0.66);
+  --menu-line: rgba(38, 48, 42, 0.16);
+  --menu-accent: #435345;
+  --menu-accent-soft: rgba(67, 83, 69, 0.14);
+  --menu-control: rgba(255, 255, 255, 0.55);
+  --menu-shadow: rgba(30, 36, 38, 0.3);
   --motion-menu: 240ms;
   --motion-panel: 380ms;
   --motion-skin: 520ms;
@@ -43,12 +45,14 @@
   --accent: #435345;
   --accent-soft: rgba(67, 83, 69, 0.2);
   --screen-glow: rgba(36, 50, 35, 0.35);
-  --menu-surface: rgba(18, 20, 19, 0.96);
-  --menu-ink: #f3f5ef;
-  --menu-muted: rgba(243, 245, 239, 0.58);
-  --menu-line: rgba(243, 245, 239, 0.1);
-  --menu-accent: #b9cfb3;
-  --menu-accent-soft: rgba(185, 207, 179, 0.14);
+  --menu-surface: rgba(235, 237, 235, 0.96);
+  --menu-ink: #26302a;
+  --menu-muted: rgba(38, 48, 42, 0.66);
+  --menu-line: rgba(38, 48, 42, 0.16);
+  --menu-accent: #435345;
+  --menu-accent-soft: rgba(67, 83, 69, 0.14);
+  --menu-control: rgba(255, 255, 255, 0.55);
+  --menu-shadow: rgba(30, 36, 38, 0.3);
   --motion-menu: 240ms;
   --motion-skin: 520ms;
 }
@@ -66,12 +70,14 @@
   --accent: #e9413b;
   --accent-soft: rgba(233, 65, 59, 0.18);
   --screen-glow: rgba(0, 0, 0, 0.9);
-  --menu-surface: rgba(11, 12, 13, 0.96);
+  --menu-surface: rgba(9, 10, 11, 0.96);
   --menu-ink: #fff8f2;
   --menu-muted: rgba(255, 248, 242, 0.6);
   --menu-line: rgba(255, 248, 242, 0.11);
-  --menu-accent: #ff8d86;
-  --menu-accent-soft: rgba(255, 141, 134, 0.16);
+  --menu-accent: #e9413b;
+  --menu-accent-soft: rgba(233, 65, 59, 0.16);
+  --menu-control: rgba(255, 255, 255, 0.06);
+  --menu-shadow: rgba(0, 0, 0, 0.7);
   --motion-menu: 190ms;
   --motion-skin: 600ms;
 }
@@ -102,12 +108,14 @@
   --accent: #b87750;
   --accent-soft: rgba(184, 119, 80, 0.2);
   --screen-glow: rgba(4, 20, 18, 0.44);
-  --menu-surface: rgba(14, 29, 27, 0.94);
+  --menu-surface: rgba(17, 43, 40, 0.88);
   --menu-ink: #effffa;
   --menu-muted: rgba(239, 255, 250, 0.6);
   --menu-line: rgba(239, 255, 250, 0.12);
-  --menu-accent: #e0ae87;
-  --menu-accent-soft: rgba(224, 174, 135, 0.16);
+  --menu-accent: #d99a6c;
+  --menu-accent-soft: rgba(217, 154, 108, 0.18);
+  --menu-control: rgba(255, 255, 255, 0.1);
+  --menu-shadow: rgba(4, 20, 18, 0.55);
   --motion-menu: 280ms;
   --motion-skin: 680ms;
 }

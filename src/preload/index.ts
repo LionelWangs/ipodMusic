@@ -29,6 +29,8 @@ const desktopApi: LionelDesktopApi = {
     setScale: (scale) => ipcRenderer.invoke(PET_IPC_CHANNELS.setScale, scale),
     setAlwaysOnTop: (value) =>
       ipcRenderer.invoke(PET_IPC_CHANNELS.setAlwaysOnTop, value),
+    setLandscape: (value) =>
+      ipcRenderer.invoke(PET_IPC_CHANNELS.setLandscape, value),
     quit: () => ipcRenderer.invoke(PET_IPC_CHANNELS.quit),
   },
   netease: {

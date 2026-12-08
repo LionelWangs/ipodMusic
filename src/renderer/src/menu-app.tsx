@@ -61,6 +61,8 @@ export function MenuApp() {
           return { ...current, isPlaying: !current.isPlaying };
         case "toggleView":
           return { ...current, isBackFacing: !current.isBackFacing };
+        case "toggleOrientation":
+          return { ...current, isLandscape: !current.isLandscape };
         default:
           return current;
       }
@@ -69,29 +71,37 @@ export function MenuApp() {
   };
 
   return (
-    <DesktopPetMenu
-      anchor={{ x: 0, y: 0 }}
-      opacity={state.opacity}
-      scale={state.scale}
-      alwaysOnTop={state.alwaysOnTop}
-      isBackFacing={state.isBackFacing}
-      onClose={() => void window.lionel?.menu?.close()}
-      onOpenAccount={() => send({ type: "openAccount" })}
-      onOpenPlaylists={() => send({ type: "openPlaylists" })}
-      onToggleView={() => send({ type: "toggleView" })}
-      onOpacityChange={(value) => send({ type: "setOpacity", value })}
-      onScaleChange={(value) => send({ type: "setScale", value })}
-      onAlwaysOnTopChange={(value) =>
-        send({ type: "setAlwaysOnTop", value })
-      }
-      onSkinChange={(value) => {
-        if (isSkinId(value)) {
-          send({ type: "setSkin", value });
+    <div
+      className="menu-window"
+      data-testid="ipod-menu-surface"
+      data-skin={state.activeSkin}
+    >
+      <DesktopPetMenu
+        anchor={{ x: 0, y: 0 }}
+        opacity={state.opacity}
+        scale={state.scale}
+        alwaysOnTop={state.alwaysOnTop}
+        isBackFacing={state.isBackFacing}
+        isLandscape={state.isLandscape}
+        onClose={() => void window.lionel?.menu?.close()}
+        onOpenAccount={() => send({ type: "openAccount" })}
+        onOpenPlaylists={() => send({ type: "openPlaylists" })}
+        onToggleView={() => send({ type: "toggleView" })}
+        onToggleOrientation={() => send({ type: "toggleOrientation" })}
+        onOpacityChange={(value) => send({ type: "setOpacity", value })}
+        onScaleChange={(value) => send({ type: "setScale", value })}
+        onAlwaysOnTopChange={(value) =>
+          send({ type: "setAlwaysOnTop", value })
         }
-      }}
-      onTogglePlayback={() => send({ type: "togglePlayback" })}
-      onPrevious={() => send({ type: "previous" })}
-      onNext={() => send({ type: "next" })}
-    />
+        onSkinChange={(value) => {
+          if (isSkinId(value)) {
+            send({ type: "setSkin", value });
+          }
+        }}
+        onTogglePlayback={() => send({ type: "togglePlayback" })}
+        onPrevious={() => send({ type: "previous" })}
+        onNext={() => send({ type: "next" })}
+      />
+    </div>
   );
 }

@@ -19,6 +19,7 @@ export interface MenuWindowState {
   activeSkin: string;
   isPlaying: boolean;
   isBackFacing: boolean;
+  isLandscape: boolean;
 }
 
 export type MenuWindowAction =
@@ -31,7 +32,8 @@ export type MenuWindowAction =
   | { type: "next" }
   | { type: "openAccount" }
   | { type: "openPlaylists" }
-  | { type: "toggleView" };
+  | { type: "toggleView" }
+  | { type: "toggleOrientation" };
 
 export interface MenuWindowApi {
   open(state: MenuWindowState): Promise<void>;

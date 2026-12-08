@@ -55,6 +55,7 @@ beforeEach(() => {
     platform: "darwin",
     pet: {
       setScale,
+      setLandscape: vi.fn().mockResolvedValue(undefined),
       setAlwaysOnTop,
       quit,
     },

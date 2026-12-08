@@ -80,6 +80,128 @@ test("renderer zoom resets after restarting the app", async () => {
   }
 });
 
+test("landscape mode resizes the player and shows Cover Flow", async () => {
+  const userDataDir = await mkdtemp(join(tmpdir(), "lionel-landscape-e2e-"));
+  const electronApp = await electron.launch({
+    args: ["."],
+    env: { ...process.env, LIONEL_USER_DATA_DIR: userDataDir },
+  });
+
+  try {
+    const page = await electronApp.firstWindow();
+    await page.waitForLoadState("domcontentloaded");
+    const device = await page.getByTestId("ipod-device").boundingBox();
+    await page.mouse.click(
+      (device?.x ?? 0) + (device?.width ?? 0) / 2,
+      (device?.y ?? 0) + (device?.height ?? 0) / 2,
+      { button: "right" },
+    );
+    await expect
+      .poll(() =>
+        electronApp
+          .windows()
+          .some((window) => window.url().includes("surface=menu")),
+      )
+      .toBe(true);
+
+    const menuPage = electronApp
+      .windows()
+      .find((window) => window.url().includes("surface=menu"));
+    if (!menuPage) {
+      throw new Error("Menu window page was not found");
+    }
+
+    await menuPage.getByRole("tab", { name: "系统" }).click();
+    await menuPage.getByRole("switch", { name: /横屏模式/ }).click();
+    await page.waitForTimeout(300);
+
+    const bounds = await electronApp.evaluate(
+      ({ BrowserWindow }) =>
+        BrowserWindow.getAllWindows().find(
+          (window) => !window.webContents.getURL().includes("surface=menu"),
+        )?.getBounds(),
+    );
+    expect(bounds?.width).toBe(740);
+    expect(bounds?.height).toBe(430);
+    await expect(page.getByTestId("cover-flow")).toBeVisible();
+  } finally {
+    await electronApp.close();
+    await rm(userDataDir, { recursive: true, force: true });
+  }
+});
+
+test("menu follows the active skin", async () => {
+  const userDataDir = await mkdtemp(join(tmpdir(), "lionel-menu-skin-e2e-"));
+  const electronApp = await electron.launch({
+    args: ["."],
+    env: { ...process.env, LIONEL_USER_DATA_DIR: userDataDir },
+  });
+
+  try {
+    const page = await electronApp.firstWindow();
+    await page.waitForLoadState("domcontentloaded");
+    const device = await page.getByTestId("ipod-device").boundingBox();
+    await page.mouse.click(
+      (device?.x ?? 0) + (device?.width ?? 0) / 2,
+      (device?.y ?? 0) + (device?.height ?? 0) / 2,
+      { button: "right" },
+    );
+    await expect
+      .poll(() =>
+        electronApp
+          .windows()
+          .some((window) => window.url().includes("surface=menu")),
+      )
+      .toBe(true);
+
+    const menuPage = electronApp
+      .windows()
+      .find((window) => window.url().includes("surface=menu"));
+    if (!menuPage) {
+      throw new Error("Menu window page was not found");
+    }
+
+    await menuPage.locator(".pet-menu").waitFor();
+    const focusStyle = await menuPage.evaluate(() => {
+      const close = document.querySelector<HTMLElement>(
+        '[aria-label="关闭菜单"]',
+      );
+      const body = document.querySelector<HTMLElement>(".pet-menu__body");
+      return {
+        outline: close ? getComputedStyle(close).outlineWidth : "missing",
+        scrollbar: body ? getComputedStyle(body).scrollbarWidth : "auto",
+      };
+    });
+    expect(focusStyle).toEqual({ outline: "1px", scrollbar: "thin" });
+
+    const readStyle = () =>
+      menuPage.locator(".pet-menu").evaluate((element) => ({
+        background: getComputedStyle(element).backgroundColor,
+        color: getComputedStyle(element).color,
+      }));
+
+    expect(await readStyle()).toEqual({
+      background: "rgba(235, 237, 235, 0.96)",
+      color: "rgb(38, 48, 42)",
+    });
+
+    await menuPage.getByRole("button", { name: /午夜玻璃/ }).click();
+    await expect.poll(readStyle).toEqual({
+      background: "rgba(9, 10, 11, 0.96)",
+      color: "rgb(255, 248, 242)",
+    });
+
+    await menuPage.getByRole("button", { name: /透明收藏版/ }).click();
+    await expect.poll(readStyle).toEqual({
+      background: "rgba(17, 43, 40, 0.88)",
+      color: "rgb(239, 255, 250)",
+    });
+  } finally {
+    await electronApp.close();
+    await rm(userDataDir, { recursive: true, force: true });
+  }
+});
+
 test("settings menu stays a fixed independent window while scaling", async () => {
   const userDataDir = await mkdtemp(join(tmpdir(), "lionel-menu-window-e2e-"));
   const electronApp = await electron.launch({
@@ -143,7 +265,7 @@ test("settings menu stays a fixed independent window while scaling", async () =>
   }
 });
 
-test("all skins show honest empty states in the transparent desktop-pet player", async () => {
+test("all skins show the default QR page when logged out", async () => {
   const screenshotDir = join(process.cwd(), "test-results", "skins");
   await mkdir(screenshotDir, { recursive: true });
   const userDataDir = await mkdtemp(join(tmpdir(), "lionel-music-e2e-"));
@@ -163,7 +285,10 @@ test("all skins show honest empty states in the transparent desktop-pet player",
     const application = page.locator("[role='application']");
 
     expect(await application.getAttribute("data-skin")).toBe("classic");
-    await expect(page.getByText("暂无播放曲目")).toBeVisible();
+    await expect(page.getByTestId("ipod-screen")).toHaveAttribute(
+      "data-route",
+      "account",
+    );
     expect(
       await page.evaluate(
         () => getComputedStyle(document.body).backgroundColor,
@@ -191,7 +316,10 @@ test("all skins show honest empty states in the transparent desktop-pet player",
     ] as const) {
       await page.keyboard.press(`ControlOrMeta+${shortcut}`);
       await expect(application).toHaveAttribute("data-skin", skin);
-      await expect(page.getByText("暂无播放曲目")).toBeVisible();
+      await expect(page.getByTestId("ipod-screen")).toHaveAttribute(
+        "data-route",
+        "account",
+      );
       expect(await page.getByTestId("current-track-title").count()).toBe(0);
       await page.screenshot({
         path: join(screenshotDir, `${skin}.png`),
@@ -220,7 +348,6 @@ test("all skins show honest empty states in the transparent desktop-pet player",
     if (!menuPage) {
       throw new Error("Menu window page was not found");
     }
-
     const menu = menuPage.getByRole("dialog", { name: "播放器菜单" });
     await expect(menu).toBeVisible();
     await page.waitForTimeout(250);
@@ -246,7 +373,10 @@ test("all skins show honest empty states in the transparent desktop-pet player",
 
     await menu.getByRole("button", { name: /午夜玻璃/ }).click();
     await expect(application).toHaveAttribute("data-skin", "midnight");
-    await expect(page.getByText("暂无播放曲目")).toBeVisible();
+    await expect(page.getByTestId("ipod-screen")).toHaveAttribute(
+      "data-route",
+      "account",
+    );
     await menuPage.screenshot({
       path: join(screenshotDir, "context-menu.png"),
       omitBackground: true,

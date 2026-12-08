@@ -3,10 +3,12 @@ import type { MouseEvent } from "react";
 import type { MenuWindowAction } from "../../shared/menu-window";
 import { DesktopPetMenu } from "./components/desktop-pet/DesktopPetMenu";
 import type { MenuPoint } from "./components/desktop-pet/menu-position";
+import { CoverFlow } from "./components/hardware/CoverFlow";
 import { IpodDevice } from "./components/hardware/IpodDevice";
 import {
   createNavigationState,
   currentRoute,
+  currentSelection,
   goBack,
   moveSelection,
   selectCurrentItem,
@@ -14,6 +16,7 @@ import {
 } from "./features/ipod-menu/navigation";
 import { usePlayerStore } from "./features/player/player-store";
 import { useAudioPlayer } from "./hooks/use-audio-player";
+import { useRatchetSound } from "./hooks/use-ratchet-sound";
 import { isSkinId } from "./skins/registry";
 import { getSkin } from "./skins/registry";
 import { useNeteaseStore } from "./state/netease-store";
@@ -30,8 +33,12 @@ export default function App() {
   const [scale, setScale] = useState(1);
   const [alwaysOnTop, setAlwaysOnTop] = useState(false);
   const [showBack, setShowBack] = useState(false);
+  const [landscape, setLandscape] = useState(false);
+  const [coverIndex, setCoverIndex] = useState(0);
+  const queue = usePlayerStore((state) => state.queue);
   useSkinShortcuts();
   useAudioPlayer();
+  const playRatchet = useRatchetSound();
 
   const openContextMenu = (event: MouseEvent<HTMLElement>) => {
     event.preventDefault();
@@ -45,6 +52,7 @@ export default function App() {
         activeSkin,
         isPlaying: usePlayerStore.getState().isPlaying,
         isBackFacing: showBack,
+        isLandscape: landscape,
       });
       return;
     }
@@ -67,11 +75,24 @@ export default function App() {
   }, []);
 
   const handleStep = (delta: number) => {
+    if (landscape && queue.length > 0) {
+      const next = Math.min(queue.length - 1, Math.max(0, coverIndex + delta));
+      if (next !== coverIndex) {
+        setCoverIndex(next);
+        playRatchet();
+      }
+      return;
+    }
+
     const route = currentRoute(navigation);
     const netease = useNeteaseStore.getState();
 
     if (route === "playlists") {
+      const before = netease.selectedPlaylistIndex;
       netease.scrollPlaylist(delta);
+      if (netease.selectedPlaylistIndex !== before) {
+        playRatchet();
+      }
       return;
     }
     if (
@@ -82,14 +103,27 @@ export default function App() {
       route === "albums" ||
       route === "artists"
     ) {
+      const before = netease.selectedTrackIndex;
       netease.scrollTrack(delta);
+      if (netease.selectedTrackIndex !== before) {
+        playRatchet();
+      }
       return;
     }
 
-    setNavigation((state) => moveSelection(state, delta));
+    const next = moveSelection(navigation, delta);
+    if (currentSelection(next) !== currentSelection(navigation)) {
+      setNavigation(next);
+      playRatchet();
+    }
   };
 
   const handleSelect = () => {
+    if (landscape && queue[coverIndex]) {
+      playTrack(coverIndex);
+      return;
+    }
+
     const route = currentRoute(navigation);
     const netease = useNeteaseStore.getState();
 
@@ -173,11 +207,40 @@ export default function App() {
         case "toggleView":
           setShowBack((value) => !value);
           break;
+        case "toggleOrientation": {
+          const next = !landscape;
+          setLandscape(next);
+          void window.lionel?.pet.setLandscape(next);
+          break;
+        }
       }
     };
 
     return menuApi?.onAction(handleAction);
-  }, [pushRoute]);
+  }, [landscape, pushRoute]);
+
+  useEffect(() => {
+    if (!window.lionel?.netease) {
+      return;
+    }
+
+    let cancelled = false;
+    void useNeteaseStore.getState().refresh().then(() => {
+      if (cancelled || useNeteaseStore.getState().phase === "logged-in") {
+        return;
+      }
+
+      setNavigation((state) =>
+        currentRoute(state) === "root"
+          ? { ...state, stack: ["root", "account"] }
+          : state,
+      );
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const openPlaylist = (playlistId: string) => {
     void useNeteaseStore
@@ -192,6 +255,7 @@ export default function App() {
       return;
     }
 
+    setCoverIndex(index);
     useNeteaseStore.setState({ selectedTrackIndex: index });
     usePlayerStore.getState().replaceQueue(netease.tracks, index);
   };
@@ -209,16 +273,24 @@ export default function App() {
         inert={menuOpen}
         aria-hidden={menuOpen}
       >
-        <IpodDevice
-          skin={skin}
-          navigation={navigation}
-          onStep={handleStep}
-          onMenu={() => setNavigation((state) => goBack(state))}
-          onSelect={handleSelect}
-          onOpenPlaylist={openPlaylist}
-          onPlayTrack={playTrack}
-          flipped={showBack}
-        />
+        {landscape ? (
+          <CoverFlow
+            tracks={queue}
+            selectedIndex={coverIndex}
+            onSelect={playTrack}
+          />
+        ) : (
+          <IpodDevice
+            skin={skin}
+            navigation={navigation}
+            onStep={handleStep}
+            onMenu={() => setNavigation((state) => goBack(state))}
+            onSelect={handleSelect}
+            onOpenPlaylist={openPlaylist}
+            onPlayTrack={playTrack}
+            flipped={showBack}
+          />
+        )}
       </div>
 
       {menuOpen ? (

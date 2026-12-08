@@ -3,6 +3,7 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   Check,
   ListMusic,
+  Monitor,
   Palette,
   Pause,
   Pin,
@@ -32,7 +33,9 @@ interface DesktopPetMenuProps {
   onOpenAccount(): void;
   onOpenPlaylists(): void;
   isBackFacing: boolean;
+  isLandscape?: boolean;
   onToggleView(): void;
+  onToggleOrientation?(): void;
   onOpacityChange(value: number): void;
   onScaleChange(value: number): void;
   onAlwaysOnTopChange(value: boolean): void;
@@ -53,7 +56,9 @@ export function DesktopPetMenu({
   onOpenAccount,
   onOpenPlaylists,
   isBackFacing,
+  isLandscape = false,
   onToggleView,
+  onToggleOrientation,
   onOpacityChange,
   onScaleChange,
   onAlwaysOnTopChange,
@@ -427,6 +432,29 @@ export function DesktopPetMenu({
             </>
           ) : (
             <div className="pet-menu__section pet-menu__system">
+              {onToggleOrientation ? (
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isLandscape}
+                  className="pet-menu__system-row"
+                  onClick={onToggleOrientation}
+                >
+                  <span>
+                    <Monitor size={15} aria-hidden="true" />
+                    <span>
+                      <strong>横屏模式</strong>
+                      <small>切换到 Cover Flow 选歌界面</small>
+                    </span>
+                  </span>
+                  <span
+                    className={`pet-menu__switch${isLandscape ? " is-on" : ""}`}
+                    aria-hidden="true"
+                  >
+                    <span />
+                  </span>
+                </button>
+              ) : null}
               <button
                 type="button"
                 role="switch"

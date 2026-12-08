@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MenuWindowState } from "../../shared/menu-window";
 import {
@@ -21,6 +22,7 @@ const state: MenuWindowState = {
   activeSkin: "classic",
   isPlaying: false,
   isBackFacing: false,
+  isLandscape: false,
 };
 
 beforeEach(() => {
@@ -34,6 +36,7 @@ beforeEach(() => {
     platform: "darwin",
     pet: {
       setScale,
+      setLandscape: vi.fn().mockResolvedValue(undefined),
       setAlwaysOnTop: vi.fn().mockResolvedValue(undefined),
       quit: vi.fn().mockResolvedValue(undefined),
     },
@@ -50,6 +53,15 @@ beforeEach(() => {
 });
 
 describe("MenuApp", () => {
+  it("applies the active skin to the menu surface", async () => {
+    render(<MenuApp />);
+
+    expect(await screen.findByTestId("ipod-menu-surface")).toHaveAttribute(
+      "data-skin",
+      "classic",
+    );
+  });
+
   it("updates the scale slider immediately after a change", async () => {
     render(<MenuApp />);
     const slider = await screen.findByRole("slider", { name: "尺寸缩放" });
@@ -59,5 +71,16 @@ describe("MenuApp", () => {
     expect(slider).toHaveValue("85");
     expect(screen.getByText("85%")).toBeInTheDocument();
     expect(action).toHaveBeenCalledWith({ type: "setScale", value: 0.85 });
+  });
+
+  it("sends an orientation toggle from the system tab", async () => {
+    render(<MenuApp />);
+    await userEvent.click(await screen.findByRole("tab", { name: "系统" }));
+
+    const toggle = screen.getByRole("switch", { name: /横屏模式/ });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    await userEvent.click(toggle);
+
+    expect(action).toHaveBeenCalledWith({ type: "toggleOrientation" });
   });
 });

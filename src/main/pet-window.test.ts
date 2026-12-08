@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  calculateModeBounds,
   calculateScaledPetBounds,
   normalizePetScale,
 } from "./pet-window";
@@ -42,6 +43,21 @@ describe("pet window helpers", () => {
       y: 30,
       width: 538,
       height: 925,
+    });
+  });
+
+  it("uses landscape bounds while keeping the origin", () => {
+    const bounds = calculateModeBounds(
+      { x: 120, y: 80, width: 430, height: 740 },
+      true,
+      { x: 0, y: 0, width: 1440, height: 900 },
+    );
+
+    expect(bounds).toEqual({
+      x: 120,
+      y: 80,
+      width: 740,
+      height: 430,
     });
   });
 });

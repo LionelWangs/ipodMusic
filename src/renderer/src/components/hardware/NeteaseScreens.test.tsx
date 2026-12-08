@@ -32,6 +32,7 @@ describe("NeteaseAccount", () => {
       platform: "darwin",
       pet: {
         setScale: vi.fn().mockResolvedValue(undefined),
+        setLandscape: vi.fn().mockResolvedValue(undefined),
         setAlwaysOnTop: vi.fn().mockResolvedValue(undefined),
         quit: vi.fn().mockResolvedValue(undefined),
       },
@@ -69,6 +70,7 @@ describe("NeteaseAccount", () => {
       platform: "darwin",
       pet: {
         setScale: vi.fn().mockResolvedValue(undefined),
+        setLandscape: vi.fn().mockResolvedValue(undefined),
         setAlwaysOnTop: vi.fn().mockResolvedValue(undefined),
         quit: vi.fn().mockResolvedValue(undefined),
       },

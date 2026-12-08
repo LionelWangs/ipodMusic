@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "../features/player/player-store";
+import { syncMediaSession } from "./media-session";
 
 export function useAudioPlayer(): void {
   const queue = usePlayerStore((state) => state.queue);
@@ -7,6 +8,27 @@ export function useAudioPlayer(): void {
   const isPlaying = usePlayerStore((state) => state.isPlaying);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const track = queue[currentIndex];
+
+  useEffect(() => {
+    syncMediaSession(track, isPlaying, {
+      onPlay: () => {
+        const state = usePlayerStore.getState();
+        if (!state.isPlaying) {
+          state.togglePlaying();
+        }
+      },
+      onPause: () => {
+        const state = usePlayerStore.getState();
+        if (state.isPlaying) {
+          state.togglePlaying();
+        }
+      },
+      onPrevious: () => usePlayerStore.getState().previous(),
+      onNext: () => usePlayerStore.getState().next(),
+    });
+  }, [track, isPlaying]);
+
+  useEffect(() => () => syncMediaSession(undefined, false), []);
 
   useEffect(() => {
     if (typeof Audio === "undefined") {
